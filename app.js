@@ -409,7 +409,7 @@ function budForm(){const b=bud(),c=cats('e'),nl=`inputmode="decimal" placeholder
 /* ---------- settings ---------- */
 let subF=null;function openSub(title,f){$('subT').textContent=title;subF=f;drawSub();if(!$('sub').open)$('sub').showModal();$('subB').scrollTop=0}
 const drawSub=()=>{if(subF){$('subB').innerHTML=subF();state()}};
-const THEMES=[['#A8412B','#1F4C78','#2C6E5E'],['#245A8A','#B4553A','#D9A441'],['#2C6B5B','#A8412B','#F1DDB8'],['#7C3247','#2B5F8F','#D98C8C'],['#8F5A1C','#D3A552','#1F6E86']];
+const THEMES=[['#A8412B','#1F4C78','#2C6E5E'],['#0B3C91','#C4261C','#E39B00'],['#006B52','#B8261C','#EDA91A'],['#A80F3F','#15327F','#007A6A'],['#4F1C8A','#E39B00','#006F8C']];
 const sel=(id,l,o,v)=>`<label class="f"><span>${l}</span><select id="${id}">${o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v??'')?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
 const nav=(a,l,v='',c='',dv='')=>`<button class="it" data-a="${a}" data-v="${dv}"><span class="t"><span>${l}</span></span><span class="v ${c}">${v}</span>${ico('r','go2')}</button>`;
 let verT='';
