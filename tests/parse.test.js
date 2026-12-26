@@ -14,6 +14,8 @@ const T=[
 ['confirmed as is',"EDIT\nRM 12.50\nEND\nTouch 'n Go eWallet\nRM 12.50\nMerchant\nZUS COFFEE\n26/12/2026 21:14",{a:1250,b:'tng',w:'',n:'ZUS COFFEE',c:'drink'}],
 ['typed by hand',"EDIT\n1,240 rent\nEND\nHome",{a:124000,w:'rent'}],
 ['box left empty',"EDIT\n\nEND\nPaid RM 8.00",{a:800,w:''}],
+['tapped choices',"EDIT\nRM 12.50\n🏦 Maybank Savings\n🔖 Food\nEND\nTouch 'n Go eWallet\nRM 12.50\nMerchant\nZUS COFFEE",{a:1250,pa:'Maybank Savings',pc:'Food',pi:false,w:'',n:'ZUS COFFEE'}],
+['tapped on one line, other order',"EDIT\nRM 9.00 🔖 Food 2 🏦 Bank 99\nEND\nHome",{a:900,pa:'Bank 99',pc:'Food 2',w:''}],
 ['no amount',"Home\nWhatsApp\nCamera",{a:0}],
 ['old year date w/o year',"Paid RM 9.90\n3 Dec 10:20 AM\nPublic Bank",{a:990,d:'2026-12-03',h:'10:20',b:'pbb'}]];
 let bad=0;for(const[n,x,w]of T){const r=parseShot(x,st);r.b=r.banks[0];for(const k in w)if(r[k]!==w[k]){bad++;console.log('FAIL',n,k,'got',r[k],'want',w[k])}}

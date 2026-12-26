@@ -126,7 +126,8 @@ const SAY=[['food',/lunch|dinner|breakfast|brunch|supper|\bmakan\b|\bmeal\b|[早
 // The Shortcut sends "EDIT, what you confirmed, END, screenshot text". What you typed wins over what was read.
 function parseShot(raw,stamp){
  const m=/^\s*EDIT\b[ :]*([\s\S]*?)\n\s*END\b([\s\S]*)$/.exec(String(raw||'').replace(/\r\n?/g,'\n'));if(!m)return readShot(raw,stamp);
- const s=m[1].replace(/\s+/g,' ').trim(),r=readShot(m[2],stamp),N='(\\d{1,3}(?:,\\d{3})+|\\d+)(\\.\\d{1,2})?(?![\\d.,]*\\d)';
+ const pick={},ed=m[1].replace(/(🏦|🔖|💰)\s*([^\n🏦🔖💰]*)/gu,(_,k,v)=>{v=v.trim();if(k==='🏦')pick.pa=v;else{pick.pc=v;pick.pi=k==='💰'}return' '});
+ const s=ed.replace(/\s+/g,' ').trim(),r=Object.assign(readShot(m[2],stamp),pick),N='(\\d{1,3}(?:,\\d{3})+|\\d+)(\\.\\d{1,2})?(?![\\d.,]*\\d)';
  const a=new RegExp('(?:\\bRM|\\bMYR|\\$)\\s?'+N,'i').exec(s)||/(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})(?!\d)/.exec(s)||new RegExp('(?<![\\w.,])'+N+'(?![\\w:])').exec(s);
  if(a)r.a=Math.round(parseFloat(a[1].replace(/,/g,'')+(a[2]||''))*100);
  r.w=(a?s.replace(a[0],' '):s).replace(/\b(RM|MYR)\b/gi,' ').replace(/\s+/g,' ').trim().slice(0,60);
