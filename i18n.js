@@ -143,10 +143,13 @@ fs2|Large|大|大|크게|ใหญ่
 fs3|Larger|較大|较大|더 크게|ใหญ่ขึ้น
 fs4|Largest|最大|最大|가장 크게|ใหญ่สุด
 ff0|iPhone|iPhone|iPhone|iPhone|iPhone
-ff1|Rounded|圓體|圆体|둥근 글꼴|ตัวมน
-ff2|Serif|宋體|宋体|명조|มีเชิง
-ff3|Script|手寫楷體|手写楷体|손글씨|ลายมือ
-ff4|Poster|海報體|海报体|포스터|โปสเตอร์
+ff1|Business|商務黑體|商务黑体|비즈니스|ธุรกิจ
+ff2|Newspaper|報刊宋體|报刊宋体|신문 명조|หนังสือพิมพ์
+ff3|Literary|文楷|文楷|문예 바탕|ทางการ
+ff4|Classic|古典宋體|古典宋体|클래식|คลาสสิก
+bold|Text weight|文字粗細|文字粗细|글자 굵기|ความหนาตัวอักษร
+bo0|Regular|標準|标准|보통|ปกติ
+bo1|Bold|粗體|粗体|굵게|ตัวหนา
 th0|Red Earth|赭壁|赭壁|붉은 흙벽|ผนังดินแดง
 th1|Flying Apsaras|飛天|飞天|비천|นางฟ้าเหิน
 th2|Nine-Coloured Deer|九色鹿|九色鹿|구색록|กวางเก้าสี

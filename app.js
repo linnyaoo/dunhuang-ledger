@@ -14,24 +14,24 @@ const DEBTS=['card','spl','ptptn','loan'];
 const CURS=['MYR','SGD','CNY','HKD','TWD','KRW','THB','IDR','USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF','INR','PHP','VND'];
 
 /* ---------- preferences for this phone ---------- */
-let P={mode:'auto',theme:0,fs:1,ff:0,ws:1};
+let P={mode:'auto',theme:0,fs:1,ff:0,bo:0,ws:1};
 try{Object.assign(P,JSON.parse(localStorage.getItem('prefs')))}catch{}
 P.lang??=t.guess(navigator.language);
 const ls=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch{}};
 const dark=matchMedia('(prefers-color-scheme:dark)');
 /* Font styles 1-4: one typeface per script, so each style works in all five languages. app.css puts them in order. */
-const W2=':wght@400;700',FACES=[,
- {en:'Nunito:wght@400;600;700','zh-Hant':'Chiron GoRound TC'+W2,'zh-Hans':'Chiron GoRound TC'+W2,ko:'Jua',th:'Itim'},
- {en:'Noto Serif'+W2,'zh-Hant':'Noto Serif TC'+W2,'zh-Hans':'Noto Serif SC'+W2,ko:'Noto Serif KR'+W2,th:'Noto Serif Thai'+W2},
- {en:'Kalam'+W2,'zh-Hant':'LXGW WenKai TC'+W2,'zh-Hans':'LXGW WenKai TC'+W2,ko:'Poor Story',th:'Sriracha'},
- {en:'Barlow Condensed:wght@500;700','zh-Hant':'WDXL Lubrifont TC','zh-Hans':'WDXL Lubrifont SC',ko:'Do Hyeon',th:'Kanit'+W2}];
+const W2=':wght@400;700',W3=':wght@400;600;700',WV=':wght@400..700',FACES=[,
+ {en:'IBM Plex Sans'+W3,'zh-Hant':'Noto Sans TC'+WV,'zh-Hans':'Noto Sans SC'+WV,ko:'IBM Plex Sans KR'+W3,th:'IBM Plex Sans Thai'+W3},
+ {en:'Noto Serif'+WV,'zh-Hant':'Noto Serif TC'+WV,'zh-Hans':'Noto Serif SC'+WV,ko:'Noto Serif KR'+WV,th:'Noto Serif Thai'+WV},
+ {en:'Alegreya Sans'+W2,'zh-Hant':'LXGW WenKai TC','zh-Hans':'LXGW WenKai TC',ko:'Gowun Batang'+W2,th:'Sarabun'+W3},
+ {en:'EB Garamond'+WV,'zh-Hant':'Cactus Classical Serif','zh-Hans':'Cactus Classical Serif',ko:'Hahmlet'+WV,th:'Trirong'+W3}];
 let ft;const gotF=new Set;
 /* the current language first; the other scripts follow, for notes written in another language */
 function fonts(i,all){const f=FACES[i];if(!f)return;const n=[...new Set(all?Object.values(f):[f.en,f[t.lang]])].filter(x=>!gotF.has(x));if(!n.length)return;
  const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+n.map(x=>'family='+x.replace(/ /g,'+')).join('&')+'&display=swap';
  n.forEach(x=>gotF.add(x));l.onerror=()=>{n.forEach(x=>gotF.delete(x));l.remove()};document.head.append(l)}
 function look(){
- t.set(P.lang);R.lang=t.lang;R.dataset.theme=P.theme;R.dataset.mode=P.mode==='auto'?(dark.matches?'dark':'light'):P.mode;R.dataset.font=P.ff;R.dataset.size=P.fs;
+ t.set(P.lang);R.lang=t.lang;R.dataset.theme=P.theme;R.dataset.mode=P.mode==='auto'?(dark.matches?'dark':'light'):P.mode;R.dataset.font=P.ff;R.dataset.bold=P.bo;R.dataset.size=P.fs;
  R.style.fontSize=[15,17,18.5,20.5,22.5][P.fs]+'px';
  fonts(P.ff);clearTimeout(ft);ft=setTimeout(()=>fonts(P.ff,true),1500);
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(R).getPropertyValue('--bg').trim();
@@ -420,6 +420,7 @@ function settings(){[1,2,3,4].forEach(i=>fonts(i));
  <div class="list"><p class="lab">${t('mode')}</p><div style="padding:8px 14px 14px">${seg('mode',P.mode,[['auto',t('auto')],['light',t('light')],['dark',t('dark')]])}</div></div>
  <div class="list"><p class="lab">${t('fontSize')}: ${t('fs'+P.fs)}</p><div class="szs">${[14,17,20,24,28].map((s,i)=>`<button data-a="fs" data-v="${i}" aria-pressed="${i==P.fs}" aria-label="${t('fs'+i)}" style="font-size:${s}px">A</button>`).join('')}</div></div>
  <div class="list"><p class="lab">${t('fontStyle')}</p><div class="tl ffs">${[0,1,2,3,4].map(i=>`<button data-a="ff" data-v="${i}" aria-pressed="${P.ff==i}" style="font-family:var(--f${i})"><b>${{'zh-Hant':'敦煌','zh-Hans':'敦煌',ko:'가나',th:'กข'}[t.lang]||'Ag'}</b><small>123</small><span>${t('ff'+i)}</span></button>`).join('')}</div></div>
+ <div class="list"><p class="lab">${t('bold')}</p><div style="padding:8px 14px 14px">${seg('bo',P.bo,[[0,t('bo0')],[1,t('bo1')]])}</div></div>
  <h2>${t('recording')}</h2>${grp(sel('sCur',t('currency'),CURS.map(c=>[c,c+' '+dn.of(c)]),cur())+sel('sAcc',t('defAcc'),[['',t('lastUsed')],...accs().map(([k])=>[k,aname(k)])],P.acc)+sel('sWs',t('weekStart'),[1,0,6].map(d=>[d,new Date(2024,0,7+d).toLocaleDateString(t.loc,{weekday:'long'})]),P.ws))}<p class="note">${t('curHint')}</p>
  ${grp(nav('budget',t('budget'),bud().all?money(bud().all):'')+nav('subRep',t('repeats'),Object.keys(RU).length||''))}
  <h2>${t('lists')}</h2>${grp(LISTS.map(([k,n])=>nav('lst',t(n),cats(k).length||'','',k)).join(''))}<p class="note">${t('listsP')}</p>
@@ -521,7 +522,7 @@ const A={
  pickF(v){$(v).click()},noPh(){D.p=D.pb=null;marks();$('photo').close()},async recrop(){const u=D.pb?D.pu:await getPhoto(D.p);if(u)openCrop(u,false,onPick)},cropOk(){cropOk()},whole(){cropOk(true)},rot,
  acct(v){acctForm(v)},newAcc:banks,bank(v,b){acctForm(null,v,b.dataset.k,b.dataset.c)},ownIc(){onPick=x=>icon.set(x);onPick.sq=true;$('fGal').click()},stdIc(){icon.set('')},
  cat(v,b){catForm(v,b.dataset.k||D?.t)},budget:budForm,frmDel(){$('frm').close();onDel()},stop(v){const r=RU[v];put(['ru',v,{x:1}]);toast(t('gone'),()=>put(['ru',v,r]))},
- theme(v){pref('theme',+v)},mode(v){pref('mode',v)},fs(v){pref('fs',+v)},ff(v){pref('ff',+v)},
+ theme(v){pref('theme',+v)},mode(v){pref('mode',v)},fs(v){pref('fs',+v)},ff(v){pref('ff',+v)},bo(v){pref('bo',+v)},
  lst(v){openSub(t(LISTS.find(x=>x[0]===v)[1]),catList(v))},who(v){$('f-w').value=v},subRep(){openSub(t('repeats'),repList)},subSync(){openSub(t('syncGit'),syncPage)},subShot(){openSub(t('shortcut'),shotPage)},subInst(){openSub(t('install'),()=>`<div class="list"><p style="padding:14px 16px;line-height:1.5">${t('installP')}</p></div>`)},
  subErase(){openSub(t('erase'),()=>`<div class="list"><p style="padding:14px 16px;line-height:1.5">${t('eraseP')}</p></div><button class="wide" data-a="erase">${t('erase')}</button>`)},
  async erase(){CF=null;clearTimeout(lt);ls('gh',null);for(const s of['kv','photo','pend'])await idb.clear(s).catch(()=>{});location.reload()},
