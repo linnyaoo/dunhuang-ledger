@@ -370,8 +370,10 @@ $('fDoc').addEventListener('change',async e=>{const f=e.target.files[0];e.target
 
 /* ---------- updates: GitHub gives every deploy a new tag ---------- */
 let ver=null;const busy=()=>!!document.querySelector('dialog[open]');
-async function tag(){const r=await Promise.all(['app.js','app.css','./'].map(f=>fetch(f,{method:'HEAD',cache:'no-store'})));if(r.some(x=>!x.ok))throw 0;const m=r[0].headers.get('last-modified');if(m)verT=new Date(m).toLocaleString(t.loc,{...DM,hour:'2-digit',minute:'2-digit'});return r.map(x=>x.headers.get('etag')).join()}
-async function upd(say){try{const v=await tag();if(ver&&v!==ver){if(say===true||!busy()){toast(t('updating'));setTimeout(()=>location.reload(),500)}return}ver=v;if(say===true){toast(t('updated'));settings()}}catch{if(say===true)toast(t('syncOffline'))}}
+async function tag(){const r=await Promise.all(['app.js','app.css','./'].map(f=>fetch(f,{method:'HEAD',cache:'no-store'})));if(r.some(x=>!x.ok))throw 0;const m=r[0].headers.get('last-modified');if(m)verT=new Date(m).toLocaleString(t.loc,{...DM,hour:'2-digit',minute:'2-digit'});return r.map(x=>(x.headers.get('etag')||'').replace('W/','')).join()}
+async function upd(say){try{const v=await tag();ver=ver||localStorage.getItem('ver');if(ver&&v!==ver){if(say===true||!busy()){toast(t('updating'));
+  /* replace the browser's saved copies first, or the reload could show the old version again */
+  await Promise.all(['./','index.html','app.css','i18n.js','parse.js','store.js','app.js'].map(f=>fetch(f,{cache:'reload'})));localStorage.setItem('ver',v);location.reload()}return}ver=v;localStorage.setItem('ver',v);if(say===true){toast(t('updated'));settings()}}catch{if(say===true)toast(t('syncOffline'))}}
 
 let tt;function toast(m,undo){const e=$('toast'),o=[...document.querySelectorAll('dialog[open]')];clearTimeout(tt);(top0(o)||document.body).append(e);e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=t('undo');b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;tt=setTimeout(()=>e.hidden=true,undo?7000:3200)}
 const stack=[];const top0=o=>stack.filter(d=>o.includes(d)).pop();
