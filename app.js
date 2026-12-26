@@ -1,0 +1,432 @@
+(()=>{'use strict';
+const $=i=>document.getElementById(i),R=document.documentElement;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const IC={food:'M7 3v7a2 2 0 0 1-4 0V3M5 12v9M5 3v5M17 3c-3 1-4 5-4 9h4zM17 3v18',cup:'M5 8h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5V5M12 2.5V5',cart:'M2 4h3l2.5 11h10L20 7H6M9 20h.01M16 20h.01',bus:'M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01',bag:'M5 8h14l1 13H4zM9 11V6a3 3 0 0 1 6 0v5',home:'M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6',bolt:'M13 2 5 14h6l-1 8 8-12h-6z',phone:'M7 2h10v20H7zM11 18.5h2',heart:'M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 14.5 12 20 12 20z',play:'M3 5h18v14H3zM10 9v6l5-3z',book:'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',plane:'M21 3 3 10l7 4 4 7zM10 14l5-5',gift:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C7 9 7 3 9.5 4S12 9 12 9s0-4 2.500-5S17 9 12 9',paw:'M12 12c-3 0-5 3-5 5.500S9 20 12 20s5 0 5-2.500-2-5.500-5-5.500zM5 11h.01M9 6h.01M15 6h.01M19 11h.01',shirt:'M8 3 3 7l2 4 2-1v11h10V10l2 1 2-4-5-4c-1 3-7 3-8 0z',dots:'M5 12h.01M12 12h.01M19 12h.01',brief:'M3 8h18v12H3zM9 8V4h6v4M3 13h18',star:'M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17l-5.600 3.200 1.200-6.300L3 9.600l6.300-.8z',up:'M3 17l6-6 4 4 8-9M15 6h6v6',back:'M4 9h11a5 5 0 0 1 0 10h-4M8 5 4 9l4 4',bank:'M3 9l9-6 9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18',card:'M2 5h20v14H2zM2 10h20M6 15h4',swap:'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',list:'M5 4h14v17H5zM9 9h6M9 13h6M9 17h3',cal:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',pie:'M12 3a9 9 0 1 0 9 9h-9zM16 3.500A9 9 0 0 1 20.500 8H16z',plus:'M12 5v14M5 12h14',find:'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21',gear:'M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM10.300 3h3.400l.5 2.600 2 1.200 2.500-.9 1.700 3-2 1.700v2.800l2 1.700-1.700 3-2.500-.9-2 1.200-.5 2.600h-3.400l-.5-2.600-2-1.200-2.500.9-1.700-3 2-1.700v-2.800l-2-1.700 1.700-3 2.500.9 2-1.200z',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',bin:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',bs:'M9 5h12v14H9l-6-7zM12.500 9.500l5 5M17.500 9.500l-5 5',cam:'M3 8h4l2-3h6l2 3h4v12H3zM12 10.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',claim:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 12h7M12 9l-3 3 3 3',loop:'M4 11a7 7 0 0 1 12-4l3 3M19 5v5h-5M20 13a7 7 0 0 1-12 4l-3-3M5 19v-5h5',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',noeye:'M4 4l16 16M10 5.300C16.500 4 22 12 22 12s-1 1.900-3 3.700M6.500 7C3.700 9 2 12 2 12s4 7 10 7c1.600 0 3-.5 4.300-1.100',ok:'M5 13l4 4L19 7'};
+const ico=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||IC.dots}"/></svg>`;
+const PICKS=['food','cup','cart','bus','bag','home','bolt','phone','heart','play','book','plane','gift','paw','shirt','brief','star','up','back','bank','card','dots'];
+const mk=(k,s)=>Object.fromEntries(s.split('|').map((r,o)=>{const[id,i,p]=r.split(',');return[id,{i,p:+p,k,o}]}));
+const CATS={...mk('e','food,food,0|drink,cup,3|groc,cart,2|bus,bus,1|shop,bag,0|home,home,4|util,bolt,3|tel,phone,5|med,heart,0|fun,play,1|edu,book,2|trip,plane,5|wear,shirt,4|gift,gift,3|pet,paw,4|oth,dots,5'),...mk('i','pay,brief,1|side,star,3|inv,up,2|gin,gift,0|ref,back,5|oin,dots,4')};
+const ACC0={cash:{bk:'cash',k:'a',b:0,o:0}};
+const DEBTS=['card','ptptn','loan'];
+const CURS=['MYR','SGD','CNY','HKD','TWD','KRW','THB','IDR','USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF','INR','PHP','VND'];
+
+/* ---------- preferences for this phone ---------- */
+let P={mode:'auto',theme:0,fs:1,ff:0,ws:1};
+try{Object.assign(P,JSON.parse(localStorage.getItem('prefs')))}catch{}
+P.lang??=t.guess(navigator.language);
+const ls=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch{}};
+const dark=matchMedia('(prefers-color-scheme:dark)');
+function look(){
+ t.set(P.lang);R.lang=t.lang;R.dataset.theme=P.theme;R.dataset.mode=P.mode==='auto'?(dark.matches?'dark':'light'):P.mode;R.dataset.font=P.ff;R.dataset.size=P.fs;
+ R.style.fontSize=[15,17,18.5,20.5,22.5][P.fs]+'px';
+ const F=P.ff==3?'LXGW+WenKai+TC:wght@400;700':P.ff==2?{'zh-Hans':'Noto+Serif+SC','zh-Hant':'Noto+Serif+TC',ko:'Noto+Serif+KR',th:'Noto+Serif+Thai'}[t.lang]+':wght@400;700':P.ff==1&&!/iP(hone|ad)|Mac/.test(navigator.platform)?'Nunito:wght@400;600;700':'';
+ if(F&&!/^undefined/.test(F)&&!document.querySelector(`link[data-f="${F}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.dataset.f=F;l.href='https://fonts.googleapis.com/css2?family='+F+'&display=swap';document.head.append(l)}
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(R).getPropertyValue('--bg').trim();
+ for(const e of document.querySelectorAll('[data-i]'))e.textContent=t(e.dataset.i);
+ for(const e of document.querySelectorAll('[data-l]'))e.setAttribute('aria-label',t(e.dataset.l));
+ for(const e of document.querySelectorAll('[data-p]'))e.placeholder=t(e.dataset.p);
+ $('rp').innerHTML=[['','once'],['w','weekly'],['m','monthly'],['y','yearly']].map(([v,k])=>`<option value="${v}">${t(k)}</option>`).join('');
+ $('keys').innerHTML=['7','8','9','del','4','5','6','+','1','2','3','−','.','0','again','save'].map(k=>k==='save'?`<button class="s" data-a="save">${t('save')}</button>`:k==='again'?`<button class="n" data-a="again">${t('saveMore')}</button>`:`<button data-a="key" data-v="${k}" ${k==='del'?`aria-label="${t('delete')}"`:''}>${k==='del'?ico('bs'):k}</button>`).join('');
+}
+const pref=(k,v)=>{P[k]=v;ls('prefs',P);look();render()};
+dark.addEventListener('change',()=>{look();render()});
+
+/* ---------- dates and money (whole hundredths) ---------- */
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const today=()=>iso(new Date()),nowH=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+const addD=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
+const dim=m=>{const[y,x]=m.split('-').map(Number);return new Date(y,x,0).getDate()};
+const addM=(s,n)=>{const d=day(s.slice(0,7));d.setMonth(d.getMonth()+n);const m=iso(d).slice(0,7);return m+'-'+p2(Math.min(+(s.slice(8)||1),dim(m)))};
+const fd=(s,o)=>day(s).toLocaleDateString(t.loc,o),mName=m=>fd(m,{month:'long',year:'numeric'});
+const DM={day:'numeric',month:'short'},DMY={...DM,year:'numeric'};
+const isD=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),validD=s=>isD(s)&&iso(day(s))===s;
+let nf,nfc;const cur=()=>CURS.includes(DB.set.cur?.v)?DB.set.cur.v:'MYR';
+const money=(c,sign)=>{if(nfc!==cur()){nfc=cur();nf=new Intl.NumberFormat('en',{style:'currency',currency:nfc,currencyDisplay:'narrowSymbol'})}return(c<0?'−':sign&&c>0?'+':'')+nf.format(Math.abs(c)/100)};
+const sym=()=>{money(0);return nf.formatToParts(0).find(p=>p.type==='currency').value};
+const hid=c=>P.hide?sym()+' ••••':money(c);
+const short=c=>{const v=c/100;return v>=1e6?+(v/1e6).toFixed(1)+'m':v>=1e4?Math.round(v/1e3)+'k':v>=1e3?+(v/1e3).toFixed(1)+'k':String(Math.round(v))};
+const toC=s=>Math.round(parseFloat(String(s).replace(/,/g,'').replace('−','-'))*100)||0,dec=c=>(c/100).toFixed(2).replace(/\.00$/,'');
+const isNum=s=>/^[-−]?[\d,]*\.?\d*$/.test(s.trim());
+
+/* ---------- records ---------- */
+const {idb,blank,mergeInto,makeSync}=Store;
+let DB=blank(),META={},E=[],AC={},CT={},RU={};
+let st='',stAt=null,noStore=false;
+const live=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v&&!v.x));
+function build(){
+ E=Object.entries(DB.e).filter(([,v])=>v&&!v.x&&Number.isFinite(v.a)&&validD(v.d)&&'eix'.includes(v.t)).map(([id,v])=>({...v,id})).sort((a,b)=>(b.d+(b.h||'')).localeCompare(a.d+(a.h||''))||(b.at||0)-(a.at||0));
+ AC=live({...ACC0,...DB.ac});CT={...CATS};for(const k in DB.cat){const v=DB.cat[k];if(v.x)delete CT[k];else CT[k]={...CATS[k],...v}}RU=live(DB.ru);
+}
+const stamp=(c,id,v)=>{DB[c][id]={...v,u:Math.max(Date.now(),(DB[c][id]?.u||0)+1)}};
+async function keep(){try{await idb.set('kv','db',DB)}catch{if(!noStore){noStore=true;toast(t('noStore'))}}}
+function put(...ops){for(const[c,id,v]of ops)stamp(c,id,v);build();render();keep();later()}
+const bare=e=>{const{id,...v}=e;return v};
+const cname=(id,c=CT[id])=>c?.n||(t.has('c_'+id)?t('c_'+id):t('c_oth'));
+const bname=k=>t.has('b_'+k)?t('b_'+k):BANKS[k]?.[0]||t('b_other');
+const aname=id=>{const a=AC[id]||DB.ac[id];return a?a.n||bname(a.bk):t('gone')};
+const cat=e=>e.t==='x'?{i:'swap',p:5}:CT[e.c]||CATS.oth,ename=e=>e.t==='x'?t('transfer'):cname(e.c);
+const sp=e=>e.t==='e'?e.a-(e.cl?.a||0):0;
+const val=(e,k)=>k==='e'?sp(e):e.t===k?e.a:0,sum=(l,k)=>l.reduce((s,e)=>s+val(e,k),0);
+const within=(a,b)=>E.filter(e=>e.d>=a&&e.d<=b),inM=m=>E.filter(e=>e.d.startsWith(m));
+const accs=()=>Object.entries(AC).filter(([,v])=>!v.hid).sort((a,b)=>(a[1].o??99)-(b[1].o??99));
+const cats=k=>Object.entries(CT).filter(([,v])=>v.k===k&&!v.hid).sort((a,b)=>(a[1].o??99)-(b[1].o??99));
+function balances(){const b={},add=(k,v)=>{if(k)b[k]=(b[k]||0)+v};for(const k in AC)b[k]=AC[k].b||0;
+ for(const e of E){if(e.t==='i')add(e.f,e.a);else{add(e.f,-e.a);if(e.t==='x')add(e.to,e.a)}if(e.cl?.dn)add(e.cl.to,e.cl.a)}return b}
+const totals=()=>{const b=balances(),v=accs().map(([k])=>b[k]||0);return{b,as:v.reduce((x,y)=>x+Math.max(0,y),0),de:v.reduce((x,y)=>x+Math.max(0,-y),0)}};
+const bud=()=>DB.set.bud?.v||{};
+/* what was left of the month's budget after each expense */
+function runLeft(m){const B=bud().all,o={};if(!B)return o;let s=0;for(const e of inM(m).reverse())if(e.t==='e'){s+=sp(e);o[e.id]=B-s}return o}
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- photos ---------- */
+const urls={};
+async function getPhoto(id){if(urls[id])return urls[id];let b=await idb.get('photo',id).catch(()=>null);if(!b&&cfg()){b=await SY.photo(id).catch(()=>null);if(b)idb.set('photo',id,b).catch(()=>{})}return b?urls[id]=URL.createObjectURL(b):null}
+async function keepPhoto(id,b){urls[id]=URL.createObjectURL(b);try{await idb.set('photo',id,b);await idb.set('pend',id,1)}catch{toast(t('noStore'))}later()}
+
+/* ---------- sync ---------- */
+let CF=null;try{CF=JSON.parse(localStorage.getItem('gh'))}catch{}
+const cfg=()=>CF;
+const SY=makeSync({cfg,db:()=>DB,meta:()=>META,saveMeta:m=>idb.set('kv','meta',m),onMerged:async()=>{build();render();await keep()},ingest,photos:{pending:()=>idb.keys('pend'),get:id=>idb.get('photo',id),sent:id=>idb.del('pend',id)}});
+let lt=null;const later=()=>{if(CF){clearTimeout(lt);lt=setTimeout(sync,2000)}};
+const why=e=>e.status===401?t('sync401'):e.status===403||e.status===404?t('sync404'):e.status?t('syncBad')+' ('+e.status+')':t('syncOffline');
+async function sync(){
+ if(!CF)return;clearTimeout(lt);st='busy';state();
+ try{const n=await SY.sync();st='ok';stAt=nowH();if(n)toast(t('shotSaved',{n}))}catch(e){st=why(e)}
+ state();
+}
+const stText=()=>!CF?t('syncOff'):st==='busy'?t('syncing'):st==='ok'?t('syncOk',{h:stAt}):st||t('syncing');
+const state=()=>{for(const e of document.querySelectorAll('.stt'))e.textContent=stText()};
+/* a screenshot's text arrives from the Shortcut; its file name is the time it was taken */
+async function ingest(id,text){
+ const k='s'+id.replace(/\W/g,'');if(DB.e[k]||DB.inb[k])return false;
+ const m=/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)/.exec(id),sd=m&&validD(`${m[1]}-${m[2]}-${m[3]}`)?{d:`${m[1]}-${m[2]}-${m[3]}`,h:m[4]+':'+m[5]}:{d:today(),h:nowH()};
+ const r=parseShot(text,sd);
+ if(!r.a){stamp('inb',k,{tx:text.slice(0,1500),...sd});return true}
+ if(r.sure&&E.some(e=>e.auto&&e.a===r.a&&e.d===r.d&&e.h===r.h))return false;
+ stamp('e',k,{...fill(r),at:Date.now(),s:1,auto:1});build();return true;
+}
+function fill(r){
+ let f=null;for(const b of r.banks){f=accs().find(([,a])=>a.bk===b)?.[0];if(f)break}
+ if(!f&&r.banks[0]){f=nid();const b=r.banks[0];stamp('ac',f,{bk:b,k:DEBTS.includes(b)?'d':'a',b:0,o:Date.now()});build()}
+ const past=r.n&&E.find(e=>e.n===r.n&&e.t===r.t&&!e.s);
+ return{t:r.t,a:r.a,c:past?past.c:r.c,f:f||defAcc(),to:null,n:r.n,d:r.d,h:r.h};
+}
+const defAcc=()=>AC[P.acc]&&!AC[P.acc].hid?P.acc:AC[P.last]&&!AC[P.last].hid?P.last:accs()[0]?.[0];
+
+/* repeats: ids come from rule + date, so two devices never double them */
+const step=(d,f,dd)=>{if(f==='w')return addD(d,7);const m=addM(d.slice(0,7)+'-01',f==='y'?12:1).slice(0,7);return m+'-'+p2(Math.min(dd,dim(m)))};
+function due(){const ops=[],T=today();for(const[id,r]of Object.entries(RU)){let d=r.next,n=0;if(!validD(d)||!r.v)continue;while(d<=T&&n++<400){const k='r'+id+d.replace(/-/g,'');if(!DB.e[k])ops.push(['e',k,{...r.v,d,at:Date.now(),r:id}]);d=step(d,r.f,r.dd)}if(n)ops.push(['ru',id,{...r,next:d}])}if(ops.length)put(...ops)}
+
+/* ---------- view pieces ---------- */
+let S={tab:'ledger',d:today(),per:'m',kind:'e',hit:null};
+const M=()=>S.d.slice(0,7);
+const TABS=[['ledger','list'],['assets','bank'],['calendar','cal'],['stats','pie']];
+const chip=c=>`<span class="ic p${(c.p|0)%6}">${ico(c.i)}</span>`;
+const badge=a=>{const b=BANKS[a.bk]||BANKS.other,x=b[1];if(a.ic&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(a.ic))return`<span class="bk"><img src="${a.ic}" alt=""></span>`;return`<span class="bk l${x.length}" style="background:${b[2]};color:${b[3]}">${x||ico(a.bk==='card'?'card':a.bk==='loan'?'home':'bank')}</span>`};
+function item(e,o={}){
+ const L=o.left?.[e.id],sub=[o.date?fd(e.d,DMY):'',e.t==='x'?aname(e.f)+' → '+aname(e.to):aname(e.f),e.h||'',e.n?ename(e):''].filter(Boolean).join(' · ');
+ const cl=e.cl?`<em>${esc(t(e.cl.dn?'claimed':'claiming',{v:money(e.cl.a)})+(e.cl.w?', '+e.cl.w:''))}</em>`:'';
+ return`<button class="it" data-a="edit" data-v="${esc(e.id)}">${chip(cat(e))}<span class="t"><span>${esc(e.n||ename(e))}${e.s?`<span class="tag">${t('shot')}</span>`:''}${e.p?' '+ico('cam','go2'):''}</span><span>${esc(sub)}</span>${cl}${L===undefined?'':`<em class="${L<0?'bad':''}">${t(L<0?'bOver':'bLeft',{v:money(Math.abs(L))})}</em>`}</span><span class="a ${e.t==='i'?'in':''}">${e.t==='x'?money(e.a):money(e.t==='i'?e.a:-e.a,1)}</span></button>`}
+const swipe=(e,o)=>`<div class="sw" tabindex="-1">${item(e,o)}<button class="rm" data-a="rm" data-v="${esc(e.id)}" tabindex="-1">${t('delete')}</button></div>`;
+const days=(l,o)=>{const g={};for(const e of l)(g[e.d]??=[]).push(e);return Object.entries(g).map(([d,x])=>{const a=sum(x,'e'),i=sum(x,'i');return`<div class="day"><span><b>${d===today()?t('today'):fd(d,{weekday:'long'})}</b> ${fd(d,DM)}</span><span>${[i?t('in')+' '+money(i):'',a?t('out')+' '+money(a):''].filter(Boolean).join('  ')}</span></div><div class="list">${x.map(e=>swipe(e,o)).join('')}</div>`}).join('')};
+const seg=(a,c,o)=>`<div class="seg">${o.map(([v,n])=>`<button data-a="${a}" data-v="${v}" aria-pressed="${String(v)===String(c)}">${n}</button>`).join('')}</div>`;
+function grid(m,l,cls=''){
+ const off=(day(m).getDay()-P.ws+7)%7,by={};for(const e of l){const x=by[e.d]??={o:0,i:0};x.o+=sp(e);x.i+=e.t==='i'?e.a:0}const mx=Math.max(1,...Object.values(by).map(x=>x.o));
+ let h=[...Array(7)].map((_,i)=>`<span>${new Date(2024,0,7+i+P.ws).toLocaleDateString(t.loc,{weekday:t.lang==='th'||t.lang==='en'?'short':'narrow'})}</span>`).join('');
+ for(let i=1;i<=dim(m);i++){const d=m+'-'+p2(i),x=by[d]||{o:0,i:0};h+=`<button data-a="${cls?'dayGo':'day'}" data-v="${d}" aria-pressed="${!cls&&d===S.d}" aria-label="${esc(fd(d,DM)+', '+t('spent')+' '+money(x.o)+', '+t('received')+' '+money(x.i))}" style="${i===1?`grid-column:${off+1};`:''}--h:${x.o>0?Math.round(8+x.o/mx*34):0}%"><span class="${d===today()?'now':''}">${i}</span><small>${x.o>0?short(x.o):x.i?'+'+short(x.i):'&nbsp;'}</small></button>`}
+ return`<div class="cal ${cls}">${h}</div>`}
+/* ---------- period for Stats ---------- */
+const wk=d=>addD(d,-((day(d).getDay()-P.ws+7)%7));
+function period(d=S.d,per=S.per){if(per==='w'){const a=wk(d),b=addD(a,6);return{a,b,l:fd(a,DM)+' – '+fd(b,DM)}}if(per==='y')return{a:d.slice(0,4)+'-01-01',b:d.slice(0,4)+'-12-31',l:fd(d,{year:'numeric'})};const m=d.slice(0,7);return{a:m+'-01',b:m+'-'+p2(dim(m)),l:mName(m)}}
+const shift=(d,n,per)=>per==='w'?addD(d,7*n):addM(d,per==='y'?12*n:n);
+function pie(rows,tot){
+ let a=0;const pt=(r,x)=>[60+r*Math.sin(x),60-r*Math.cos(x)].map(v=>v.toFixed(2)).join(' ');
+ const arc=rows.map(([k,n,v,c])=>{const s=a,f=v/tot,e=a+=f*2*Math.PI,g=e-s>Math.PI?1:0;if(f<=0)return'';
+  const d=f>.9999?`M60 2A58 58 0 1 1 60 118A58 58 0 1 1 60 2ZM60 24A36 36 0 1 0 60 96A36 36 0 1 0 60 24Z`:`M${pt(58,s)}A58 58 0 ${g} 1 ${pt(58,e)}L${pt(36,e)}A36 36 0 ${g} 0 ${pt(36,s)}Z`;
+  return`<path d="${d}" fill="var(--q${c})" data-a="drill" data-v="${esc(k)}"><title>${esc(n)} ${money(v)}</title></path>`}).join('');
+ return`<div class="pie"><svg viewBox="0 0 120 120" role="img" aria-label="${t('byCat')}">${arc}<text x="60" y="64" font-size="13">${short(tot)}</text></svg><div class="lg">${rows.map(([k,n,v,c])=>`<button data-a="drill" data-v="${esc(k)}"><i style="background:var(--q${c})"></i><span>${esc(n)}</span><b>${Math.round(v/tot*100)}%</b></button>`).join('')}</div></div>`}
+
+const V={
+ ledger(){
+  const m=M(),l=inM(m),s=sum(l,'e'),B=bud().all||0,now=m===today().slice(0,7);let h='';
+  const chk=E.filter(e=>e.s),fail=Object.entries(live(DB.inb));
+  if(chk.length)h+=`<div class="tip">${ico('phone')}<span><b>${t('checkShots',{n:chk.length})}</b></span><button class="pill" data-a="allOk">${t('looksRight')}</button></div>`;
+  for(const[k,v]of fail.slice(0,3))h+=`<div class="tip">${ico('phone')}<button style="flex:1;text-align:left" data-a="fixShot" data-v="${esc(k)}"><b>${t('shotFail')}</b><span class="note">${esc(fd(v.d,DM)+' '+v.h)} · ${t('shotFailP')}</span></button><button class="x" data-a="dropShot" data-v="${esc(k)}" aria-label="${t('delete')}">${ico('bin')}</button></div>`;
+  if(accs().length<2)h+=`<button class="tip" data-a="tab" data-v="assets">${ico('bank')}<span><b>${t('addBanks')}</b><span class="note">${t('addBanksP')}</span></span>${ico('r','go2')}</button>`;
+  if(B){const L=B-s,dl=dim(m)-new Date().getDate()+1;h+=`<section class="box"><div class="row"><h2>${t(L<0?'over':'left',{v:money(Math.abs(L))})}</h2><button class="link" data-a="budget">${t('edit')}</button></div><div class="track ${L<0?'over':''}"><i style="width:${Math.max(0,Math.min(100,s/B*100))}%"></i></div><p class="note">${t('bUsed',{p:Math.round(s/B*100),v:money(B)})}${now&&L>0?'<br>'+t('perDay',{v:money(Math.floor(L/dl))}):''}</p>`;
+   h+=Object.entries(bud().c||{}).filter(([k,v])=>v>0&&CT[k]).map(([k,v])=>{const x=sum(l.filter(e=>e.c===k),'e');return`<div style="margin-top:10px"><div class="row"><span>${esc(cname(k))}</span><span class="note">${t(x>v?'over':'left',{v:money(Math.abs(v-x))})}</span></div><div class="track ${x>v?'over':''}"><i style="width:${Math.max(0,Math.min(100,x/v*100))}%"></i></div></div>`}).join('')+'</section>'}
+  else h+=`<section class="box" style="padding-block:6px"><div class="row"><p>${t('noBudget')}</p><button class="link" data-a="budget">${t('setBudget')}</button></div></section>`;
+  return h+(l.length?days(l,{left:runLeft(m)}):`<div class="empty"><h2>${t('emptyT',{m:mName(m)})}</h2><p>${t('emptyP')}</p><button class="go" data-a="new">${t('add')}</button></div>`)},
+ assets(){
+  const{b}=totals(),row=([k,v])=>{const x=b[k]||0;return`<button class="it" data-a="acct" data-v="${esc(k)}">${badge(v)}<span class="t"><span>${esc(aname(k))}</span></span><span class="a" ${x<0?'style="color:var(--red)"':''}>${hid(v.k==='d'?-x:x)}</span>${ico('r','go2')}</button>`};
+  const as=accs().filter(a=>a[1].k!=='d'),de=accs().filter(a=>a[1].k==='d'),cl=E.filter(e=>e.cl),open=cl.filter(e=>!e.cl.dn),dn=cl.filter(e=>e.cl.dn).slice(0,5);
+  const cr=e=>`<div class="it" style="padding-right:10px"><button class="t" style="text-align:left" data-a="edit" data-v="${esc(e.id)}"><span>${esc(e.n||ename(e))}${e.cl.w?' · '+esc(e.cl.w):''}</span><span>${esc(fd(e.d,DM))} · ${e.cl.dn?t('gotIt')+' → '+esc(aname(e.cl.to)):t('over30',{n:Math.max(0,Math.round((day(today())-day(e.d))/864e5))})}</span></button><span class="a">${hid(e.cl.a)}</span><button class="pill" data-a="got" data-v="${esc(e.id)}">${e.cl.dn?t('undo'):t('gotIt')}</button></div>`;
+  return`<section><div class="row"><h2>${t('assets')}</h2><button class="link" data-a="newAcc" data-v="a">${t('addAccount')}</button></div><div class="list" style="margin-bottom:10px">${as.map(row).join('')}</div><p class="note" style="padding:0 16px">${t('accHint')}</p></section>
+  <section><div class="row"><h2>${t('claims')}</h2><button class="link" data-a="newClaim">${t('addClaim')}</button></div><div class="list" style="margin-bottom:10px">${open.length?`<div class="it"><span class="t"><b>${t('claims')}</b></span><b class="a">${hid(open.reduce((s,e)=>s+e.cl.a,0))}</b></div>`:''}${open.map(cr).join('')||`<p class="note" style="padding:14px 16px">${t('noClaims')}</p>`}${dn.map(cr).join('')}</div><p class="note" style="padding:0 16px">${t('claimsHint')}</p></section>
+  <section><div class="row"><h2>${t('debts')}</h2><button class="link" data-a="newAcc" data-v="d">${t('addAccount')}</button></div><div class="list">${de.map(row).join('')||`<p class="note" style="padding:14px 16px">${sym()} 0.00</p>`}</div></section>`},
+ calendar(){const l=inM(M()),s=l.filter(e=>e.d===S.d);return grid(M(),l)+(s.length?days(s,{left:runLeft(M())}):`<div class="day"><span><b>${S.d===today()?t('today'):fd(S.d,{weekday:'long'})}</b> ${fd(S.d,DM)}</span></div><p class="note" style="padding:0 16px">${t('nothingDay')}</p>`)+`<button class="link" style="padding:0 16px" data-a="newOn">${t('addDay')}</button>`},
+ stats(){
+  const r=period(),k=S.kind,l=within(r.a,r.b),tot=sum(l,k),pr=period(shift(S.d,-1,S.per)),pv=sum(within(pr.a,pr.b),k),y=S.per==='y';
+  let h=`<section style="margin-bottom:14px">${seg('per',S.per,[['w',t('week')],['m',t('month')],['y',t('year')]])}<div style="height:10px"></div>${seg('kind',k,[['e',t('expenses')],['i',t('income')]])}</section>`;
+  if(!l.some(e=>e.t!=='x'))return h+`<div class="empty"><h2>${t('noStats')}</h2><p></p><button class="go" data-a="new">${t('add')}</button></div>`;
+  const T=today(),end=T<r.b&&T>=r.a?T:r.b,nd=Math.round((day(end)-day(r.a))/864e5)+1,X=l.filter(e=>val(e,k)>0),big=[...X].sort((a,b)=>val(b,k)-val(a,k)),df=pv?Math.round((tot-pv)/pv*100):null;
+  h+=`<div class="kpi"><div><span>${t(k==='e'?'spent':'received')}</span><b>${money(tot)}</b><span>${df===null?'&nbsp;':t('vsPrev',{p:(df>0?'+':df<0?'−':'')+Math.abs(df)})}</span></div><div><span>${t('dailyAvg')}</span><b>${money(Math.round(tot/nd))}</b><span>${t('found',{n:X.length})}</span></div></div>`;
+  const g={},ga={};for(const e of X){const c=CT[e.c]?e.c:'?';g[c]=(g[c]||0)+val(e,k);ga[e.f]=(ga[e.f]||0)+val(e,k)}
+  const rk=Object.entries(g).sort((a,b)=>b[1]-a[1]);let rows=rk.map(([c,v],i)=>[c,c==='?'?t('gone'):cname(c),v,i]);if(rows.length>6)rows=[...rows.slice(0,5),['*',t('others'),rows.slice(5).reduce((s,x)=>s+x[2],0),5]];
+  if(tot>0)h+=`<section class="box" style="padding-top:14px"><h2>${t('byCat')}</h2>${pie(rows,tot)}${rk.map(([c,v])=>{const o=CT[c]||CATS.oth;return`<button class="rk ${k==='i'?'inc':''}" data-a="drill" data-v="${esc(c)}"><span>${chip(o)}<span class="g"><span><span>${esc(c==='?'?t('gone'):cname(c))}</span><b>${money(v)}</b></span><span class="track"><i style="width:${v/rk[0][1]*100}%"></i></span></span></span></button>`}).join('')}</section>`;
+  const pts=y?[...Array(12)].map((_,i)=>S.d.slice(0,4)+'-'+p2(i+1)):[...Array(S.per==='w'?7:dim(M()))].map((_,i)=>addD(r.a,i));
+  const dat=pts.map(p=>{const x=l.filter(e=>e.d.startsWith(p));return[p,sum(x,'e'),sum(x,'i')]}),ci=k==='e'?1:2,mx=Math.max(1,...dat.map(d=>y?Math.max(d[1],d[2]):d[ci]));
+  const lab=p=>fd(p,y?{month:'long'}:{weekday:'short',...DM}),bar=(v,c)=>`<i class="${c}" style="height:${v>0?Math.max(1.5,v/mx*100):0}%"></i>`,txt=d=>y?`${t('spent')} ${money(d[1])}, ${t('received')} ${money(d[2])}`:money(d[ci]),hit=dat.find(d=>d[0]===S.hit);
+  h+=`<section class="box" style="padding-top:14px"><h2>${t('trend')}</h2><p class="note" aria-live="polite">${hit?esc(lab(hit[0]))+': '+txt(hit):t('tapBar')}</p>${y?`<div class="key"><span><i></i>${t('expenses')}</span><span><i class="b"></i>${t('income')}</span></div>`:''}<div class="ch">${dat.map(d=>`<button data-a="hit" data-v="${d[0]}" aria-pressed="${d[0]===S.hit}" aria-label="${esc(lab(d[0])+': '+txt(d))}">${y?bar(d[1],'')+bar(d[2],'b'):bar(d[ci],k==='i'?'b':'')}</button>`).join('')}</div><div class="ax" aria-hidden="true">${pts.map((p,i)=>`<span>${y?i+1:S.per==='w'?fd(p,{weekday:'narrow'}):i%5?'':i+1}</span>`).join('')}</div></section>`;
+  if(S.per==='m')h+=`<section class="box" style="padding-top:14px"><h2>${t('daily')}</h2>${grid(M(),l,'sm')}</section>`;
+  const ar=Object.entries(ga).sort((a,b)=>b[1]-a[1]);
+  h+=`<section class="box" style="padding-top:14px"><h2>${t('byAcc')}</h2>${ar.map(([a,v])=>`<div class="rk ${k==='i'?'inc':''}"><span>${badge(AC[a]||{bk:'other'})}<span class="g"><span><span>${esc(aname(a))}</span><b>${money(v)}</b></span><span class="track"><i style="width:${v/ar[0][1]*100}%"></i></span></span></span></div>`).join('')}</section>`;
+  return h+`<h2 style="padding:0 16px 8px">${t('top')}</h2><div class="list">${big.slice(0,5).map(e=>item(e,{date:1})).join('')}</div>`}
+};
+function head(){
+ const T=S.tab,r=T==='stats'?period():period(S.d,'m'),l=within(r.a,r.b),o=sum(l,'e'),i=sum(l,'i');let a='spent',f=money(o),two=[['received',money(i)],['balance',money(i-o)]];
+ if(T==='assets'){const x=totals();a='netWorth';f=hid(x.as-x.de);two=[['totalAssets',hid(x.as)],['debts',hid(x.de)]]}
+ else if(T==='stats'&&S.kind==='i'){a='received';f=money(i);two=[['spent',money(o)],['balance',money(i-o)]]}
+ const go=(v,k,n)=>`<button data-a="mv" data-v="${v}" aria-label="${t(k)}">${ico(n)}</button>`;
+ $('top').innerHTML=`<div class="bar">${T==='assets'?'<span></span><span></span>':`<div class="cap">${go(-1,'prev','l')}${go(1,'next','r')}</div><button class="m" data-a="month">${esc(r.l)}</button>`}<div class="cap"><button data-a="find" aria-label="${t('search')}">${ico('find')}</button><button data-a="set" aria-label="${t('settings')}">${ico('gear')}</button></div></div>`;
+ $('big').innerHTML=`<small>${esc(fd(today(),{weekday:'long',day:'numeric',month:'long'}))}</small>${t(T)}`;
+ $('fig').innerHTML=`<small>${t(a)}</small><b class="n ${f.length>12?'l':''}">${f}</b><div class="two">${two.map(([n,v])=>`<span>${t(n)}<b>${v}</b></span>`).join('')}</div>${T==='assets'?`<button class="eye" data-a="hide" aria-label="${t(P.hide?'show':'hide')}">${ico(P.hide?'noeye':'eye')}</button>`:''}`;
+ $('nav').innerHTML=`<div class="tabs">${TABS.map(([k,n])=>`<button data-a="tab" data-v="${k}" ${k===T?'aria-current="page"':''}>${ico(n)}${t(k)}</button>`).join('')}</div><button class="add" data-a="new" aria-label="${t('add')}">${ico('plus')}</button>`;
+}
+function render(){
+ const f=document.activeElement,key=f?.dataset?.a&&$('view').contains(f)?[f.dataset.a,f.dataset.v]:null;
+ head();$('view').innerHTML=V[S.tab]();
+ if(key)[...$('view').querySelectorAll('[data-a]')].find(b=>b.dataset.a===key[0]&&b.dataset.v===key[1])?.focus({preventScroll:true});
+ if($('find').open)results();if($('set').open)settings();if($('sub').open&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))drawSub();if($('entry').open)left();
+}
+
+/* ---------- entry sheet ---------- */
+let D=null;
+const calc=s=>{let n=0;for(const m of s.matchAll(/([+−]?)(\d*\.?\d*)/g))if(m[2]&&m[2]!=='.')n+=(m[1]==='−'?-1:1)*Math.round(parseFloat(m[2])*100);return n};
+function openEntry(d){
+ const f=defAcc();D={id:null,t:'e',x:'',c:'food',f,to:accs().find(a=>a[0]!==f)?.[0],n:'',d:null,h:null,rp:'',cl:null,p:null,pb:null,...d};
+ if(D.t!=='x'&&!CT[D.c])D.c=cats(D.t)[0]?.[0];
+ $('nt').value=D.n||'';$('dt').value=(D.d||today())+'T'+(D.h||nowH());$('rp').value='';$('bR').hidden=!!D.id;drawEntry();if(!$('entry').open)$('entry').showModal();$('cats').scrollTop=0;
+}
+const acOpts=s=>Object.entries(AC).filter(([k,v])=>!v.hid||k===s).sort((a,b)=>(a[1].o??99)-(b[1].o??99)).map(([k])=>`<option value="${esc(k)}" ${k===s?'selected':''}>${esc(aname(k))}</option>`).join('');
+function drawEntry(){
+ $('types').innerHTML=[['e','expense'],['i','income'],['x','transfer']].map(([v,n])=>`<button data-a="type" data-v="${v}" aria-pressed="${v===D.t}">${t(n)}</button>`).join('');
+ $('eDel').hidden=!D.id;$('eT').textContent=t(D.id?'editEntry':'newEntry');
+ const x=D.t==='x',cs=cats(D.t);if(!x&&CT[D.c]?.hid)cs.push([D.c,CT[D.c]]);
+ $('cats').innerHTML=x?`<div class="list"><label class="f"><span>${t('from')}</span><select id="tf">${acOpts(D.f)}</select></label><label class="f"><span>${t('to')}</span><select id="tt">${acOpts(D.to)}</select></label></div>`:cs.map(([k,c])=>`<button data-a="pick" data-v="${esc(k)}" aria-pressed="${k===D.c}">${chip(c)}${esc(cname(k))}</button>`).join('')+`<button data-a="cat"><span class="ic" style="background:var(--fill);color:var(--ink)">${ico('plus')}</span>${t('new')}</button>`;
+ $('ac').innerHTML=acOpts(D.f);$('ac').hidden=x;$('bC').hidden=D.t!=='e';marks();amount();hints();
+}
+function marks(){
+ $('bC').innerHTML=ico('claim');$('bC').classList.toggle('on',!!D.cl);$('bR').firstElementChild.innerHTML=ico('loop');$('bR').classList.toggle('on',!!$('rp').value);
+ $('bP').innerHTML=ico('cam');$('bP').classList.toggle('on',!!(D.p||D.pb));const d=D;if(D.pb)$('bP').innerHTML=`<img src="${D.pu}" alt="">`;else if(D.p)getPhoto(D.p).then(u=>{if(u&&D===d&&!D.pb)$('bP').innerHTML=`<img src="${u}" alt="">`});
+}
+function amount(){const s=/\d[+−]/.test(D.x);$('amt').innerHTML=(s?`<small>${esc(D.x)}</small>`:'')+`<span>${s||!D.x?money(calc(D.x)):esc(sym()+(/[A-Z]$/.test(sym())?' ':'')+D.x)}</span>`;left()}
+function left(){
+ const B=bud().all,a=Math.max(0,calc(D.x)),m=$('dt').value.slice(0,7)||today().slice(0,7);let s='',bad=false;
+ if(B&&D.t==='e'){const c=D.cl?Math.min(D.cl.a??a,a):0,L=B-sum(inM(m).filter(e=>e.id!==D.id),'e')-(a-c);bad=L<0;s=t(bad?'bAfterOver':'bAfter',{v:money(Math.abs(L))})}
+ $('left').textContent=s;$('left').classList.toggle('bad',bad);
+}
+function hints(){const seen=new Set,h=[];if(!D.id)for(const e of E){if(e.t!==D.t||!e.n||seen.has(e.n))continue;seen.add(e.n);h.push(e);if(h.length>5)break}$('hint').hidden=!h.length;$('hint').innerHTML=h.map(e=>`<button data-a="hint" data-v="${esc(e.id)}">${esc(e.n)} ${money(e.a)}</button>`).join('')}
+function key(k){
+ if(k==='del')D.x=D.x.slice(0,-1);else if(k==='+'||k==='−'){if(!D.x)return;D.x=D.x.replace(/[+−.]$/,'')+k}
+ else{const n=D.x.split(/[+−]/).pop();if(k==='.'&&n.includes('.')||/\.\d\d$/.test(n)||k!=='.'&&!n.includes('.')&&n.length>8)return;if(n==='0'&&k!=='.')D.x=D.x.slice(0,-1);D.x+=k==='.'&&!n?'0.':k}
+ amount();
+}
+function saveEntry(again){
+ const a=calc(D.x);if(a<=0)return toast(t('needAmt'));if(D.t==='x'&&(!D.to||D.f===D.to))return toast(t('needTwo'));
+ const old=D.id?DB.e[D.id]:null,d=D.d||today(),h=D.h||(D.d?$('dt').value.slice(11,16):nowH())||'12:00';
+ const v={t:D.t,a,c:D.t==='x'?null:D.c,f:D.f,to:D.t==='x'?D.to:null,n:$('nt').value.trim(),d,h,at:old?.at||Date.now()},id=D.id||nid(),ops=[];
+ if(D.t==='e'&&D.cl){const c=D.cl.a??a;if(c>a)return toast(t('claimBig'));v.cl={...D.cl,a:c,w:D.cl.w||'',fl:D.cl.a==null||undefined};if(!v.cl.fl)delete v.cl.fl}
+ if(old?.r)v.r=old.r;if(old?.auto)v.auto=1;
+ if(D.pb){v.p=nid();keepPhoto(v.p,D.pb)}else if(D.p)v.p=D.p;
+ const f=$('rp').value;if(f&&!D.id){const r=nid(),dd=+d.slice(8);v.r=r;ops.push(['ru',r,{f,dd,next:step(d,f,dd),v:{t:v.t,a,c:v.c,f:v.f,to:v.to,n:v.n,h}}])}
+ ops.push(['e',id,v]);if(D.inb)ops.push(['inb',D.inb,{x:1}]);
+ P.last=D.f;ls('prefs',P);const again0={t:D.t,c:D.c,f:D.f,to:D.to,d:D.d,h:D.h};if(!again)$('entry').close();
+ if(!D.id&&!again)S.d=d;put(...ops);if(f)due();
+ const B=bud().all,L=B?B-sum(inM(d.slice(0,7)),'e'):0;
+ toast(t('saved',{n:ename(v),v:money(a)})+(B&&v.t==='e'?' · '+t(L<0?'bOver':'bLeft',{v:money(Math.abs(L))}):''));if(again)openEntry(again0);
+}
+function rm(id){const o=DB.e[id];if(!o||o.x)return;put(['e',id,{x:1,d:o.d}]);toast(t('deleted'),()=>put(['e',id,o]))}
+function claimForm(){
+ const c=D.cl;form(t('claim'),grp(fld('a',t('claimAmt'),c&&c.a!=null&&!c.fl?dec(c.a):'',`inputmode="decimal" placeholder="${t('fullAmt')}"`)+fld('w',t('claimWho'),c?.w||'',`maxlength="40" placeholder="${t('claimWhoP')}"`))+`<p class="note">${t('claimsHint')}</p>`,d=>{const s=d.get('a').trim();if(!isNum(s))return toast(t('needNum'));const a=s?toC(s):null;if(a!==null&&a<=0)return toast(t('needAmt'));D.cl={a,w:d.get('w').trim(),...(c?.dn?{dn:c.dn,to:c.to}:{})};marks();left();return true},c?()=>{D.cl=null;marks();left()}:null,t('notClaim'))}
+function got(id){const e=DB.e[id];if(!e?.cl)return;if(e.cl.dn){const{dn,to,...c}=e.cl;return put(['e',id,{...e,cl:c}])}
+ form(t('gotIt'),grp(`<label class="f"><span>${t('gotTo')}</span><select name="to">${acOpts(e.f)}</select></label>`+fld('dn',t('dateTime').split(/ and |和|와 |และ/)[0],today(),'type="date"')),d=>{put(['e',id,{...DB.e[id],cl:{...e.cl,to:d.get('to'),dn:validD(d.get('dn'))?d.get('dn'):today()}}]);toast(t('claimed',{v:money(e.cl.a)}));return true})}
+
+/* ---------- photo and crop ---------- */
+let onPick=null,CR=null;
+async function photo(){
+ const d=D;onPick=b=>{D.pb=b;D.pu=URL.createObjectURL(b);marks();photo()};
+ const has=D.pb||D.p,u=D.pb?D.pu:D.p?await getPhoto(D.p):null;if(D!==d)return;
+ $('photoB').innerHTML=(u?`<img src="${u}" alt="${t('photo')}">`:has?`<p class="note">${t('noPhoto')}</p>`:'')+`<button class="wide b" data-a="pickF" data-v="fCam">${t('takePhoto')}</button><button class="wide b" data-a="pickF" data-v="fGal">${t('choosePhoto')}</button>`+(u?`<button class="wide b" data-a="recrop">${t('cropAgain')}</button>`:'')+(has?`<button class="wide" data-a="noPh">${t('remove')}</button>`:'');
+ if(!$('photo').open)$('photo').showModal();
+}
+async function openCrop(src,sq,cb){
+ const im=new Image;im.src=typeof src==='string'?src:URL.createObjectURL(src);try{await im.decode()}catch{return toast(t('badPhoto'))}
+ const k=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+ CR={c,sq,cb};$('whole').hidden=!!sq;if(!$('crop').open)$('crop').showModal();stage();
+}
+function stage(){
+ const{c,sq}=CR,W=$('stage').parentElement.clientWidth-32,H=innerHeight*.5,k=Math.min(W/c.width,H/c.height),w=c.width*k,h=c.height*k;
+ Object.assign(CR,{k,w,h});$('stage').style.width=w+'px';$('stage').style.height=h+'px';const m=Math.min(w,h);
+ CR.r=sq?{x:(w-m)/2,y:(h-m)/2,w:m,h:m}:{x:w*.06,y:h*.06,w:w*.88,h:h*.88};
+ $('stage').replaceChildren(c);const e=document.createElement('div');e.id='rect';e.innerHTML='<i data-c="0"></i><i data-c="1"></i><i data-c="2"></i><i data-c="3"></i>';$('stage').append(e);rect();
+}
+const rect=()=>{const{r}=CR,s=$('rect').style;s.left=r.x+'px';s.top=r.y+'px';s.width=r.w+'px';s.height=r.h+'px'};
+{let g=null;const S0=$('stage'),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+ S0.addEventListener('pointerdown',e=>{const c=e.target.dataset?.c;if(c===undefined&&e.target.id!=='rect')return;e.preventDefault();S0.setPointerCapture(e.pointerId);g={c,x:e.clientX,y:e.clientY,r:{...CR.r}}});
+ S0.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,o=g.r,{w,h,sq}=CR,min=Math.min(40,w,h);let r={...o};
+  if(g.c===undefined){r.x=cl(o.x+dx,0,w-o.w);r.y=cl(o.y+dy,0,h-o.h)}
+  else{const L=g.c%2==0,T=g.c<2,R0=o.x+o.w,B0=o.y+o.h;
+   if(sq){const lim=Math.min(L?R0:w-o.x,T?B0:h-o.y),s=cl(o.w+(L?-dx:dx),min,lim);r={w:s,h:s,x:L?R0-s:o.x,y:T?B0-s:o.y}}
+   else{if(L){r.x=cl(o.x+dx,0,R0-min);r.w=R0-r.x}else r.w=cl(o.w+dx,min,w-o.x);if(T){r.y=cl(o.y+dy,0,B0-min);r.h=B0-r.y}else r.h=cl(o.h+dy,min,h-o.y)}}
+  CR.r=r;rect()});
+ for(const n of['pointerup','pointercancel'])S0.addEventListener(n,()=>g=null)}
+function cropOk(all){
+ const{c,r,k,sq,cb}=CR,q=all===true?{x:0,y:0,w:c.width,h:c.height}:{x:r.x/k,y:r.y/k,w:r.w/k,h:r.h/k},m=sq?Math.min(1,96/q.w):Math.min(1,1280/Math.max(q.w,q.h)),o=document.createElement('canvas');
+ o.width=Math.max(1,Math.round(q.w*m));o.height=Math.max(1,Math.round(q.h*m));o.getContext('2d').drawImage(c,q.x,q.y,q.w,q.h,0,0,o.width,o.height);$('crop').close();
+ if(sq)cb(o.toDataURL('image/jpeg',.85));else o.toBlob(b=>b?cb(b):toast(t('badPhoto')),'image/jpeg',.82);
+}
+function rot(){const{c}=CR,o=document.createElement('canvas');o.width=c.height;o.height=c.width;const x=o.getContext('2d');x.translate(o.width,0);x.rotate(Math.PI/2);x.drawImage(c,0,0);CR.c=o;stage()}
+for(const i of['fCam','fGal'])$(i).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)openCrop(f,onPick?.sq,onPick)});
+
+/* ---------- search ---------- */
+let F={};
+function openFind(f={}){F=f;$('q').value='';results();$('find').showModal();if(!f.c)$('q').focus()}
+function results(){
+ const q=$('q').value.trim().toLowerCase();let l=E;if(F.c)l=l.filter(e=>val(e,F.k)>0&&e.d>=F.a&&e.d<=F.b&&(CT[e.c]?e.c:'?')===F.c);
+ if(q)l=l.filter(e=>[e.n,ename(e),aname(e.f),e.to?aname(e.to):'',(e.a/100).toFixed(2),e.d,mName(e.d),e.cl?.w].join(' ').toLowerCase().includes(q));
+ const o=sum(l,'e'),i=sum(l,'i');$('found').innerHTML=!q&&!F.c?`<p style="padding:0 16px" class="note">${t('found',{n:E.length})}</p>`:`<p style="margin:4px 16px 10px">${F.c?`<b>${esc(cname(F.c))}</b> · `:''}${t('found',{n:l.length})}${o?' · '+t('spent')+' '+money(o):''}${i?' · '+t('received')+' '+money(i):''}</p>${l.length?`<div class="list">${l.slice(0,200).map(e=>item(e,{date:1})).join('')}</div>`:''}`;
+}
+
+/* ---------- small forms ---------- */
+let onForm=null,onDel=null;
+function form(title,html,save,del,dt){$('frmT').textContent=title;onForm=save;onDel=del;$('frmB').innerHTML=html+(del?`<button type="button" class="wide" data-a="frmDel">${dt||t('delete')}</button>`:'');if(!$('frm').open)$('frm').showModal();$('frmB').scrollTop=0}
+const fld=(n,l,v,x='')=>`<label class="f"><span>${l}</span><input id="f-${n}" name="${n}" value="${esc(v)}" autocomplete="off" ${x}></label>`,grp=h=>`<div class="list">${h}</div>`;
+function banks(k){const ids=k==='d'?['card','loan','ptptn','maybank','cimb','pbb','rhb','hlb','other']:Object.keys(BANKS).filter(b=>!DEBTS.includes(b));openSub(t('chooseBank'),()=>`<div class="banks">${ids.map(b=>`<button data-a="bank" data-v="${b}" data-k="${k}">${badge({bk:b})}${esc(bname(b))}</button>`).join('')}</div>`)}
+function acctForm(id,bk,k){
+ const v=AC[id]||{bk,k,b:0},bal=id?balances()[id]:0,used=id&&E.some(e=>e.f===id||e.to===id||e.cl?.to===id),debt=v.k==='d';let ic=v.ic||'';
+ const draw=()=>`<div style="display:flex;justify-content:center;gap:14px;align-items:center;margin:4px 0 16px" id="acIc">${badge({bk:v.bk,ic})}<button type="button" class="link" data-a="ownIc">${t('ownIcon')}</button>${ic?`<button type="button" class="link" data-a="stdIc">${t('bankIcon')}</button>`:''}</div>`;
+ form(t(id?'editAccount':'newAccount'),draw()+grp(fld('n',t('name'),v.n||bname(v.bk),'maxlength="30"')+`<label class="f"><span>${t('kind')}</span><select name="k"><option value="a">${t('asset')}</option><option value="d" ${debt?'selected':''}>${t('debt')}</option></select></label>`+fld('b',t(debt?'owedNow':'balNow'),id?dec(debt?-bal:bal):'','inputmode="decimal" placeholder="0.00"'))+`<p class="note">${t('accHint')}</p>`,d=>{
+  const n=d.get('n').trim(),s=d.get('b').trim();if(!n)return toast(t('needName'));if(!isNum(s))return toast(t('needNum'));const kd=d.get('k'),w=kd==='d'?-toC(s):toC(s),now=id?balances()[id]:0;
+  put(['ac',id||nid(),{bk:v.bk,k:kd,b:(v.b||0)+w-now,o:v.o??Date.now(),...(n!==bname(v.bk)?{n}:{}),...(ic?{ic}:{})}]);if($('sub').open)$('sub').close();return true},
+  id&&accs().length>1?()=>{const o={...v};put(['ac',id,used?{...o,hid:true}:{x:1}]);toast(t(used?'accClosed':'gone'),()=>put(['ac',id,o]))}:null,used?t('closeAcc'):t('delete'));
+ icon.set=x=>{ic=x;$('acIc').outerHTML=draw()};
+}
+const icon={set:null};
+const looks=(i,p)=>`<fieldset><legend>${t('icon')}</legend><div class="pick">${PICKS.map(k=>`<label><input type="radio" name="i" value="${k}" aria-label="${k}" ${k===i?'checked':''}><span>${ico(k)}</span></label>`).join('')}</div></fieldset><fieldset><legend>${t('colour')}</legend><div class="pick">${[0,1,2,3,4,5].map(k=>`<label><input type="radio" name="p" value="${k}" aria-label="${k+1}" ${k===p?'checked':''}><span class="p${k}"></span></label>`).join('')}</div></fieldset>`;
+function catForm(id,k){const v=CT[id]||{i:'star',p:3,k:k||'e'};form(t(id?'editCat':'newCat'),grp(fld('n',t('name'),id?cname(id):'','maxlength="20"'))+looks(v.i,v.p),d=>{const n=d.get('n').trim();if(!n)return toast(t('needName'));const c=id||nid(),r={i:d.get('i'),p:+d.get('p'),k:v.k,o:v.o??Object.keys(CT).length};if(!(t.has('c_'+c)&&n===t('c_'+c)))r.n=n;put(['cat',c,r]);if($('entry').open){D.c=c;drawEntry()}return true},id&&cats(v.k).length>1?()=>{const o={...v};put(['cat',id,{...o,hid:true}]);toast(t('gone'),()=>put(['cat',id,o]))}:null,t('remove'))}
+function budForm(){const b=bud(),c=cats('e'),nl=`inputmode="decimal" placeholder="${t('noLimit')}"`;form(t('budget'),grp(fld('all',t('wholeMonth'),b.all?dec(b.all):'',nl))+`<p class="note">${t('catLimits')}</p>`+grp(c.map(([k])=>fld('c_'+k,esc(cname(k)),b.c?.[k]?dec(b.c[k]):'',nl)).join('')),d=>{for(const[,v]of d)if(!isNum(v)||/[-−]/.test(v))return toast(t('needNum'));put(['set','bud',{v:{all:toC(d.get('all')),c:Object.fromEntries(c.map(([k])=>[k,toC(d.get('c_'+k))]).filter(x=>x[1]))}}]);return true})}
+
+/* ---------- settings ---------- */
+let subF=null;function openSub(title,f){$('subT').textContent=title;subF=f;drawSub();if(!$('sub').open)$('sub').showModal();$('subB').scrollTop=0}
+const drawSub=()=>{if(subF){$('subB').innerHTML=subF();state()}};
+const THEMES=[['#A8412B','#1F4C78','#2C6E5E'],['#245A8A','#B4553A','#D9A441'],['#2C6B5B','#A8412B','#F1DDB8'],['#7C3247','#2B5F8F','#D98C8C'],['#8F5A1C','#D3A552','#1F6E86']];
+const sel=(id,l,o,v)=>`<label class="f"><span>${l}</span><select id="${id}">${o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v??'')?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
+const nav=(a,l,v='',c='')=>`<button class="it" data-a="${a}"><span class="t"><span>${l}</span></span><span class="v ${c}">${v}</span>${ico('r','go2')}</button>`;
+let verT='';
+function settings(){
+ const f=document.activeElement?.id,y=$('setb').scrollTop,dn=new Intl.DisplayNames(t.loc,{type:'currency'});
+ $('setb').innerHTML=`<h2>${t('look')}</h2>${grp(sel('sLang',t('language'),LANGS,P.lang))}
+ <div class="list"><p class="lab">${t('theme')}</p><div class="tl">${THEMES.map((c,i)=>`<button data-a="theme" data-v="${i}" aria-pressed="${i==P.theme}"><span class="sw5">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${t('th'+i)}</button>`).join('')}</div></div>
+ <div class="list"><p class="lab">${t('mode')}</p><div style="padding:8px 14px 14px">${seg('mode',P.mode,[['auto',t('auto')],['light',t('light')],['dark',t('dark')]])}</div></div>
+ <div class="list"><p class="lab">${t('fontSize')}: ${t('fs'+P.fs)}</p><div class="szs">${[14,17,20,24,28].map((s,i)=>`<button data-a="fs" data-v="${i}" aria-pressed="${i==P.fs}" aria-label="${t('fs'+i)}" style="font-size:${s}px">A</button>`).join('')}</div></div>
+ ${grp(sel('sFont',t('fontStyle'),[0,1,2,3,4].map(i=>[i,t('ff'+i)]),P.ff))}
+ <h2>${t('recording')}</h2>${grp(sel('sCur',t('currency'),CURS.map(c=>[c,c+' '+dn.of(c)]),cur())+sel('sAcc',t('defAcc'),[['',t('lastUsed')],...accs().map(([k])=>[k,aname(k)])],P.acc)+sel('sWs',t('weekStart'),[1,0,6].map(d=>[d,new Date(2024,0,7+d).toLocaleDateString(t.loc,{weekday:'long'})]),P.ws))}<p class="note">${t('curHint')}</p>
+ ${grp(nav('budget',t('budget'),bud().all?money(bud().all):'')+nav('subCat',t('eCats'))+nav('subCatI',t('iCats'))+nav('subRep',t('repeats'),Object.keys(RU).length||''))}
+ <h2>${t('sync')}</h2>${grp(nav('subSync',t('syncGit'),esc(stText()),'stt')+nav('subShot',t('shortcut')))}
+ <h2>${t('data')}</h2><div class="list">${nav('csvOut',t('csvOut'))+nav('docIn',t('csvIn'))+nav('bakOut',t('bakOut'))+nav('docIn',t('bakIn'))}</div><p class="note">${t('bakNote')}</p>
+ ${grp(nav('subInst',t('install'))+nav('upd',t('update'),verT))}<button class="wide" data-a="subErase">${t('erase')}</button>`;
+ $('setb').scrollTop=y;if(f)$(f)?.focus();
+}
+const catList=k=>()=>`<div class="list">${cats(k).map(([i,c])=>`<button class="it" data-a="cat" data-v="${esc(i)}">${chip(c)}<span class="t"><span>${esc(cname(i))}</span></span>${ico('r','go2')}</button>`).join('')}</div><button class="wide b" data-a="cat" data-k="${k}">${t('newCat')}</button>`;
+const repList=()=>`<div class="list">${Object.entries(RU).map(([i,r])=>`<div class="it">${chip(cat(r.v||{}))}<span class="t"><span>${esc(r.v?.n||ename(r.v||{}))} ${money(r.v?.a||0)}</span><span>${t({w:'weekly',m:'monthly',y:'yearly'}[r.f]||'once')}, ${esc(t('nextOn',{d:validD(r.next)?fd(r.next,DMY):''}))}</span></span><button class="del" data-a="stop" data-v="${esc(i)}">${t('stop')}</button></div>`).join('')||`<p class="note" style="padding:14px 16px">${t('noRepeats')}</p>`}</div>`;
+const cp=s=>`<div class="cp"><code>${esc(s)}</code><button data-a="copy" data-c="${esc(s)}">${t('copy')}</button></div>`;
+const syncPage=()=>CF?`<div class="list"><div class="it"><span class="t"><span>${esc(CF.o+'/'+CF.r)}</span><span class="stt"></span></span></div></div><button class="wide b" data-a="syncNow">${t('syncNow')}</button><button class="wide" data-a="disc">${t('disconnect')}</button>`
+ :`<p class="note" style="margin-top:0">${t('syncP')}</p><ol class="steps"><li>${t('sy1')}</li><li>${t('sy2')}<br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">${t('openGit')}</a></li><li>${t('sy3')}</li><li>${t('sy4')}</li></ol>
+ ${grp(fld('go',t('ghUser'),location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'','autocapitalize="off" spellcheck="false"')+fld('gr',t('ghRepo'),'ledger-data','autocapitalize="off" spellcheck="false"')+fld('gt',t('ghToken'),'','type="password" placeholder="github_pat_…"'))}<p class="note">${t('ghKeep')}</p><p class="note" id="ghE" role="alert" style="color:var(--red)"></p><button class="wide p" data-a="conn">${t('connect')}</button>`;
+const shotPage=()=>`<p class="note" style="margin-top:0">${t('scP')}</p>${CF?`<ol class="steps"><li>${t('sc1')}</li><li>${t('sc2')}</li><li>${t('sc3')}</li><li>${t('sc4')}</li><li>${t('sc5')}${cp('yyyyMMddHHmmss')}</li><li>${t('sc6')}${cp(`https://api.github.com/repos/${CF.o}/${CF.r}/contents/inbox/DATE.txt`)}</li><li>${t('sc7')}<div class="cp"><code>Bearer github_pat_••••</code><button data-a="copyT">${t('copy')}</button></div></li><li>${t('sc8')}</li><li>${t('sc9')}</li><li>${t('sc10')}</li></ol><p class="note" style="margin-top:0">${t('scNote')}</p>`:`<div class="list"><p style="padding:14px 16px">${t('scNeed')}</p></div><button class="wide p" data-a="subSync" style="margin:-8px 0 20px">${t('syncGit')}</button>`}
+ <h2>${t('tryShot')}</h2><textarea class="fi" id="shotT" placeholder="${t('tryShotP')}" aria-label="${t('tryShotP')}"></textarea><button class="wide b" data-a="readT">${t('readIt')}</button>`;
+async function conn(){
+ const v=i=>$('f-'+i).value.trim(),c={o:v('go'),r:v('gr'),t:v('gt')};if(!c.o||!c.r||!c.t)return;const say=s=>{if($('ghE'))$('ghE').textContent=s};say(t('syncing'));CF=c;
+ try{const x=await SY.check();if(!x.priv)throw{m:t('syncPub')};if(x.push===false)throw{m:t('syncRO')};ls('gh',c);META={};document.activeElement?.blur();drawSub();await sync();render()}catch(e){CF=null;say(e.m||why(e))}
+}
+
+/* ---------- import and export ---------- */
+async function give(name,text,type){const f=new File([text],name,{type});try{if(/iP(hone|ad|od)/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+const TY={e:'Expense',i:'Income',x:'Transfer'},enC=id=>CT[id]?.n||DICT['c_'+id]?.[0]||'Other',enA=id=>{const a=AC[id]||DB.ac[id];return a?a.n||BANKS[a.bk]?.[0]||'Other':''};
+function csvOut(){const c=s=>{s=String(s??'');if(/^[=+\-@\t]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};give(`ledger-${today()}.csv`,'\ufeff'+['Date,Time,Type,Category,Amount,Account,To account,Note,Claim,Claim from,Claim received',...E.map(e=>[e.d,e.h||'',TY[e.t],c(e.t==='x'?'Transfer':enC(e.c)),(e.a/100).toFixed(2),c(enA(e.f)),c(e.to?enA(e.to):''),c(e.n),e.cl?(e.cl.a/100).toFixed(2):'',c(e.cl?.w),e.cl?.dn||''].join(','))].join('\r\n'),'text/csv')}
+function parseCSV(s){const o=[];let r=[],f='',q=false;s=s.replace(/^\ufeff/,'');for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;r.push(f);o.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);o.push(r)}return o.filter(r=>r.some(Boolean))}
+function csvIn(s){
+ const[h,...rows]=parseCSV(s),ix=n=>h.findIndex(x=>x.trim().toLowerCase()===n),g=(r,n)=>{const i=ix(n);return i<0?'':(r[i]||'').trim().replace(/^'(?=[=+\-@])/,'')};if(ix('date')<0||ix('amount')<0)throw 0;
+ const ops=[],na={},acc=n=>{if(!n)return defAcc();const x=n.toLowerCase(),k=Object.keys(AC).find(k=>[enA(k),aname(k)].some(y=>y.toLowerCase()===x));if(k)return k;if(na[x])return na[x];const id=nid();const b=Object.keys(BANKS).find(b=>BANKS[b][0].toLowerCase()===x||BANKS[b][4]?.test(n))||(x==='bank'?'other':'other');ops.push(['ac',id,{bk:b,k:DEBTS.includes(b)?'d':'a',b:0,o:Date.now()+ops.length,n}]);return na[x]=id};
+ let n=0;rows.forEach((r,i)=>{const d=g(r,'date'),a=Math.abs(toC(g(r,'amount')));if(!validD(d)||!a)return;const T=g(r,'type').toLowerCase(),ty=T.startsWith('inc')?'i':T.startsWith('tra')?'x':'e',cn=g(r,'category').toLowerCase(),c=ty==='x'?null:Object.keys(CT).find(k=>CT[k].k===ty&&[CT[k].n,...(DICT['c_'+k]||[])].some(y=>y?.toLowerCase()===cn))||(ty==='i'?'oin':'oth'),ca=toC(g(r,'claim'));
+  const v={t:ty,a,c,f:acc(g(r,'account')),to:ty==='x'?acc(g(r,'to account')):null,n:g(r,'note').slice(0,120),d,h:/^\d\d:\d\d$/.test(g(r,'time'))?g(r,'time'):'12:00',at:i};if(ca&&ty==='e'){v.cl={a:Math.min(a,ca),w:g(r,'claim from')};if(validD(g(r,'claim received'))){v.cl.dn=g(r,'claim received');v.cl.to=v.f}}
+  const id='c'+Store.hash(r.join('|')+rows.slice(0,i).filter(q=>q.join('|')===r.join('|')).length);if(!DB.e[id]||DB.e[id].x){ops.push(['e',id,v]);n++}});
+ if(ops.length)put(...ops);toast(t('imported',{n}));
+}
+$('fDoc').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const s=await f.text();if(/^\s*\{/.test(s)){const o=JSON.parse(s);if(o.app!=='dunhuang-ledger')throw 0;const n=mergeInto(DB,o.db);if(o.prefs&&typeof o.prefs==='object'){for(const k of['theme','fs','ff'])if([0,1,2,3,4].includes(+o.prefs[k]))P[k]=+o.prefs[k];ls('prefs',P);look()}build();render();keep();later();toast(t('imported',{n}))}else csvIn(s)}catch{toast(t('badFile'))}});
+
+/* ---------- updates: GitHub gives every deploy a new tag ---------- */
+let ver=null;const busy=()=>!!document.querySelector('dialog[open]');
+async function tag(){const r=await Promise.all(['app.js','app.css','./'].map(f=>fetch(f,{method:'HEAD',cache:'no-store'})));if(r.some(x=>!x.ok))throw 0;const m=r[0].headers.get('last-modified');if(m)verT=new Date(m).toLocaleString(t.loc,{...DM,hour:'2-digit',minute:'2-digit'});return r.map(x=>x.headers.get('etag')).join()}
+async function upd(say){try{const v=await tag();if(ver&&v!==ver){if(say===true||!busy()){toast(t('updating'));setTimeout(()=>location.reload(),500)}return}ver=v;if(say===true){toast(t('updated'));settings()}}catch{if(say===true)toast(t('syncOffline'))}}
+
+let tt;function toast(m,undo){const e=$('toast'),o=[...document.querySelectorAll('dialog[open]')];clearTimeout(tt);(top0(o)||document.body).append(e);e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=t('undo');b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;tt=setTimeout(()=>e.hidden=true,undo?7000:3200)}
+const stack=[];const top0=o=>stack.filter(d=>o.includes(d)).pop();
+for(const d of document.querySelectorAll('dialog')){const s=d.showModal.bind(d);d.showModal=()=>{s();stack.push(d)};d.addEventListener('close',()=>{const i=stack.lastIndexOf(d);if(i>=0)stack.splice(i,1);if(d.contains($('toast')))(top0([...document.querySelectorAll('dialog[open]')])||document.body).append($('toast'))})}
+
+/* ---------- actions ---------- */
+let py;const years=()=>{$('monY').textContent=fd(py+'-01',{year:'numeric'});$('monG').innerHTML=[...Array(12)].map((_,i)=>{const m=py+'-'+p2(i+1);return`<button data-a="setM" data-v="${m}" aria-pressed="${m===M()}">${fd(m,{month:'short'})}</button>`}).join('')};
+const clip=async s=>{try{await navigator.clipboard.writeText(s);toast(t('copied'))}catch{toast(t('syncBad'))}};
+const toMonth=m=>m===today().slice(0,7)?today():m+'-01';
+const A={
+ tab(v){S.tab=v;S.hit=null;render();scrollTo(0,0)},new(){openEntry()},newOn(){openEntry(S.d===today()?{}:{d:S.d})},newClaim(){openEntry({cl:{a:null,w:''}})},
+ mv(v){S.hit=null;S.d=S.tab==='stats'?shift(S.d,+v,S.per):toMonth(addM(S.d,+v).slice(0,7));render()},month(){py=+S.d.slice(0,4);years();$('mon').showModal()},yr(v){py+=+v;years()},setM(v){S.d=toMonth(v);S.hit=null;$('mon').close();render()},
+ day(v){S.d=v;render()},dayGo(v){S.d=v;S.tab='calendar';render();scrollTo(0,0)},per(v){S.per=v;S.hit=null;render()},kind(v){S.kind=v;S.hit=null;render()},hit(v){S.hit=S.hit===v?null:v;render()},
+ drill(v){if(v==='*')return;const r=period();openFind({c:v,k:S.kind,a:r.a,b:r.b})},find(){openFind()},set(){settings();$('set').showModal()},hide(){pref('hide',!P.hide)},
+ edit(v){const e=E.find(x=>x.id===v);if(e)openEntry({...e,to:e.to||undefined,x:dec(e.a),h:e.h||'12:00',cl:e.cl?{...e.cl,a:e.cl.fl?null:e.cl.a}:null})},
+ allOk(){put(...E.filter(e=>e.s).map(e=>{const{s,...v}=bare(e);return['e',e.id,v]}))},fixShot(k){const v=DB.inb[k];openEntry({d:v.d,h:v.h,inb:k});toast(v.tx.replace(/\s+/g,' ').slice(0,140))},dropShot(k){const o=DB.inb[k];put(['inb',k,{x:1}]);toast(t('deleted'),()=>put(['inb',k,o]))},
+ type(v){D.t=v;if(v!=='x'&&CT[D.c]?.k!==v)D.c=cats(v)[0]?.[0];drawEntry()},pick(v){D.c=v;for(const b of $('cats').querySelectorAll('[data-a=pick]'))b.setAttribute('aria-pressed',b.dataset.v===v)},
+ hint(v){const e=E.find(x=>x.id===v);if(!e)return;const n=$('nt');Object.assign(D,{c:e.c,f:AC[e.f]&&!AC[e.f].hid?e.f:D.f,to:e.to||D.to});if(!D.x)D.x=dec(e.a);n.value=e.n;drawEntry()},
+ key,save(){saveEntry()},again(){saveEntry(true)},delEntry(){$('entry').close();rm(D.id)},rm,claimForm,got,photo,
+ pickF(v){$(v).click()},noPh(){D.p=D.pb=null;marks();$('photo').close()},async recrop(){const u=D.pb?D.pu:await getPhoto(D.p);if(u)openCrop(u,false,onPick)},cropOk(){cropOk()},whole(){cropOk(true)},rot,
+ acct(v){acctForm(v)},newAcc:banks,bank(v,b){acctForm(null,v,b.dataset.k)},ownIc(){onPick=x=>icon.set(x);onPick.sq=true;$('fGal').click()},stdIc(){icon.set('')},
+ cat(v,b){catForm(v,b.dataset.k||D?.t)},budget:budForm,frmDel(){$('frm').close();onDel()},stop(v){const r=RU[v];put(['ru',v,{x:1}]);toast(t('gone'),()=>put(['ru',v,r]))},
+ theme(v){pref('theme',+v)},mode(v){pref('mode',v)},fs(v){pref('fs',+v)},
+ subCat(){openSub(t('eCats'),catList('e'))},subCatI(){openSub(t('iCats'),catList('i'))},subRep(){openSub(t('repeats'),repList)},subSync(){openSub(t('syncGit'),syncPage)},subShot(){openSub(t('shortcut'),shotPage)},subInst(){openSub(t('install'),()=>`<div class="list"><p style="padding:14px 16px;line-height:1.5">${t('installP')}</p></div>`)},
+ subErase(){openSub(t('erase'),()=>`<div class="list"><p style="padding:14px 16px;line-height:1.5">${t('eraseP')}</p></div><button class="wide" data-a="erase">${t('erase')}</button>`)},
+ async erase(){CF=null;clearTimeout(lt);ls('gh',null);for(const s of['kv','photo','pend'])await idb.clear(s).catch(()=>{});location.reload()},
+ conn,syncNow:sync,disc(){CF=null;ls('gh',null);st='';drawSub();render()},copy(v,b){clip(b.dataset.c)},copyT(){clip('Bearer '+CF.t)},
+ readT(){const r=parseShot($('shotT').value,{d:today(),h:nowH()});if(!r.a)return toast(t('shotFail'));const v=fill(r);keep();$('sub').close();$('set').close();openEntry({...v,to:undefined,x:dec(v.a)})},
+ csvOut,docIn(){$('fDoc').click()},bakOut(){give(`ledger-backup-${today()}.json`,JSON.stringify({app:'dunhuang-ledger',v:1,db:DB,prefs:P}),'application/json')},upd(){upd(true)},
+ close(v,b){b.closest('dialog').close()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)return void A[b.dataset.a](b.dataset.v,b);if(e.target.tagName==='DIALOG'&&!/entry|frm|crop/.test(e.target.id))e.target.close()});
+$('frmB').addEventListener('submit',e=>{e.preventDefault();if(onForm(new FormData(e.target))===true)$('frm').close()});
+$('q').addEventListener('input',results);
+for(const i of['q','nt'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;
+ if(i==='dt'){D.d=v?v.slice(0,10):null;D.h=v?v.slice(11,16):null;left()}if(i==='ac'||i==='tf')D.f=v;if(i==='tt')D.to=v;if(i==='rp')marks();
+ if(i==='sLang')pref('lang',v);if(i==='sFont')pref('ff',+v);if(i==='sCur')put(['set','cur',{v}]);if(i==='sAcc')pref('acc',v);if(i==='sWs')pref('ws',+v)});
+$('entry').addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;const k={Backspace:'del','-':'−',',':'.'}[e.key]||e.key;if(/^(\d|\.|\+|−|del)$/.test(k)){e.preventDefault();key(k)}});
+for(const h of document.querySelectorAll('.hd')){const d=h.closest('dialog');let y0=null,dy=0;
+ h.addEventListener('pointerdown',e=>{if(e.target.tagName==='INPUT')return;y0=e.clientY;dy=0;d.classList.remove('bk')});
+ h.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){if(!h.hasPointerCapture(e.pointerId))h.setPointerCapture(e.pointerId);d.style.transform=`translateY(${dy}px)`}});
+ const end=e=>{if(y0===null)return;y0=null;d.classList.add('bk');d.style.transform='';if(e.type==='pointerup'&&dy>90)d.close()};h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)}
+for(const b of document.querySelectorAll('.x'))b.innerHTML=ico(b.dataset.a==='delEntry'?'bin':b.dataset.v<0?'l':'r');
+
+/* ---------- keep up with the phone: date, light or dark, new version, screenshots ---------- */
+let seen=today();
+function tick(){if(P.mode==='auto'&&(dark.matches?'dark':'light')!==R.dataset.mode){look();render()}const n=today();if(n!==seen){if(S.d===seen)S.d=n;else if(M()===seen.slice(0,7)&&S.d>seen)S.d=n;seen=n;due();render();if($('entry').open&&!D.d&&!D.id)$('dt').value=n+'T'+nowH()}}
+function wake(){if(document.hidden)return;look();tick();render();sync();upd()}
+document.addEventListener('visibilitychange',wake);addEventListener('pageshow',e=>{if(e.persisted)wake()});addEventListener('online',()=>sync());
+setInterval(tick,5000);setInterval(()=>{if(!document.hidden)sync()},30000);setInterval(()=>{if(!document.hidden)upd()},120000);
+
+(async()=>{
+ look();
+ try{DB={...blank(),...await idb.get('kv','db')};META=await idb.get('kv','meta')||{}}catch{noStore=true;setTimeout(()=>toast(t('noStore')),500)}
+ build();render();if(CF)await sync();due();upd();navigator.storage?.persist?.().catch(()=>{});
+ if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+})();

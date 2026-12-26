@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="0" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>Dunhuang Ledger</title>
+<meta name="description" content="A private money tracker with budgets, bank balances, claims and Back Tap screenshot recording.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F1E3CB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ledger">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'sha256-EZI5nAWlnfrx6G87m5UfuJs3YkaywD5MBwkYwpjj4bY=';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' blob: data:;connect-src 'self' https://api.github.com">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<script>(()=>{let p={};try{p=JSON.parse(localStorage.getItem('prefs'))||{}}catch{}const r=document.documentElement;r.dataset.theme=p.theme||0;r.dataset.mode=p.mode==='light'||p.mode==='dark'?p.mode:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'})()</script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><div class="w" id="top"></div></header>
+<h1 class="w big" id="big"></h1>
+<div class="w"><div class="hero">
+<svg class="mural" viewBox="0 0 720 300" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m2a)"/><stop offset="1" style="stop-color:var(--m2b)"/></linearGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m3a)"/><stop offset="1" style="stop-color:var(--m3b)"/></linearGradient>
+<linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m1a)"/><stop offset="1" style="stop-color:var(--m1b)"/></linearGradient>
+</defs>
+<path d="M0 230Q50 160 98 214Q140 140 196 206Q250 150 300 212Q344 158 392 208Q440 146 494 204Q548 140 600 200Q650 150 720 214V300H0Z" fill="url(#go)"/>
+<path d="M0 262Q36 196 84 240Q122 180 170 236Q206 200 244 246Q300 176 352 240Q392 196 436 244Q484 178 540 236Q584 190 628 240Q672 186 720 236V300H0Z" fill="url(#gb)" stroke="#DDA945" stroke-width="2"/>
+<path d="M0 282Q48 232 104 270Q146 222 196 268Q236 238 276 274Q326 226 384 268Q430 232 474 272Q520 226 574 268Q620 234 660 272Q690 246 720 262V300H0Z" fill="url(#gg)" stroke="#F1DDB8" stroke-width="2"/>
+</svg>
+<svg class="sky" viewBox="155 0 410 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<circle cx="488" cy="100" r="41" fill="#DDA945"/><circle cx="488" cy="100" r="33" fill="none" style="stroke:var(--wall)" stroke-width="2"/><circle cx="488" cy="100" r="25" fill="#EBC677"/>
+<g fill="none" stroke-linecap="round">
+<path d="M720 60C650 20 600 96 540 74S470 30 420 62" style="stroke:var(--rb)" stroke-width="9"/>
+<path d="M720 74C655 36 602 110 542 88S474 48 428 76" stroke="#F1DDB8" stroke-width="4"/>
+<path d="M720 92C660 60 610 122 556 104" stroke="#5FA08B" stroke-width="7"/>
+</g>
+<g fill="#F1DDB8" transform="translate(0 30)"><path id="cl" d="M268 196c-10 0-14-12-4-15 1-12 17-13 20-3 9-6 19 3 14 11 8 1 7 7 2 7Z"/><use href="#cl" x="330" y="14"/><use href="#cl" x="-190" y="4"/></g>
+</svg>
+<div id="fig"></div>
+</div></div>
+<main class="w" id="view"></main>
+<nav><div id="nav"></div></nav>
+
+<dialog id="entry" class="tall"><div class="hd"><button class="tx" data-a="close" data-i="cancel"></button><h2 id="eT"></h2><button class="x r" data-a="delEntry" id="eDel" data-l="delete"></button></div>
+<div class="seg" id="types"></div>
+<div id="cats"></div>
+<div class="pad">
+<div id="amt" aria-live="polite"></div><div id="left" aria-live="polite"></div>
+<div id="hint"></div>
+<div class="opts"><select id="ac" data-l="account"></select><input type="datetime-local" id="dt" data-l="dateTime"></div>
+<div class="nrow"><input id="nt" maxlength="120" data-p="note" data-l="note" autocomplete="off" enterkeyhint="done"><button class="ib" id="bC" data-a="claimForm" data-l="claim"></button><button class="ib" id="bP" data-a="photo" data-l="photo"></button><label class="ib" id="bR"><span></span><select id="rp" data-l="repeat"></select></label></div>
+<div class="keys" id="keys"></div></div></dialog>
+
+<dialog id="find" class="tall"><div class="hd s"><input class="fi" id="q" type="search" data-p="searchP" data-l="search" autocomplete="off"><button class="tx" data-a="close" data-i="cancel"></button></div><div class="bd" id="found"></div></dialog>
+<dialog id="set" class="tall"><div class="hd"><h2 data-i="settings"></h2><button class="tx r" data-a="close" data-i="done"></button></div><div class="bd set" id="setb"></div></dialog>
+<dialog id="sub" class="tall"><div class="hd"><button class="tx" data-a="close" data-i="back"></button><h2 id="subT"></h2></div><div class="bd set" id="subB"></div></dialog>
+<dialog id="mon"><div class="hd"><button class="x" data-a="yr" data-v="-1" data-l="prev"></button><h2 id="monY"></h2><button class="x r" style="color:var(--blue)" data-a="yr" data-v="1" data-l="next"></button></div><div class="bd"><div class="mg" id="monG"></div></div></dialog>
+<dialog id="frm"><div class="hd"><button class="tx" data-a="close" data-i="cancel"></button><h2 id="frmT"></h2><button class="tx r" form="frmB" data-i="save"></button></div><form class="bd" id="frmB" novalidate></form></dialog>
+<dialog id="photo"><div class="hd"><h2 data-i="photo"></h2><button class="tx r" data-a="close" data-i="done"></button></div><div class="bd" id="photoB"></div></dialog>
+<dialog id="crop"><div class="hd"><button class="tx" data-a="close" data-i="cancel"></button><h2 data-i="crop"></h2><button class="tx r" data-a="cropOk" data-i="done"></button></div><div class="bd"><div id="stage"></div><button class="wide b" data-a="rot" data-i="rotate"></button><button class="wide b" data-a="whole" id="whole" data-i="useAll"></button></div></dialog>
+<input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fGal" accept="image/*" hidden><input type="file" id="fDoc" accept=".csv,.json,text/csv,application/json" hidden>
+<div id="toast" role="status" hidden></div>
+<script src="i18n.js"></script><script src="parse.js"></script><script src="store.js"></script><script src="app.js"></script>
+</body>
+</html>
