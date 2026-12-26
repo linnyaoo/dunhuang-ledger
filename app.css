@@ -234,3 +234,50 @@ textarea.fi{height:130px;border-radius:18px;padding:12px 16px;resize:none;font-s
  #entry .keys{flex:1 0 auto;max-height:260px}#entry .keys button{height:auto!important;min-height:33px}
 }
 @media(max-height:430px) and (min-width:520px){#amt{font-size:1.5rem}#entry .hd{padding-top:6px}}
+
+/* ---- Liquid Glass: see-through bars, buttons and panels over a soft wash of the theme's colours ---- */
+:root{--blur:blur(18px) saturate(1.9)}
+[data-mode=light]{--lens:color-mix(in srgb,var(--card) 80%,transparent);--gl:color-mix(in srgb,var(--card) 58%,transparent);--sheet:color-mix(in srgb,var(--bg) 80%,transparent);--soft:color-mix(in srgb,var(--card) 74%,transparent);--wash:34%;
+ --edge:inset 0 1px .5px #fffc,inset 0 0 0 .5px #fff9,inset 0 -1px 1px #fff6;--drop:0 8px 28px #2b1b1524,0 1px 3px #2b1b1518}
+[data-mode=dark]{--lens:#ffffff1c;--gl:color-mix(in srgb,var(--card) 62%,transparent);--sheet:color-mix(in srgb,var(--bg) 78%,transparent);--soft:color-mix(in srgb,var(--card) 76%,transparent);--wash:20%;
+ --edge:inset 0 1px .5px #ffffff4d,inset 0 0 0 .5px #ffffff26,inset 0 -1px 1px #ffffff14;--drop:0 8px 28px #0007,0 1px 3px #0005}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(70vmax 60vmax at 105% -5%,color-mix(in srgb,var(--m2b) var(--wash),transparent),transparent 70%),
+ radial-gradient(60vmax 60vmax at -15% 48%,color-mix(in srgb,var(--m1b) var(--wash),transparent),transparent 70%),
+ radial-gradient(80vmax 60vmax at 100% 105%,color-mix(in srgb,var(--m3b) calc(var(--wash)*1.3),transparent),transparent 70%)}
+header{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+header::before{content:"";position:absolute;inset:0 0 -16px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);background:linear-gradient(color-mix(in srgb,var(--bg) 70%,transparent),transparent);-webkit-mask:linear-gradient(#000 50%,transparent);mask:linear-gradient(#000 50%,transparent)}
+.bar{height:56px}
+.cap,.bar .m,.tabs{background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge),var(--drop)}
+.bar .m{justify-self:center;padding:0 12px;border-radius:22px;max-width:calc(100% - 12px);font-size:min(1rem,3.7vw)}
+nav{background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 72%,transparent))}
+.tabs{position:relative}
+.tabs button{position:relative;z-index:1}.tabs [aria-current]{background:none}
+.lens{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:27px;background:var(--lens);box-shadow:var(--edge),0 2px 8px #0002;transform:translateX(calc(var(--b)*100%))}
+nav .add{-webkit-backdrop-filter:none;backdrop-filter:none}
+nav .add,.go,.keys .s,.wide.p,.pill{box-shadow:var(--edge),var(--drop)}
+[data-mode] :is(nav .add,.go,.keys .s,.wide.p){box-shadow:inset 0 1px .5px #ffffff80,inset 0 0 0 .5px #ffffff40,inset 0 -6px 12px #0000001a,var(--drop)}
+.hero{box-shadow:inset 0 1px 1px #ffffff66,inset 0 0 0 .5px #ffffff33,var(--drop)}
+.hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 1px #ffffff59,inset 0 0 0 .5px #ffffff33}
+.box,.list,.tip,.kpi div,.cal,.steps li,.banks button,.mg button,.pick,.fi,button.wide{background:var(--soft);box-shadow:var(--edge)}
+section.box .cal{background:none;box-shadow:none}
+.mg [aria-pressed=true],button.wide.p{background:var(--act)}
+.seg{background:color-mix(in srgb,var(--fill) 70%,transparent);box-shadow:inset 0 1px 3px #0000001c}
+.seg [aria-pressed=true]{background:var(--lens);box-shadow:var(--edge),0 2px 8px #0002}
+dialog{background:var(--sheet);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:var(--edge),0 -8px 40px #0003}
+dialog::backdrop{background:#17100d47}
+.pad{background:color-mix(in srgb,var(--card) 62%,transparent);box-shadow:var(--edge)}
+.keys button:not(.s),.opts input,.opts select,#nt,.ib:not(.on),#hint button{background:color-mix(in srgb,var(--bg) 66%,transparent);box-shadow:var(--edge)}
+.keys button:not(.s):active{background:var(--fill)}
+#cats [aria-pressed=true]{background:var(--soft);box-shadow:var(--edge)}
+#toast{background:#2B1B15d9;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px .5px #ffffff4d,inset 0 0 0 .5px #ffffff26,0 6px 24px #0004}
+@media(prefers-reduced-motion:no-preference){
+ .cap button,.bar .m,nav .add,.go,.keys button,.ib,.tabs button svg{transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
+ .cap button:active,nav .add:active,.tabs button:active svg{transform:scale(1.12)}.bar .m:active,.go:active,.keys button:active,.ib:active{transform:scale(1.05)}
+ .lens.go2{animation:lens .42s cubic-bezier(.3,1.25,.5,1)}
+ @keyframes lens{from{transform:translateX(calc(var(--a)*100%))}45%{transform:translateX(calc((var(--a) + var(--b))*50%)) scale(1.18,1.1)}}
+}
+/* solid surfaces for people who turn see-through effects off */
+@media(prefers-reduced-transparency:reduce){[data-mode]{--gl:var(--card);--sheet:var(--bg);--soft:var(--card);--lens:var(--fill)}body::before{display:none}}
+[data-mode=dark] .tabs [aria-current]{color:color-mix(in srgb,var(--red) 65%,#fff)}
+@media(max-width:350px){.bar .m{font-size:3.1vw;padding:0 8px;max-width:100%}}

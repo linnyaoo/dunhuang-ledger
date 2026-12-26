@@ -184,6 +184,7 @@ const V={
   h+=`<section class="box" style="padding-top:14px"><h2>${t('byAcc')}</h2>${ar.map(([a,v])=>`<div class="rk ${k==='i'?'inc':''}"><span>${badge(AC[a]||{bk:'other'})}<span class="g"><span><span>${esc(aname(a))}</span><b>${money(v)}</b></span><span class="track"><i style="width:${v/ar[0][1]*100}%"></i></span></span></span></div>`).join('')}</section>`;
   return h+`<h2 style="padding:0 16px 8px">${t('top')}</h2><div class="list">${big.slice(0,5).map(e=>item(e,{date:1})).join('')}</div>`}
 };
+let tabAt=0;
 function head(){
  const T=S.tab,r=T==='stats'?period():period(S.d,'m'),l=within(r.a,r.b),o=sum(l,'e'),i=sum(l,'i');let a='spent',f=money(o),two=[['received',money(i)],['balance',money(i-o)]];
  if(T==='assets'){const x=totals();a='netWorth';f=hid(x.as-x.de);two=[['totalAssets',hid(x.as)],['debts',hid(x.de)]]}
@@ -192,7 +193,7 @@ function head(){
  $('top').innerHTML=`<div class="bar">${T==='assets'?'<span></span><span></span>':`<div class="cap">${go(-1,'prev','l')}${go(1,'next','r')}</div><button class="m" data-a="month">${esc(r.l)}</button>`}<div class="cap"><button data-a="find" aria-label="${t('search')}">${ico('find')}</button><button data-a="set" aria-label="${t('settings')}">${ico('gear')}</button></div></div>`;
  $('big').innerHTML=`<small>${esc(fd(today(),{weekday:'long',day:'numeric',month:'long'}))}</small>${t(T)}`;
  $('fig').innerHTML=`<small>${t(a)}</small><b class="n ${f.length>12?'l':''}">${f}</b><div class="two">${two.map(([n,v])=>`<span>${t(n)}<b>${v}</b></span>`).join('')}</div>${T==='assets'?`<button class="eye" data-a="hide" aria-label="${t(P.hide?'show':'hide')}">${ico(P.hide?'noeye':'eye')}</button>`:''}`;
- $('nav').innerHTML=`<div class="tabs">${TABS.map(([k,n])=>`<button data-a="tab" data-v="${k}" ${k===T?'aria-current="page"':''}>${ico(n)}${t(k)}</button>`).join('')}</div><button class="add" data-a="new" aria-label="${t('add')}">${ico('plus')}</button>`;
+ const at=TABS.findIndex(([k])=>k===T),was=tabAt;tabAt=at;$('nav').innerHTML=`<div class="tabs"><i class="lens${was===at?'':' go2'}" style="--a:${was};--b:${at}"></i>${TABS.map(([k,n])=>`<button data-a="tab" data-v="${k}" ${k===T?'aria-current="page"':''}>${ico(n)}${t(k)}</button>`).join('')}</div><button class="add" data-a="new" aria-label="${t('add')}">${ico('plus')}</button>`;
 }
 function render(){
  const f=document.activeElement,key=f?.dataset?.a&&$('view').contains(f)?[f.dataset.a,f.dataset.v]:null;
