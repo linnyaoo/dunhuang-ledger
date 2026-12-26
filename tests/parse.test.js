@@ -10,6 +10,10 @@ const T=[
 ['status bar only',"20:55\nPaid\nRM 5\nBoost\nBalance RM 100.00",{a:500,d:'2026-12-26',h:'21:30',b:'boost'}],
 ['spaylater',"Payment Successful\nRM 45.90\nShopee\nPayment Method\nSPayLater\n26/12/2026 20:10",{a:4590,d:'2026-12-26',h:'20:10',b:'spl',t:'e'}],
 ['shopeepay',"Payment Successful\nRM 6.00\nShopeePay\n26/12/2026 20:15",{a:600,h:'20:15',b:'spay',t:'e'}],
+['edited',"EDIT\nRM 15.90 lunch maybank\nEND\nTouch 'n Go eWallet\nRM 12.50\n26/12/2026 21:14",{a:1590,d:'2026-12-26',h:'21:14',b:'maybank',w:'lunch maybank',wc:'food'}],
+['confirmed as is',"EDIT\nRM 12.50\nEND\nTouch 'n Go eWallet\nRM 12.50\nMerchant\nZUS COFFEE\n26/12/2026 21:14",{a:1250,b:'tng',w:'',n:'ZUS COFFEE',c:'drink'}],
+['typed by hand',"EDIT\n1,240 rent\nEND\nHome",{a:124000,w:'rent'}],
+['box left empty',"EDIT\n\nEND\nPaid RM 8.00",{a:800,w:''}],
 ['no amount',"Home\nWhatsApp\nCamera",{a:0}],
 ['old year date w/o year',"Paid RM 9.90\n3 Dec 10:20 AM\nPublic Bank",{a:990,d:'2026-12-03',h:'10:20',b:'pbb'}]];
 let bad=0;for(const[n,x,w]of T){const r=parseShot(x,st);r.b=r.banks[0];for(const k in w)if(r[k]!==w[k]){bad++;console.log('FAIL',n,k,'got',r[k],'want',w[k])}}

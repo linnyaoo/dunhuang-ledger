@@ -308,7 +308,6 @@ tuT1|Open an old payment receipt in your bank or wallet app. It should show the 
 tuT2|Tap the back of the iPhone twice, firmly. The first time, iPhone asks for permission. Choose Always Allow or Allow each time.|用力輕點手機背面兩下。首次會要求權限，每次都選「永遠允許」或「允許」。|用力轻点手机背面两下。首次会请求权限，每次都选“始终允许”或“允许”。|뒷면을 두 번 확실하게 탭하세요. 처음에는 권한을 묻습니다. 항상 허용 또는 허용을 고르세요.|แตะด้านหลังเครื่องสองครั้งให้แน่น ครั้งแรกจะขออนุญาต เลือกอนุญาตเสมอหรืออนุญาตทุกครั้ง
 tuT3|If the notification contains the word content, it worked. If it says anything else, see Problems below.|通知中出現 content 就是成功了。若是其他文字，請看下方「疑難排解」。|通知中出现 content 就是成功了。若是其他文字，请看下方“疑难解答”。|알림에 content라는 단어가 있으면 성공입니다. 다른 내용이면 아래 문제 해결을 보세요.|ถ้าการแจ้งเตือนมีคำว่า content แสดงว่าสำเร็จ ถ้าเป็นอย่างอื่น ดูการแก้ปัญหาด้านล่าง
 tuT4|Come back here and tap Check now. The new entry appears in Ledger, on the date of the payment.|回到這裡點「立即檢查」。新記錄會出現在帳本中付款當天。|回到这里点“立即检查”。新记录会出现在账本中付款当天。|여기로 돌아와 지금 확인을 누르세요. 결제한 날짜의 가계부에 새 기록이 나타납니다.|กลับมาที่นี่แล้วแตะตรวจตอนนี้ รายการใหม่จะอยู่ในบัญชีตามวันที่ชำระ
-tuT5|All good? Open the shortcut again and change the notification text to Expense recorded.|成功後，再打開捷徑，把通知文字改成「已記帳」。|成功后，再打开快捷指令，把通知文字改成“已记账”。|잘 되면 단축어를 다시 열어 알림 문구를 지출 기록됨으로 바꾸세요.|ถ้าสำเร็จ เปิดคำสั่งลัดอีกครั้งแล้วเปลี่ยนข้อความแจ้งเตือนเป็น บันทึกแล้ว
 tuNow|Check now|立即檢查|立即检查|지금 확인|ตรวจตอนนี้
 tuLast|Last screenshot recorded|上次截圖記錄|上次截图记录|마지막 스크린샷 기록|ภาพหน้าจอล่าสุดที่บันทึก
 tuNone|None yet|尚無|暂无|아직 없음|ยังไม่มี
@@ -331,6 +330,76 @@ tuQ6|The amount or account is wrong|金額或帳戶不對|金额或账户不对|
 tuA6|Tap the entry to correct it. The app finds an account by the bank name on screen, so add each bank in Assets first.|點記錄即可更正。App 依畫面上的銀行名稱配對帳戶，請先在「資產」加入各銀行。|点记录即可更正。App 按画面上的银行名称匹配账户，请先在“资产”添加各银行。|기록을 눌러 고치세요. 화면의 은행 이름으로 계좌를 찾으므로 자산에 은행을 먼저 추가하세요.|แตะรายการเพื่อแก้ไข แอปหาบัญชีจากชื่อธนาคารบนหน้าจอ จึงควรเพิ่มธนาคารในสินทรัพย์ก่อน
 tuQ7|The screenshot is blank|截圖是空白的|截图是空白的|스크린샷이 비어 있어요|ภาพหน้าจอว่างเปล่า
 tuA7|Some bank apps hide their screen from screenshots. Use the receipt page or a payment notification, or enter it by hand.|有些銀行 App 會阻擋截圖。可改用收據頁或付款通知，或手動輸入。|有些银行 App 会阻止截屏。可改用收据页或付款通知，或手动输入。|일부 은행 앱은 화면 캡처를 막습니다. 영수증 화면이나 결제 알림을 쓰거나 직접 입력하세요.|บางแอปธนาคารไม่ให้จับภาพ ใช้หน้าใบเสร็จหรือการแจ้งเตือน หรือกรอกเอง
+details|Details to record|要記錄的資料|要记录的资料|기록할 항목|ข้อมูลที่จะบันทึก
+m_none|Nothing extra|無|无|없음|ไม่มี
+m_fd|Fixed deposit: maturity and payout|定存：到期日和到期金額|定存：到期日和到期金额|정기예금: 만기일과 수령액|เงินฝากประจำ: วันครบกำหนดและยอดรับ
+m_goal|Goal: target and date|目標：金額和日期|目标：金额和日期|목표: 금액과 날짜|เป้าหมาย: จำนวนและวันที่
+m_emg|Emergency: target and months covered|應急：目標和可支撐月數|应急：目标和可支撑月数|비상금: 목표와 버틸 수 있는 개월|ฉุกเฉิน: เป้าหมายและจำนวนเดือนที่พอใช้
+m_low|Low balance reminder|餘額過低提醒|余额过低提醒|잔액 부족 알림|เตือนยอดเงินต่ำ
+m_bill|Bills: amount and due day|帳單：金額和繳費日|账单：金额和缴费日|청구: 금액과 납부일|บิล: จำนวนและวันครบกำหนด
+m_cost|Investment: profit and loss|投資：盈虧|投资：盈亏|투자: 손익|การลงทุน: กำไรขาดทุน
+f_fs|Start date|存入日期|存入日期|시작일|วันที่เริ่มฝาก
+f_fm|Maturity date|到期日|到期日|만기일|วันครบกำหนด
+f_fr|Interest rate, % a year|年利率 %|年利率 %|연 이자율 %|ดอกเบี้ย % ต่อปี
+f_fa|You get at maturity|到期可得金額|到期可得金额|만기 수령액|ยอดรับเมื่อครบกำหนด
+f_g|Target amount|目標金額|目标金额|목표 금액|จำนวนเป้าหมาย
+f_gd|Target date|目標日期|目标日期|목표일|วันที่เป้าหมาย
+f_lo|Remind me below|低於此金額時提醒|低于此金额时提醒|이 금액보다 적으면 알림|เตือนเมื่อต่ำกว่า
+f_bm|Bills each month|每月帳單金額|每月账单金额|매월 청구 금액|บิลต่อเดือน
+f_dd|Due day (1 to 31)|每月繳費日（1 至 31）|每月缴费日（1 至 31）|납부일 (1~31)|วันครบกำหนด (1 ถึง 31)
+f_pc|Money put in|投入本金|投入本金|투자 원금|เงินที่ลงทุนไป
+f_lm|Credit limit|信用額度|信用额度|한도|วงเงิน
+f_dm|Monthly payment|每月還款|每月还款|월 납부액|ยอดผ่อนต่อเดือน
+h_fd|Leave the maturity amount empty and it is worked out from the balance, rate and dates. If you fill it in, your number is used.|到期金額留空時，會按餘額、利率和日期計算；填寫後以你的數字為準。|到期金额留空时，会按余额、利率和日期计算；填写后以你的数字为准。|수령액을 비워 두면 잔액, 이자율, 날짜로 계산합니다. 입력하면 그 금액을 씁니다.|เว้นยอดรับไว้จะคำนวณจากยอดเงิน ดอกเบี้ย และวันที่ ถ้ากรอกจะใช้ตัวเลขของคุณ
+h_opt|All of these are optional.|以上皆可不填。|以上均可不填。|모두 선택 사항입니다.|ไม่จำเป็นต้องกรอก
+i_fd|Matures {d}, in {n} days|{d} 到期，還有 {n} 天|{d} 到期，还有 {n} 天|{d} 만기, {n}일 남음|ครบกำหนด {d} อีก {n} วัน
+i_get|you get {v}|到期可得 {v}|到期可得 {v}|수령액 {v}|รับ {v}
+i_mat|Matured on {d}|已於 {d} 到期|已于 {d} 到期|{d} 만기됨|ครบกำหนดแล้ว {d}
+i_goal|{p}% of {v}|{v} 的 {p}%|{v} 的 {p}%|{v} 중 {p}%|{p}% ของ {v}
+i_need|save {v} a month until {d}|到 {d} 前每月存 {v}|到 {d} 前每月存 {v}|{d}까지 매월 {v} 저축|ออมเดือนละ {v} ถึง {d}
+i_done|Goal reached|已達成目標|已达成目标|목표 달성|ถึงเป้าหมายแล้ว
+i_mon|covers {n} months of spending|可支撐 {n} 個月開銷|可支撑 {n} 个月开销|{n}개월 생활비|พอใช้ {n} เดือน
+i_low|Below your {v} limit|低於你設定的 {v}|低于你设定的 {v}|설정한 {v}보다 적음|ต่ำกว่า {v} ที่ตั้งไว้
+i_due|Due {d}|{d} 到期|{d} 到期|{d} 납부|ครบกำหนด {d}
+i_enough|enough for {v}|足夠支付 {v}|足够支付 {v}|{v} 납부 가능|พอจ่าย {v}
+i_short|short {v}|還差 {v}|还差 {v}|{v} 부족|ขาด {v}
+i_up|Up {v} ({p}%)|獲利 {v}（{p}%）|盈利 {v}（{p}%）|수익 {v} ({p}%)|กำไร {v} ({p}%)
+i_down|Down {v} ({p}%)|虧損 {v}（{p}%）|亏损 {v}（{p}%）|손실 {v} ({p}%)|ขาดทุน {v} ({p}%)
+i_pay|pay {v}|應還 {v}|应还 {v}|납부액 {v}|จ่าย {v}
+i_lim|{v} of the limit left|額度剩 {v}|额度剩 {v}|한도 {v} 남음|วงเงินเหลือ {v}
+matBtn|Record it|記錄|记录|기록하기|บันทึก
+matT|Deposit matured|定存到期|定存到期|예금 만기|เงินฝากครบกำหนด
+matAmt|Amount received|收到金額|收到金额|받은 금액|ยอดที่ได้รับ
+matDate|Date received|收到日期|收到日期|받은 날짜|วันที่ได้รับ
+matThen|What next|接下來|接下来|다음|ขั้นต่อไป
+matRenew|Renew in this account|在此帳戶續存|在此账户续存|이 계좌에서 재예치|ฝากต่อในบัญชีนี้
+matMove|Move to {a}|轉到 {a}|转到 {a}|{a}(으)로 이체|ย้ายไป {a}
+matNext|Next maturity date|下次到期日|下次到期日|다음 만기일|วันครบกำหนดครั้งถัดไป
+matHint|The interest is added as income. If you renew, the next term starts from this maturity date.|利息會記為收入。續存時，新一期從這次到期日開始。|利息会记为收入。续存时，新一期从这次到期日开始。|이자는 수입으로 기록됩니다. 재예치하면 이번 만기일부터 새 기간이 시작됩니다.|ดอกเบี้ยจะบันทึกเป็นรายรับ ถ้าฝากต่อ รอบใหม่เริ่มจากวันครบกำหนดนี้
+matInt|Deposit interest|定存利息|定存利息|예금 이자|ดอกเบี้ยเงินฝาก
+matLow|This is less than the balance. Correct the account balance first.|金額低於餘額，請先更正帳戶餘額。|金额低于余额，请先更正账户余额。|잔액보다 적습니다. 먼저 계좌 잔액을 고치세요.|น้อยกว่ายอดคงเหลือ โปรดแก้ยอดบัญชีก่อน
+badDates|The maturity date must be after the start date|到期日必須晚於存入日期|到期日必须晚于存入日期|만기일은 시작일보다 뒤여야 합니다|วันครบกำหนดต้องหลังวันเริ่มฝาก
+badDay|Enter a day from 1 to 31|請輸入 1 至 31|请输入 1 至 31|1에서 31 사이로 입력하세요|ใส่วันที่ 1 ถึง 31
+tuP4|Part 4: Check and edit before saving|第 4 部分：儲存前核對和修改|第 4 部分：保存前核对和修改|4부: 저장 전에 확인하고 고치기|ส่วนที่ 4: ตรวจและแก้ไขก่อนบันทึก
+cf0|After this part, a box titled Record this expense? opens when you double tap, with the amount already in it. You can change it and add words. The long code message is gone.|完成後，輕點兩下會出現「記錄這筆支出？」的方框，金額已填好，可修改並加上文字。那段很長的程式碼訊息也會消失。|完成后，轻点两下会出现“记录这笔支出？”的方框，金额已填好，可修改并加上文字。那段很长的代码消息也会消失。|이 단계를 마치면 두 번 탭할 때 이 지출을 기록할까요? 창이 열리고 금액이 채워져 있습니다. 고치고 메모를 더할 수 있습니다. 긴 코드 메시지는 사라집니다.|หลังทำส่วนนี้ เมื่อแตะสองครั้งจะมีกล่อง บันทึกรายจ่ายนี้? พร้อมจำนวนเงิน แก้ไขและเพิ่มข้อความได้ ข้อความโค้ดยาวๆ จะหายไป
+cfAsk|Record this expense?|記錄這筆支出？|记录这笔支出？|이 지출을 기록할까요?|บันทึกรายจ่ายนี้?
+cf1|In Shortcuts, tap the three dots on Record expense to edit it. New actions land at the bottom, so hold each one and drag it to the place given here.|在「捷徑」點「記帳」上的三個點進入編輯。新動作會加在最下方，請按住並拖到下面指定的位置。|在“快捷指令”点“记账”上的三个点进入编辑。新操作会加在最下方，请按住并拖到下面指定的位置。|단축어에서 지출 기록의 점 세 개를 눌러 편집하세요. 새 동작은 맨 아래에 추가되므로 길게 눌러 아래에 적힌 위치로 끌어 옮기세요.|ในแอปคำสั่งลัด แตะจุดสามจุดบน บันทึกรายจ่าย เพื่อแก้ไข การทำงานใหม่จะอยู่ล่างสุด ให้กดค้างแล้วลากไปตำแหน่งที่บอก
+cf2|Add Match Text and drag it right under Extract Text. Paste this as the pattern. The other blue word should be Text from Image.|加入「符合文字」(Match Text)，拖到「擷取文字」正下方。貼上此模式，另一個藍色字應為「影像中的文字」。|添加“匹配文本”(Match Text)，拖到“提取文本”正下方。粘贴此模式，另一个蓝色字应为“图像中的文本”。|텍스트 일치(Match Text)를 추가해 텍스트 추출 바로 아래로 옮기세요. 이 패턴을 붙여넣으세요. 다른 파란 글자는 이미지의 텍스트여야 합니다.|เพิ่มจับคู่ข้อความ (Match Text) ลากไปใต้ดึงข้อความ วางรูปแบบนี้ คำสีน้ำเงินอีกคำต้องเป็นข้อความจากภาพ
+cf3|Add Get Item from List and drag it under Match Text. It should say First Item from Matches.|加入「從列表取得項目」(Get Item from List)，拖到上一個動作下方，應顯示「第一個項目」和「符合項目」。|添加“从列表中获取项目”(Get Item from List)，拖到上一个操作下方，应显示“第一个项目”和“匹配”。|목록에서 항목 가져오기(Get Item from List)를 추가해 그 아래로 옮기세요. 첫 번째 항목과 일치 항목이 보여야 합니다.|เพิ่มรับรายการจากลิสต์ (Get Item from List) ลากไปด้านล่าง ต้องเป็นรายการแรกจากรายการที่ตรงกัน
+cf4|Add Ask for Input and drag it under that. Keep the type as Text and paste this heading as the prompt. Tap the arrow, tap Default Answer, and choose Item from List.|加入「要求輸入」(Ask for Input)，拖到其下方。類型保持「文字」，貼上此標題作提示。點箭頭，點 Default Answer，選「列表中的項目」。|添加“要求输入”(Ask for Input)，拖到其下方。类型保持“文本”，粘贴此标题作提示。点箭头，点 Default Answer，选“列表中的项目”。|입력 요청(Ask for Input)을 추가해 그 아래로 옮기세요. 유형은 텍스트로 두고 이 제목을 붙여넣으세요. 화살표를 눌러 Default Answer에 목록의 항목을 고르세요.|เพิ่มขออินพุต (Ask for Input) ลากไปด้านล่าง คงชนิดเป็นข้อความ วางหัวข้อนี้เป็นพรอมต์ แตะลูกศร แตะ Default Answer แล้วเลือกรายการจากลิสต์
+cf5|Add Text and drag it under that. Type the four lines below. Lines 2 and 4 are variables: tap the line and choose them from the bar above the keyboard.|加入「文字」(Text)，拖到其下方，輸入以下四行。第 2 和第 4 行是變數，從鍵盤上方選取。|添加“文本”(Text)，拖到其下方，输入以下四行。第 2 和第 4 行是变量，从键盘上方选取。|텍스트(Text)를 추가해 그 아래로 옮기고 아래 네 줄을 입력하세요. 2번째와 4번째 줄은 변수이며 키보드 위에서 고릅니다.|เพิ่มข้อความ (Text) ลากไปด้านล่าง พิมพ์สี่บรรทัดนี้ บรรทัดที่ 2 และ 4 เป็นตัวแปร เลือกจากแถบเหนือแป้นพิมพ์
+cf6|In the Base64 Encode action you already have, tap Text from Image, clear it, and choose the new Text instead.|在原有的「Base64 編碼」動作中，點「影像中的文字」，清除後改選新的「文字」。|在原有的“Base64 编码”操作中，点“图像中的文本”，清除后改选新的“文本”。|기존 Base64 인코딩 동작에서 이미지의 텍스트를 지우고 새 텍스트를 고르세요.|ในการทำงาน Base64 เดิม แตะข้อความจากภาพ ล้างออก แล้วเลือกข้อความใหม่แทน
+cf7|Add Get Dictionary Value and drag it under Get Contents of URL. Type message as the key. It stays empty when all is well and holds the reason when something fails.|加入「取得辭典值」(Get Dictionary Value)，拖到「取得 URL 內容」下方，鍵值輸入 message。成功時為空白，失敗時會顯示原因。|添加“获取词典值”(Get Dictionary Value)，拖到“获取 URL 内容”下方，键输入 message。成功时为空白，失败时会显示原因。|사전 값 가져오기(Get Dictionary Value)를 추가해 URL의 콘텐츠 가져오기 아래로 옮기고 키에 message를 입력하세요. 성공하면 비어 있고 실패하면 이유가 들어갑니다.|เพิ่มรับค่าพจนานุกรม (Get Dictionary Value) ลากไปใต้รับเนื้อหาของ URL พิมพ์ message เป็นคีย์ จะว่างเมื่อสำเร็จ และบอกสาเหตุเมื่อผิดพลาด
+cf8|In Show Notification, delete Contents of URL. Choose Ask for Input, add a space, then choose Dictionary Value. Tap the arrow and type Expense sent as the title. Tap Done.|在「顯示通知」刪除「URL 內容」，改選「要求輸入」，加一個空格，再選「辭典值」。點箭頭，標題輸入「已傳送支出」，點「完成」。|在“显示通知”删除“URL 内容”，改选“要求输入”，加一个空格，再选“词典值”。点箭头，标题输入“已发送支出”，点“完成”。|알림 보기에서 URL의 콘텐츠를 지우고 입력 요청, 빈칸, 사전 값을 차례로 고르세요. 화살표를 눌러 제목에 지출 전송됨을 입력하고 완료를 누르세요.|ในแสดงการแจ้งเตือน ลบเนื้อหาของ URL เลือกขออินพุต เว้นวรรค แล้วเลือกค่าพจนานุกรม แตะลูกศร พิมพ์ชื่อเรื่องว่า ส่งรายจ่ายแล้ว แล้วแตะเสร็จ
+cfOrder|The finished shortcut has these 11 actions, in this order:|完成後的捷徑有這 11 個動作，順序如下：|完成后的快捷指令有这 11 个操作，顺序如下：|완성된 단축어에는 이 11개 동작이 순서대로 있습니다:|คำสั่งลัดที่เสร็จแล้วมี 11 การทำงานตามลำดับนี้:
+cfUse|What you can type in the box|方框內可以輸入什麼|方框内可以输入什么|창에 입력할 수 있는 내용|พิมพ์อะไรในกล่องได้บ้าง
+cfU1|Saves it as it is|直接儲存|直接保存|그대로 저장|บันทึกตามเดิม
+cfU2|Adds a note, and picks Food from the word|加上備註，並由文字判斷為餐飲|加上备注，并由文字判断为餐饮|메모를 더하고 단어로 식비를 고름|เพิ่มบันทึก และเลือกหมวดอาหารจากคำ
+cfU3|Uses your Maybank account and the Transport category|使用你的 Maybank 帳戶和交通分類|使用你的 Maybank 账户和交通分类|Maybank 계좌와 교통 분류를 사용|ใช้บัญชี Maybank และหมวดเดินทาง
+cfUse2|You can type the name of any of your own accounts or categories. Tap Done to save, or Cancel to record nothing. Entries you confirm here do not need checking again in the app.|可輸入你自己的任何帳戶或分類名稱。點「完成」儲存，點「取消」則不記錄。在此確認過的記錄不需再到 App 核對。|可输入你自己的任何账户或分类名称。点“完成”保存，点“取消”则不记录。在此确认过的记录不需再到 App 核对。|내 계좌나 분류 이름을 입력할 수 있습니다. 완료를 누르면 저장되고 취소하면 기록하지 않습니다. 여기서 확인한 기록은 앱에서 다시 확인할 필요가 없습니다.|พิมพ์ชื่อบัญชีหรือหมวดของคุณได้ แตะเสร็จเพื่อบันทึก หรือยกเลิกเพื่อไม่บันทึก รายการที่ยืนยันแล้วไม่ต้องตรวจในแอปอีก
+tuQ8|The box opens without an amount|方框內沒有金額|方框内没有金额|창에 금액이 없어요|กล่องไม่มีจำนวนเงิน
+tuA8|The screen shows no amount written like RM 12.50. Type the amount yourself. If it is always empty, copy the pattern in Part 4 again.|畫面上沒有像 RM 12.50 的金額，請自行輸入。若每次都空白，請重新複製第 4 部分的模式。|画面上没有像 RM 12.50 的金额，请自行输入。若每次都空白，请重新复制第 4 部分的模式。|화면에 RM 12.50 같은 금액이 없습니다. 직접 입력하세요. 항상 비어 있으면 4부의 패턴을 다시 복사하세요.|หน้าจอไม่มีจำนวนแบบ RM 12.50 ให้พิมพ์เอง ถ้าว่างทุกครั้ง ให้คัดลอกรูปแบบในส่วนที่ 4 ใหม่
+tuT5|All good? Go on to Part 4 to get a proper confirmation box instead of this message.|成功後，請繼續第 4 部分，把這段訊息換成確認方框。|成功后，请继续第 4 部分，把这段消息换成确认方框。|잘 되면 4부로 가서 이 메시지 대신 확인 창이 뜨게 하세요.|ถ้าสำเร็จ ไปต่อส่วนที่ 4 เพื่อใช้กล่องยืนยันแทนข้อความนี้
 b_cash|Cash|現金|现金|현금|เงินสด
 b_card|Credit card|信用卡|信用卡|신용카드|บัตรเครดิต
 b_loan|Loan|貸款|贷款|대출|เงินกู้

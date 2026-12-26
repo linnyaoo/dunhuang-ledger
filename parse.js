@@ -121,7 +121,20 @@ function when(L,stamp){
  for(const s of L){const m=s.match(/\d{1,2}[:.]\d\d(?:[:.]\d\d)?\s*[ap]\.?m/i);if(m){const h=time(m[0]);if(h&&h<=stamp.h)return{d:stamp.d,h,sure:true}}}
  return{d:stamp.d,h:stamp.h,sure:false};
 }
+// Everyday words people type in the Shortcut's box; too loose to use on a whole screenshot.
+const SAY=[['food',/lunch|dinner|breakfast|brunch|supper|\bmakan\b|\bmeal\b|[早午晚][餐饭飯]|吃[饭飯]|점심|저녁|아침|ข้าว/i],['drink',/\btea\b|\bteh\b|奶茶|咖啡|커피|กาแฟ/i],['bus',/petrol|\bfuel\b|\btaxi\b|加油|停[车車]|주유|น้ำมัน/i]];
+// The Shortcut sends "EDIT, what you confirmed, END, screenshot text". What you typed wins over what was read.
 function parseShot(raw,stamp){
+ const m=/^\s*EDIT\b[ :]*([\s\S]*?)\n\s*END\b([\s\S]*)$/.exec(String(raw||'').replace(/\r\n?/g,'\n'));if(!m)return readShot(raw,stamp);
+ const s=m[1].replace(/\s+/g,' ').trim(),r=readShot(m[2],stamp),N='(\\d{1,3}(?:,\\d{3})+|\\d+)(\\.\\d{1,2})?(?![\\d.,]*\\d)';
+ const a=new RegExp('(?:\\bRM|\\bMYR|\\$)\\s?'+N,'i').exec(s)||/(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})(?!\d)/.exec(s)||new RegExp('(?<![\\w.,])'+N+'(?![\\w:])').exec(s);
+ if(a)r.a=Math.round(parseFloat(a[1].replace(/,/g,'')+(a[2]||''))*100);
+ r.w=(a?s.replace(a[0],' '):s).replace(/\b(RM|MYR)\b/gi,' ').replace(/\s+/g,' ').trim().slice(0,60);
+ const b=Object.keys(BANKS).find(k=>BANKS[k][4]?.test(r.w));if(b){r.banks=[b];r.wb=1}
+ if(r.t==='e')r.wc=(SAY.find(x=>x[1].test(r.w))||CAT.find(x=>x[1].test(r.w))||[])[0];
+ return r;
+}
+function readShot(raw,stamp){
  const L=String(raw||'').replace(/\r/g,'\n').split('\n').map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean),all=L.join('\n');
  const am=amounts(L),best=am[0]&&am[0].q>-3?am[0]:null,w=when(L,stamp);
  const bk={};L.forEach((s,i)=>{for(const k in BANKS){const r=BANKS[k][4];if(!r||!r.test(s))continue;const pv=L[i-1]||'',p2v=L[i-2]||'';let q=2-i/100;
