@@ -8,7 +8,7 @@ const mk=(k,s)=>Object.fromEntries(s.split('|').map((r,o)=>{const[id,i,p]=r.spli
 const CATS={...mk('e','food,food,0|drink,cup,3|groc,cart,2|bus,bus,1|shop,bag,0|home,home,4|util,bolt,3|tel,phone,5|med,heart,0|fun,play,1|edu,book,2|trip,plane,5|wear,shirt,4|gift,gift,3|pet,paw,4|oth,dots,5'),...mk('i','pay,brief,1|side,star,3|inv,up,2|gin,gift,0|ref,back,5|oin,dots,4'),...mk('y','ybank,bank,1|ywal,phone,2|ycash,bag,3|yinv,up,2|ycard,card,4|yloan,home,5'),...mk('p','pday,bag,0|psav,star,2|pfd,bank,1|pemg,heart,0|pbil,bolt,3|pinv,up,2|pret,home,4|ptrip,plane,5'),...mk('w','wco,brief,1|wins,heart,2|wfri,star,3')};
 for(const k of['ybank','ywal','ycash','yinv'])CATS[k].g='a';for(const k of['ycard','yloan'])CATS[k].g='d';
 const ACC0={cash:{bk:'cash',k:'a',b:0,o:0}};
-const DEBTS=['card','ptptn','loan'];
+const DEBTS=['card','spl','ptptn','loan'];
 const CURS=['MYR','SGD','CNY','HKD','TWD','KRW','THB','IDR','USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF','INR','PHP','VND'];
 
 /* ---------- preferences for this phone ---------- */
@@ -324,7 +324,7 @@ function results(){
 let onForm=null,onDel=null;
 function form(title,html,save,del,dt){$('frmT').textContent=title;onForm=save;onDel=del;$('frmB').onchange=null;$('frmB').innerHTML=html+(del?`<button type="button" class="wide" data-a="frmDel">${dt||t('delete')}</button>`:'');if(!$('frm').open)$('frm').showModal();$('frmB').scrollTop=0}
 const fld=(n,l,v,x='')=>`<label class="f"><span>${l}</span><input id="f-${n}" name="${n}" value="${esc(v)}" autocomplete="off" ${x}></label>`,grp=h=>`<div class="list">${h}</div>`;
-function banks(k){const ids=k==='d'?['card','loan','ptptn','maybank','cimb','pbb','rhb','hlb','other']:Object.keys(BANKS).filter(b=>!DEBTS.includes(b));openSub(t('chooseBank'),()=>`<div class="banks">${ids.map(b=>`<button data-a="bank" data-v="${b}" data-k="${k}">${badge({bk:b})}${esc(bname(b))}</button>`).join('')}${cats('b').map(([i,c])=>`<button data-a="bank" data-v="other" data-k="${k}" data-c="${esc(i)}">${badge({cb:i})}${esc(cname(i))}</button>`).join('')}<button data-a="cat" data-k="b"><span class="bk own" style="background:var(--fill);color:var(--ink)">${ico('plus')}</span>${t('newOpt')}</button></div>`)}
+function banks(k){const ids=k==='d'?['card','spl','loan','ptptn','maybank','cimb','pbb','rhb','hlb','other']:Object.keys(BANKS).filter(b=>!DEBTS.includes(b));openSub(t('chooseBank'),()=>`<div class="banks">${ids.map(b=>`<button data-a="bank" data-v="${b}" data-k="${k}">${badge({bk:b})}${esc(bname(b))}</button>`).join('')}${cats('b').map(([i,c])=>`<button data-a="bank" data-v="other" data-k="${k}" data-c="${esc(i)}">${badge({cb:i})}${esc(cname(i))}</button>`).join('')}<button data-a="cat" data-k="b"><span class="bk own" style="background:var(--fill);color:var(--ink)">${ico('plus')}</span>${t('newOpt')}</button></div>`)}
 function acctForm(id,bk,k,cb){
  const v=AC[id]||{bk,k,b:0,...(cb?{cb,n:cname(cb)}:{})},bal=id?balances()[id]:0,used=id&&E.some(e=>e.f===id||e.to===id||e.cl?.to===id),ty0=typeOf(v),debt=(CT[ty0]?.g||v.k)==='d';let ic=v.ic||'';
  const draw=()=>`<div style="display:flex;justify-content:center;gap:14px;align-items:center;margin:4px 0 16px" id="acIc">${badge({bk:v.bk,cb:v.cb,ic})}<button type="button" class="link" data-a="ownIc">${t('ownIcon')}</button>${ic?`<button type="button" class="link" data-a="stdIc">${t('bankIcon')}</button>`:''}</div>`;

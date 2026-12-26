@@ -8,6 +8,8 @@ const T=[
 ['income',"Hong Leong Connect\nYou have received\nRM 300.00\nfrom TAN AH KOW\n26/12/2026 08:01",{a:30000,b:'hlb',t:'i',h:'08:01'}],
 ['chinese',"支付成功\nTouch 'n Go\n金额\nRM 8.80\n2026年12月26日 12:30\n商家\n茶餐室",{a:880,h:'12:30',b:'tng',n:'茶餐室',t:'e'}],
 ['status bar only',"20:55\nPaid\nRM 5\nBoost\nBalance RM 100.00",{a:500,d:'2026-12-26',h:'21:30',b:'boost'}],
+['spaylater',"Payment Successful\nRM 45.90\nShopee\nPayment Method\nSPayLater\n26/12/2026 20:10",{a:4590,d:'2026-12-26',h:'20:10',b:'spl',t:'e'}],
+['shopeepay',"Payment Successful\nRM 6.00\nShopeePay\n26/12/2026 20:15",{a:600,h:'20:15',b:'spay',t:'e'}],
 ['no amount',"Home\nWhatsApp\nCamera",{a:0}],
 ['old year date w/o year',"Paid RM 9.90\n3 Dec 10:20 AM\nPublic Bank",{a:990,d:'2026-12-03',h:'10:20',b:'pbb'}]];
 let bad=0;for(const[n,x,w]of T){const r=parseShot(x,st);r.b=r.banks[0];for(const k in w)if(r[k]!==w[k]){bad++;console.log('FAIL',n,k,'got',r[k],'want',w[k])}}
