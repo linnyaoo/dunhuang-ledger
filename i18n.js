@@ -148,8 +148,8 @@ fs4|Largest|最大|最大|가장 크게|ใหญ่สุด
 ff0|iPhone|iPhone|iPhone|iPhone|iPhone
 ff1|Rounded|圓體|圆体|둥근 글꼴|ตัวมน
 ff2|Serif|宋體|宋体|명조|มีเชิง
-ff3|Brush Kai|楷體|楷体|해서체|พู่กันจีน
-ff4|Typewriter|等寬|等宽|고정폭|พิมพ์ดีด
+ff3|Script|手寫楷體|手写楷体|손글씨|ลายมือ
+ff4|Poster|海報體|海报体|포스터|โปสเตอร์
 th0|Red Earth|赭壁|赭壁|붉은 흙벽|ผนังดินแดง
 th1|Flying Apsaras|飛天|飞天|비천|นางฟ้าเหิน
 th2|Nine-Coloured Deer|九色鹿|九色鹿|구색록|กวางเก้าสี

@@ -16,11 +16,21 @@ try{Object.assign(P,JSON.parse(localStorage.getItem('prefs')))}catch{}
 P.lang??=t.guess(navigator.language);
 const ls=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch{}};
 const dark=matchMedia('(prefers-color-scheme:dark)');
+/* Font styles 1-4: one typeface per script, so each style works in all five languages. app.css puts them in order. */
+const W2=':wght@400;700',FACES=[,
+ {en:'Nunito:wght@400;600;700','zh-Hant':'Chiron GoRound TC'+W2,'zh-Hans':'Chiron GoRound TC'+W2,ko:'Jua',th:'Itim'},
+ {en:'Noto Serif'+W2,'zh-Hant':'Noto Serif TC'+W2,'zh-Hans':'Noto Serif SC'+W2,ko:'Noto Serif KR'+W2,th:'Noto Serif Thai'+W2},
+ {en:'Kalam'+W2,'zh-Hant':'LXGW WenKai TC'+W2,'zh-Hans':'LXGW WenKai TC'+W2,ko:'Poor Story',th:'Sriracha'},
+ {en:'Barlow Condensed:wght@500;700','zh-Hant':'WDXL Lubrifont TC','zh-Hans':'WDXL Lubrifont SC',ko:'Do Hyeon',th:'Kanit'+W2}];
+let ft;const gotF=new Set;
+/* the current language first; the other scripts follow, for notes written in another language */
+function fonts(i,all){const f=FACES[i];if(!f)return;const n=[...new Set(all?Object.values(f):[f.en,f[t.lang]])].filter(x=>!gotF.has(x));if(!n.length)return;
+ const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+n.map(x=>'family='+x.replace(/ /g,'+')).join('&')+'&display=swap';
+ n.forEach(x=>gotF.add(x));l.onerror=()=>{n.forEach(x=>gotF.delete(x));l.remove()};document.head.append(l)}
 function look(){
  t.set(P.lang);R.lang=t.lang;R.dataset.theme=P.theme;R.dataset.mode=P.mode==='auto'?(dark.matches?'dark':'light'):P.mode;R.dataset.font=P.ff;R.dataset.size=P.fs;
  R.style.fontSize=[15,17,18.5,20.5,22.5][P.fs]+'px';
- const F=P.ff==3?'LXGW+WenKai+TC:wght@400;700':P.ff==2?{'zh-Hans':'Noto+Serif+SC','zh-Hant':'Noto+Serif+TC',ko:'Noto+Serif+KR',th:'Noto+Serif+Thai'}[t.lang]+':wght@400;700':P.ff==1&&!/iP(hone|ad)|Mac/.test(navigator.platform)?'Nunito:wght@400;600;700':'';
- if(F&&!/^undefined/.test(F)&&!document.querySelector(`link[data-f="${F}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.dataset.f=F;l.href='https://fonts.googleapis.com/css2?family='+F+'&display=swap';document.head.append(l)}
+ fonts(P.ff);clearTimeout(ft);ft=setTimeout(()=>fonts(P.ff,true),1500);
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(R).getPropertyValue('--bg').trim();
  for(const e of document.querySelectorAll('[data-i]'))e.textContent=t(e.dataset.i);
  for(const e of document.querySelectorAll('[data-l]'))e.setAttribute('aria-label',t(e.dataset.l));
@@ -192,7 +202,7 @@ function head(){
  const go=(v,k,n)=>`<button data-a="mv" data-v="${v}" aria-label="${t(k)}">${ico(n)}</button>`;
  $('top').innerHTML=`<div class="bar">${T==='assets'?'<span></span><span></span>':`<div class="cap">${go(-1,'prev','l')}${go(1,'next','r')}</div><button class="m" data-a="month">${esc(r.l)}</button>`}<div class="cap"><button data-a="find" aria-label="${t('search')}">${ico('find')}</button><button data-a="set" aria-label="${t('settings')}">${ico('gear')}</button></div></div>`;
  $('big').innerHTML=`<small>${esc(fd(today(),{weekday:'long',day:'numeric',month:'long'}))}</small>${t(T)}`;
- $('fig').innerHTML=`<small>${t(a)}</small><b class="n ${f.length>12?'l':''}">${f}</b><div class="two">${two.map(([n,v])=>`<span>${t(n)}<b>${v}</b></span>`).join('')}</div>${T==='assets'?`<button class="eye" data-a="hide" aria-label="${t(P.hide?'show':'hide')}">${ico(P.hide?'noeye':'eye')}</button>`:''}`;
+ $('fig').innerHTML=`<small>${t(a)}</small><b class="n" style="--n:${Math.max(12,f.length)}">${f}</b><div class="two">${two.map(([n,v])=>`<span>${t(n)}<b>${v}</b></span>`).join('')}</div>${T==='assets'?`<button class="eye" data-a="hide" aria-label="${t(P.hide?'show':'hide')}">${ico(P.hide?'noeye':'eye')}</button>`:''}`;
  const at=TABS.findIndex(([k])=>k===T),was=tabAt;tabAt=at;$('nav').innerHTML=`<div class="tabs"><i class="lens${was===at?'':' go2'}" style="--a:${was};--b:${at}"></i>${TABS.map(([k,n])=>`<button data-a="tab" data-v="${k}" ${k===T?'aria-current="page"':''}>${ico(n)}${t(k)}</button>`).join('')}</div><button class="add" data-a="new" aria-label="${t('add')}">${ico('plus')}</button>`;
 }
 function render(){
@@ -326,13 +336,13 @@ const THEMES=[['#A8412B','#1F4C78','#2C6E5E'],['#245A8A','#B4553A','#D9A441'],['
 const sel=(id,l,o,v)=>`<label class="f"><span>${l}</span><select id="${id}">${o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v??'')?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
 const nav=(a,l,v='',c='')=>`<button class="it" data-a="${a}"><span class="t"><span>${l}</span></span><span class="v ${c}">${v}</span>${ico('r','go2')}</button>`;
 let verT='';
-function settings(){
+function settings(){[1,2,3,4].forEach(i=>fonts(i));
  const f=document.activeElement?.id,y=$('setb').scrollTop,dn=new Intl.DisplayNames(t.loc,{type:'currency'});
  $('setb').innerHTML=`<h2>${t('look')}</h2>${grp(sel('sLang',t('language'),LANGS,P.lang))}
  <div class="list"><p class="lab">${t('theme')}</p><div class="tl">${THEMES.map((c,i)=>`<button data-a="theme" data-v="${i}" aria-pressed="${i==P.theme}"><span class="sw5">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${t('th'+i)}</button>`).join('')}</div></div>
  <div class="list"><p class="lab">${t('mode')}</p><div style="padding:8px 14px 14px">${seg('mode',P.mode,[['auto',t('auto')],['light',t('light')],['dark',t('dark')]])}</div></div>
  <div class="list"><p class="lab">${t('fontSize')}: ${t('fs'+P.fs)}</p><div class="szs">${[14,17,20,24,28].map((s,i)=>`<button data-a="fs" data-v="${i}" aria-pressed="${i==P.fs}" aria-label="${t('fs'+i)}" style="font-size:${s}px">A</button>`).join('')}</div></div>
- ${grp(sel('sFont',t('fontStyle'),[0,1,2,3,4].map(i=>[i,t('ff'+i)]),P.ff))}
+ <div class="list"><p class="lab">${t('fontStyle')}</p><div class="tl ffs">${[0,1,2,3,4].map(i=>`<button data-a="ff" data-v="${i}" aria-pressed="${P.ff==i}" style="font-family:var(--f${i})"><b>${{'zh-Hant':'敦煌','zh-Hans':'敦煌',ko:'가나',th:'กข'}[t.lang]||'Ag'}</b><small>123</small><span>${t('ff'+i)}</span></button>`).join('')}</div></div>
  <h2>${t('recording')}</h2>${grp(sel('sCur',t('currency'),CURS.map(c=>[c,c+' '+dn.of(c)]),cur())+sel('sAcc',t('defAcc'),[['',t('lastUsed')],...accs().map(([k])=>[k,aname(k)])],P.acc)+sel('sWs',t('weekStart'),[1,0,6].map(d=>[d,new Date(2024,0,7+d).toLocaleDateString(t.loc,{weekday:'long'})]),P.ws))}<p class="note">${t('curHint')}</p>
  ${grp(nav('budget',t('budget'),bud().all?money(bud().all):'')+nav('subCat',t('eCats'))+nav('subCatI',t('iCats'))+nav('subRep',t('repeats'),Object.keys(RU).length||''))}
  <h2>${t('sync')}</h2>${grp(nav('subSync',t('syncGit'),esc(stText()),'stt')+nav('subShot',t('shortcut')))}
@@ -401,7 +411,7 @@ const A={
  pickF(v){$(v).click()},noPh(){D.p=D.pb=null;marks();$('photo').close()},async recrop(){const u=D.pb?D.pu:await getPhoto(D.p);if(u)openCrop(u,false,onPick)},cropOk(){cropOk()},whole(){cropOk(true)},rot,
  acct(v){acctForm(v)},newAcc:banks,bank(v,b){acctForm(null,v,b.dataset.k)},ownIc(){onPick=x=>icon.set(x);onPick.sq=true;$('fGal').click()},stdIc(){icon.set('')},
  cat(v,b){catForm(v,b.dataset.k||D?.t)},budget:budForm,frmDel(){$('frm').close();onDel()},stop(v){const r=RU[v];put(['ru',v,{x:1}]);toast(t('gone'),()=>put(['ru',v,r]))},
- theme(v){pref('theme',+v)},mode(v){pref('mode',v)},fs(v){pref('fs',+v)},
+ theme(v){pref('theme',+v)},mode(v){pref('mode',v)},fs(v){pref('fs',+v)},ff(v){pref('ff',+v)},
  subCat(){openSub(t('eCats'),catList('e'))},subCatI(){openSub(t('iCats'),catList('i'))},subRep(){openSub(t('repeats'),repList)},subSync(){openSub(t('syncGit'),syncPage)},subShot(){openSub(t('shortcut'),shotPage)},subInst(){openSub(t('install'),()=>`<div class="list"><p style="padding:14px 16px;line-height:1.5">${t('installP')}</p></div>`)},
  subErase(){openSub(t('erase'),()=>`<div class="list"><p style="padding:14px 16px;line-height:1.5">${t('eraseP')}</p></div><button class="wide" data-a="erase">${t('erase')}</button>`)},
  async erase(){CF=null;clearTimeout(lt);ls('gh',null);for(const s of['kv','photo','pend'])await idb.clear(s).catch(()=>{});location.reload()},
@@ -416,7 +426,7 @@ $('q').addEventListener('input',results);
 for(const i of['q','nt'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;
  if(i==='dt'){D.d=v?v.slice(0,10):null;D.h=v?v.slice(11,16):null;left()}if(i==='ac'||i==='tf')D.f=v;if(i==='tt')D.to=v;if(i==='rp')marks();
- if(i==='sLang')pref('lang',v);if(i==='sFont')pref('ff',+v);if(i==='sCur')put(['set','cur',{v}]);if(i==='sAcc')pref('acc',v);if(i==='sWs')pref('ws',+v)});
+ if(i==='sLang')pref('lang',v);if(i==='sCur')put(['set','cur',{v}]);if(i==='sAcc')pref('acc',v);if(i==='sWs')pref('ws',+v)});
 $('entry').addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;const k={Backspace:'del','-':'−',',':'.'}[e.key]||e.key;if(/^(\d|\.|\+|−|del)$/.test(k)){e.preventDefault();key(k)}});
 for(const h of document.querySelectorAll('.hd')){const d=h.closest('dialog');let y0=null,dy=0;
  h.addEventListener('pointerdown',e=>{if(e.target.tagName==='INPUT')return;y0=e.clientY;dy=0;d.classList.remove('settle')});
