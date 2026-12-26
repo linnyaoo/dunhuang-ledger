@@ -288,7 +288,7 @@ dialog::backdrop{background:#17100d47}
 [data-mode=dark] .tabs [aria-current]{color:color-mix(in srgb,var(--red) 65%,#fff)}
 @media(max-width:350px){.bar .m{font-size:3.1vw;padding:0 8px;max-width:100%}}
 .ffs button{border-radius:16px;padding:10px 2px 8px;background:color-mix(in srgb,var(--fill) 45%,transparent);gap:2px;line-height:1.3}
-.ffs b{font-size:1.4rem;font-weight:var(--w4);line-height:1.35;white-space:nowrap}.ffs small{font-size:.85rem}.ffs span{font-size:.7rem}
+.ffs b{font-size:min(1.4rem,6.2vw);font-weight:var(--w4);line-height:1.35;white-space:nowrap}.ffs small{font-size:.85rem}.ffs span{font-size:.7rem}
 .ffs [aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--blue)}
 /* these two are drawn small in Latin letters: match the others' height */
 [data-font="3"]:lang(en) body,[data-font="4"]:lang(en) body{font-size-adjust:.49}
