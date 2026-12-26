@@ -207,7 +207,7 @@ const calc=s=>{let n=0;for(const m of s.matchAll(/([+−]?)(\d*\.?\d*)/g))if(m[2
 function openEntry(d){
  const f=defAcc();D={id:null,t:'e',x:'',c:'food',f,to:accs().find(a=>a[0]!==f)?.[0],n:'',d:null,h:null,rp:'',cl:null,p:null,pb:null,...d};
  if(D.t!=='x'&&!CT[D.c])D.c=cats(D.t)[0]?.[0];
- $('nt').value=D.n||'';$('dt').value=(D.d||today())+'T'+(D.h||nowH());$('rp').value='';$('bR').hidden=!!D.id;drawEntry();if(!$('entry').open)$('entry').showModal();$('cats').scrollTop=0;
+ $('nt').value=D.n||'';$('dt').value=(D.d||today())+'T'+(D.h||nowH());$('rp').value='';$('bR').hidden=!!D.id;drawEntry();if(!$('entry').open)$('entry').showModal();$('cats').scrollTo(0,0);if(D.id)$('cats').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 const acOpts=s=>Object.entries(AC).filter(([k,v])=>!v.hid||k===s).sort((a,b)=>(a[1].o??99)-(b[1].o??99)).map(([k])=>`<option value="${esc(k)}" ${k===s?'selected':''}>${esc(aname(k))}</option>`).join('');
 function drawEntry(){
@@ -374,6 +374,11 @@ async function upd(say){try{const v=await tag();if(ver&&v!==ver){if(say===true||
 
 let tt;function toast(m,undo){const e=$('toast'),o=[...document.querySelectorAll('dialog[open]')];clearTimeout(tt);(top0(o)||document.body).append(e);e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=t('undo');b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;tt=setTimeout(()=>e.hidden=true,undo?7000:3200)}
 const stack=[];const top0=o=>stack.filter(d=>o.includes(d)).pop();
+/* keep open panels inside the space above the phone keyboard */
+const vv=window.visualViewport;function fit(){const gone=innerHeight-vv.height,kb=gone>120&&vv.scale<1.05;R.classList.toggle('kb',kb);
+ if(kb){R.style.setProperty('--vh',vv.height+'px');R.style.setProperty('--kb',Math.max(0,gone-vv.offsetTop)+'px')}else{R.style.removeProperty('--vh');R.style.removeProperty('--kb')}}
+if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+let vw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==vw){vw=innerWidth;if($('crop').open)stage()}});
 for(const d of document.querySelectorAll('dialog')){const s=d.showModal.bind(d);d.showModal=()=>{s();stack.push(d)};d.addEventListener('close',()=>{const i=stack.lastIndexOf(d);if(i>=0)stack.splice(i,1);if(d.contains($('toast')))(top0([...document.querySelectorAll('dialog[open]')])||document.body).append($('toast'))})}
 
 /* ---------- actions ---------- */
