@@ -5,7 +5,8 @@ const IC={food:'M7 3v7a2 2 0 0 1-4 0V3M5 12v9M5 3v5M17 3c-3 1-4 5-4 9h4zM17 3v18
 const ico=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||IC.dots}"/></svg>`;
 const PICKS=['food','cup','cart','bus','bag','home','bolt','phone','heart','play','book','plane','gift','paw','shirt','brief','star','up','back','bank','card','dots'];
 const mk=(k,s)=>Object.fromEntries(s.split('|').map((r,o)=>{const[id,i,p]=r.split(',');return[id,{i,p:+p,k,o}]}));
-const CATS={...mk('e','food,food,0|drink,cup,3|groc,cart,2|bus,bus,1|shop,bag,0|home,home,4|util,bolt,3|tel,phone,5|med,heart,0|fun,play,1|edu,book,2|trip,plane,5|wear,shirt,4|gift,gift,3|pet,paw,4|oth,dots,5'),...mk('i','pay,brief,1|side,star,3|inv,up,2|gin,gift,0|ref,back,5|oin,dots,4')};
+const CATS={...mk('e','food,food,0|drink,cup,3|groc,cart,2|bus,bus,1|shop,bag,0|home,home,4|util,bolt,3|tel,phone,5|med,heart,0|fun,play,1|edu,book,2|trip,plane,5|wear,shirt,4|gift,gift,3|pet,paw,4|oth,dots,5'),...mk('i','pay,brief,1|side,star,3|inv,up,2|gin,gift,0|ref,back,5|oin,dots,4'),...mk('y','ybank,bank,1|ywal,phone,2|ycash,bag,3|yinv,up,2|ycard,card,4|yloan,home,5'),...mk('p','pday,bag,0|psav,star,2|pfd,bank,1|pemg,heart,0|pbil,bolt,3|pinv,up,2|pret,home,4|ptrip,plane,5'),...mk('w','wco,brief,1|wins,heart,2|wfri,star,3')};
+for(const k of['ybank','ywal','ycash','yinv'])CATS[k].g='a';for(const k of['ycard','yloan'])CATS[k].g='d';
 const ACC0={cash:{bk:'cash',k:'a',b:0,o:0}};
 const DEBTS=['card','ptptn','loan'];
 const CURS=['MYR','SGD','CNY','HKD','TWD','KRW','THB','IDR','USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF','INR','PHP','VND'];
@@ -67,6 +68,7 @@ const live=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v&&!v.x));
 function build(){
  E=Object.entries(DB.e).filter(([,v])=>v&&!v.x&&Number.isFinite(v.a)&&validD(v.d)&&'eix'.includes(v.t)).map(([id,v])=>({...v,id})).sort((a,b)=>(b.d+(b.h||'')).localeCompare(a.d+(a.h||''))||(b.at||0)-(a.at||0));
  AC=live({...ACC0,...DB.ac});CT={...CATS};for(const k in DB.cat){const v=DB.cat[k];if(v.x)delete CT[k];else CT[k]={...CATS[k],...v}}RU=live(DB.ru);
+ for(const k in AC){const g=CT[AC[k].ty]?.g;if(g&&g!==AC[k].k)AC[k]={...AC[k],k:g}}
 }
 const stamp=(c,id,v)=>{DB[c][id]={...v,u:Math.max(Date.now(),(DB[c][id]?.u||0)+1)}};
 async function keep(){try{await idb.set('kv','db',DB)}catch{if(!noStore){noStore=true;toast(t('noStore'))}}}
@@ -80,6 +82,9 @@ const sp=e=>e.t==='e'?e.a-(e.cl?.a||0):0;
 const val=(e,k)=>k==='e'?sp(e):e.t===k?e.a:0,sum=(l,k)=>l.reduce((s,e)=>s+val(e,k),0);
 const within=(a,b)=>E.filter(e=>e.d>=a&&e.d<=b),inM=m=>E.filter(e=>e.d.startsWith(m));
 const accs=()=>Object.entries(AC).filter(([,v])=>!v.hid).sort((a,b)=>(a[1].o??99)-(b[1].o??99));
+/* an account's type; older accounts have none saved, so it follows from the bank */
+const WAL=['tng','grab','boost','spay','bigpay','setel'],INV=['epf','asnb','haji'];
+const typeOf=a=>CT[a.ty]?a.ty:a.k==='d'?(a.bk==='card'?'ycard':'yloan'):a.bk==='cash'?'ycash':WAL.includes(a.bk)?'ywal':INV.includes(a.bk)?'yinv':'ybank';
 const cats=k=>Object.entries(CT).filter(([,v])=>v.k===k&&!v.hid).sort((a,b)=>(a[1].o??99)-(b[1].o??99));
 function balances(){const b={},add=(k,v)=>{if(k)b[k]=(b[k]||0)+v};for(const k in AC)b[k]=AC[k].b||0;
  for(const e of E){if(e.t==='i')add(e.f,e.a);else{add(e.f,-e.a);if(e.t==='x')add(e.to,e.a)}if(e.cl?.dn)add(e.cl.to,e.cl.a)}return b}
@@ -133,7 +138,10 @@ let S={tab:'ledger',d:today(),per:'m',kind:'e',hit:null};
 const M=()=>S.d.slice(0,7);
 const TABS=[['ledger','list'],['assets','bank'],['calendar','cal'],['stats','pie']];
 const chip=c=>`<span class="ic p${(c.p|0)%6}">${ico(c.i)}</span>`;
-const badge=a=>{const b=BANKS[a.bk]||BANKS.other,x=b[1];if(a.ic&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(a.ic))return`<span class="bk"><img src="${a.ic}" alt=""></span>`;return`<span class="bk l${x.length}" style="background:${b[2]};color:${b[3]}">${x||ico(a.bk==='card'?'card':a.bk==='loan'?'home':'bank')}</span>`};
+const logo=k=>LOGOS[k]?`<img class="web" src="https://is1-ssl.mzstatic.com/image/thumb/${LOGOS[k]}/180x180bb.jpg" alt="" decoding="sync">`:'';
+document.addEventListener('error',e=>{if(e.target.classList?.contains('web'))e.target.remove()},true);
+const badge=a=>{const b=BANKS[a.bk]||BANKS.other,x=b[1],o=CT[a.cb];if(a.ic&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(a.ic))return`<span class="bk"><img src="${a.ic}" alt=""></span>`;if(o)return`<span class="bk own p${(o.p|0)%6}">${ico(o.i)}</span>`;
+ return`<span class="bk l${x.length}" style="background:${b[2]};color:${b[3]}">${x||ico(a.bk==='card'?'card':a.bk==='loan'?'home':'bank')}${logo(a.bk)}</span>`};
 function item(e,o={}){
  const L=o.left?.[e.id],sub=[o.date?fd(e.d,DMY):'',e.t==='x'?aname(e.f)+' → '+aname(e.to):aname(e.f),e.h||'',e.n?ename(e):''].filter(Boolean).join(' · ');
  const cl=e.cl?`<em>${esc(t(e.cl.dn?'claimed':'claiming',{v:money(e.cl.a)})+(e.cl.w?', '+e.cl.w:''))}</em>`:'';
@@ -169,10 +177,12 @@ const V={
   else h+=`<section class="box" style="padding-block:6px"><div class="row"><p>${t('noBudget')}</p><button class="link" data-a="budget">${t('setBudget')}</button></div></section>`;
   return h+(l.length?days(l,{left:runLeft(m)}):`<div class="empty"><h2>${t('emptyT',{m:mName(m)})}</h2><p>${t('emptyP')}</p><button class="go" data-a="new">${t('add')}</button></div>`)},
  assets(){
-  const{b}=totals(),row=([k,v])=>{const x=b[k]||0;return`<button class="it" data-a="acct" data-v="${esc(k)}">${badge(v)}<span class="t"><span>${esc(aname(k))}</span></span><span class="a" ${x<0?'style="color:var(--red)"':''}>${hid(v.k==='d'?-x:x)}</span>${ico('r','go2')}</button>`};
+  const{b}=totals(),row=([k,v])=>{const x=b[k]||0;return`<button class="it" data-a="acct" data-v="${esc(k)}">${badge(v)}<span class="t"><span>${esc(aname(k))}</span><span>${esc([CT[v.pu]?cname(v.pu):'',cname(typeOf(v))].filter(Boolean).join(' · '))}</span></span><span class="a" ${x<0?'style="color:var(--red)"':''}>${hid(v.k==='d'?-x:x)}</span>${ico('r','go2')}</button>`};
   const as=accs().filter(a=>a[1].k!=='d'),de=accs().filter(a=>a[1].k==='d'),cl=E.filter(e=>e.cl),open=cl.filter(e=>!e.cl.dn),dn=cl.filter(e=>e.cl.dn).slice(0,5);
   const cr=e=>`<div class="it" style="padding-right:10px"><button class="t" style="text-align:left" data-a="edit" data-v="${esc(e.id)}"><span>${esc(e.n||ename(e))}${e.cl.w?' · '+esc(e.cl.w):''}</span><span>${esc(fd(e.d,DM))} · ${e.cl.dn?t('gotIt')+' → '+esc(aname(e.cl.to)):t('over30',{n:Math.max(0,Math.round((day(today())-day(e.d))/864e5))})}</span></button><span class="a">${hid(e.cl.a)}</span><button class="pill" data-a="got" data-v="${esc(e.id)}">${e.cl.dn?t('undo'):t('gotIt')}</button></div>`;
-  return`<section><div class="row"><h2>${t('assets')}</h2><button class="link" data-a="newAcc" data-v="a">${t('addAccount')}</button></div><div class="list" style="margin-bottom:10px">${as.map(row).join('')}</div><p class="note" style="padding:0 16px">${t('accHint')}</p></section>
+  const pt={};for(const[k,v]of as)if(CT[v.pu])pt[v.pu]=(pt[v.pu]||0)+(b[k]||0);const pl=Object.entries(pt).sort((x,y)=>y[1]-x[1]),pm=Math.max(1,...pl.map(x=>x[1]));
+  const pur=pl.length?`<section class="box" style="padding-top:14px"><h2>${t('byPurpose')}</h2>${pl.map(([k,v])=>`<div class="rk"><span>${chip(CT[k])}<span class="g"><span><span>${esc(cname(k))}</span><b>${hid(v)}</b></span>${P.hide?'':`<span class="track"><i style="width:${Math.max(0,v/pm*100)}%"></i></span>`}</span></span></div>`).join('')}</section>`:'';
+  return`<section><div class="row"><h2>${t('assets')}</h2><button class="link" data-a="newAcc" data-v="a">${t('addAccount')}</button></div><div class="list" style="margin-bottom:10px">${as.map(row).join('')}</div><p class="note" style="padding:0 16px">${t('accHint')}</p></section>${pur}
   <section><div class="row"><h2>${t('claims')}</h2><button class="link" data-a="newClaim">${t('addClaim')}</button></div><div class="list" style="margin-bottom:10px">${open.length?`<div class="it"><span class="t"><b>${t('claims')}</b></span><b class="a">${hid(open.reduce((s,e)=>s+e.cl.a,0))}</b></div>`:''}${open.map(cr).join('')||`<p class="note" style="padding:14px 16px">${t('noClaims')}</p>`}${dn.map(cr).join('')}</div><p class="note" style="padding:0 16px">${t('claimsHint')}</p></section>
   <section><div class="row"><h2>${t('debts')}</h2><button class="link" data-a="newAcc" data-v="d">${t('addAccount')}</button></div><div class="list">${de.map(row).join('')||`<p class="note" style="padding:14px 16px">${sym()} 0.00</p>`}</div></section>`},
  calendar(){const l=inM(M()),s=l.filter(e=>e.d===S.d);return grid(M(),l)+(s.length?days(s,{left:runLeft(M())}):`<div class="day"><span><b>${S.d===today()?t('today'):fd(S.d,{weekday:'long'})}</b> ${fd(S.d,DM)}</span></div><p class="note" style="padding:0 16px">${t('nothingDay')}</p>`)+`<button class="link" style="padding:0 16px" data-a="newOn">${t('addDay')}</button>`},
@@ -260,7 +270,7 @@ function saveEntry(again){
 }
 function rm(id){const o=DB.e[id];if(!o||o.x)return;put(['e',id,{x:1,d:o.d}]);toast(t('deleted'),()=>put(['e',id,o]))}
 function claimForm(){
- const c=D.cl;form(t('claim'),grp(fld('a',t('claimAmt'),c&&c.a!=null&&!c.fl?dec(c.a):'',`inputmode="decimal" placeholder="${t('fullAmt')}"`)+fld('w',t('claimWho'),c?.w||'',`maxlength="40" placeholder="${t('claimWhoP')}"`))+`<p class="note">${t('claimsHint')}</p>`,d=>{const s=d.get('a').trim();if(!isNum(s))return toast(t('needNum'));const a=s?toC(s):null;if(a!==null&&a<=0)return toast(t('needAmt'));D.cl={a,w:d.get('w').trim(),...(c?.dn?{dn:c.dn,to:c.to}:{})};marks();left();return true},c?()=>{D.cl=null;marks();left()}:null,t('notClaim'))}
+ const c=D.cl;form(t('claim'),grp(fld('a',t('claimAmt'),c&&c.a!=null&&!c.fl?dec(c.a):'',`inputmode="decimal" placeholder="${t('fullAmt')}"`)+fld('w',t('claimWho'),c?.w||'',`maxlength="40" placeholder="${t('claimWhoP')}"`))+`<div class="whos">${cats('w').map(([k])=>`<button type="button" class="pill" data-a="who" data-v="${esc(cname(k))}">${esc(cname(k))}</button>`).join('')}</div><p class="note">${t('claimsHint')}</p>`,d=>{const s=d.get('a').trim();if(!isNum(s))return toast(t('needNum'));const a=s?toC(s):null;if(a!==null&&a<=0)return toast(t('needAmt'));D.cl={a,w:d.get('w').trim(),...(c?.dn?{dn:c.dn,to:c.to}:{})};marks();left();return true},c?()=>{D.cl=null;marks();left()}:null,t('notClaim'))}
 function got(id){const e=DB.e[id];if(!e?.cl)return;if(e.cl.dn){const{dn,to,...c}=e.cl;return put(['e',id,{...e,cl:c}])}
  form(t('gotIt'),grp(`<label class="f"><span>${t('gotTo')}</span><select name="to">${acOpts(e.f)}</select></label>`+fld('dn',t('dateTime').split(/ and |和|와 |และ/)[0],today(),'type="date"')),d=>{put(['e',id,{...DB.e[id],cl:{...e.cl,to:d.get('to'),dn:validD(d.get('dn'))?d.get('dn'):today()}}]);toast(t('claimed',{v:money(e.cl.a)}));return true})}
 
@@ -312,21 +322,26 @@ function results(){
 
 /* ---------- small forms ---------- */
 let onForm=null,onDel=null;
-function form(title,html,save,del,dt){$('frmT').textContent=title;onForm=save;onDel=del;$('frmB').innerHTML=html+(del?`<button type="button" class="wide" data-a="frmDel">${dt||t('delete')}</button>`:'');if(!$('frm').open)$('frm').showModal();$('frmB').scrollTop=0}
+function form(title,html,save,del,dt){$('frmT').textContent=title;onForm=save;onDel=del;$('frmB').onchange=null;$('frmB').innerHTML=html+(del?`<button type="button" class="wide" data-a="frmDel">${dt||t('delete')}</button>`:'');if(!$('frm').open)$('frm').showModal();$('frmB').scrollTop=0}
 const fld=(n,l,v,x='')=>`<label class="f"><span>${l}</span><input id="f-${n}" name="${n}" value="${esc(v)}" autocomplete="off" ${x}></label>`,grp=h=>`<div class="list">${h}</div>`;
-function banks(k){const ids=k==='d'?['card','loan','ptptn','maybank','cimb','pbb','rhb','hlb','other']:Object.keys(BANKS).filter(b=>!DEBTS.includes(b));openSub(t('chooseBank'),()=>`<div class="banks">${ids.map(b=>`<button data-a="bank" data-v="${b}" data-k="${k}">${badge({bk:b})}${esc(bname(b))}</button>`).join('')}</div>`)}
-function acctForm(id,bk,k){
- const v=AC[id]||{bk,k,b:0},bal=id?balances()[id]:0,used=id&&E.some(e=>e.f===id||e.to===id||e.cl?.to===id),debt=v.k==='d';let ic=v.ic||'';
- const draw=()=>`<div style="display:flex;justify-content:center;gap:14px;align-items:center;margin:4px 0 16px" id="acIc">${badge({bk:v.bk,ic})}<button type="button" class="link" data-a="ownIc">${t('ownIcon')}</button>${ic?`<button type="button" class="link" data-a="stdIc">${t('bankIcon')}</button>`:''}</div>`;
- form(t(id?'editAccount':'newAccount'),draw()+grp(fld('n',t('name'),v.n||bname(v.bk),'maxlength="30"')+`<label class="f"><span>${t('kind')}</span><select name="k"><option value="a">${t('asset')}</option><option value="d" ${debt?'selected':''}>${t('debt')}</option></select></label>`+fld('b',t(debt?'owedNow':'balNow'),id?dec(debt?-bal:bal):'','inputmode="decimal" placeholder="0.00"'))+`<p class="note">${t('accHint')}</p>`,d=>{
-  const n=d.get('n').trim(),s=d.get('b').trim();if(!n)return toast(t('needName'));if(!isNum(s))return toast(t('needNum'));const kd=d.get('k'),w=kd==='d'?-toC(s):toC(s),now=id?balances()[id]:0;
-  put(['ac',id||nid(),{bk:v.bk,k:kd,b:(v.b||0)+w-now,o:v.o??Date.now(),...(n!==bname(v.bk)?{n}:{}),...(ic?{ic}:{})}]);if($('sub').open)$('sub').close();return true},
+function banks(k){const ids=k==='d'?['card','loan','ptptn','maybank','cimb','pbb','rhb','hlb','other']:Object.keys(BANKS).filter(b=>!DEBTS.includes(b));openSub(t('chooseBank'),()=>`<div class="banks">${ids.map(b=>`<button data-a="bank" data-v="${b}" data-k="${k}">${badge({bk:b})}${esc(bname(b))}</button>`).join('')}${cats('b').map(([i,c])=>`<button data-a="bank" data-v="other" data-k="${k}" data-c="${esc(i)}">${badge({cb:i})}${esc(cname(i))}</button>`).join('')}<button data-a="cat" data-k="b"><span class="bk own" style="background:var(--fill);color:var(--ink)">${ico('plus')}</span>${t('newOpt')}</button></div>`)}
+function acctForm(id,bk,k,cb){
+ const v=AC[id]||{bk,k,b:0,...(cb?{cb,n:cname(cb)}:{})},bal=id?balances()[id]:0,used=id&&E.some(e=>e.f===id||e.to===id||e.cl?.to===id),ty0=typeOf(v),debt=(CT[ty0]?.g||v.k)==='d';let ic=v.ic||'';
+ const draw=()=>`<div style="display:flex;justify-content:center;gap:14px;align-items:center;margin:4px 0 16px" id="acIc">${badge({bk:v.bk,cb:v.cb,ic})}<button type="button" class="link" data-a="ownIc">${t('ownIcon')}</button>${ic?`<button type="button" class="link" data-a="stdIc">${t('bankIcon')}</button>`:''}</div>`;
+ const opt=(k,on)=>`<option value="${esc(k)}" ${on?'selected':''}>${esc(cname(k))}</option>`,list=(q,now,f=()=>1)=>Object.entries(CT).filter(([k,c])=>c.k===q&&(!c.hid||k===now)&&f(c)).sort((a,b)=>(a[1].o??99)-(b[1].o??99)).map(([k])=>opt(k,k===now)).join('');
+ form(t(id?'editAccount':'newAccount'),draw()+grp(fld('n',t('name'),v.n||bname(v.bk),'maxlength="30"')
+  +`<label class="f"><span>${t('kind')}</span><select name="ty"><optgroup label="${t('assets')}">${list('y',ty0,c=>c.g!=='d')}</optgroup><optgroup label="${t('debts')}">${list('y',ty0,c=>c.g==='d')}</optgroup></select></label>`
+  +`<label class="f"><span>${t('purpose')}</span><select name="pu"><option value="">${t('noPurpose')}</option>${list('p',v.pu)}</select></label>`
+  +fld('b',t(debt?'owedNow':'balNow'),id?dec(debt?-bal:bal):'','inputmode="decimal" placeholder="0.00"'))+`<p class="note">${t('accHint')} ${t('addInSet')}</p>`,d=>{
+  const n=d.get('n').trim(),s=d.get('b').trim();if(!n)return toast(t('needName'));if(!isNum(s))return toast(t('needNum'));const ty=d.get('ty'),pu=d.get('pu'),kd=CT[ty]?.g||'a',w=kd==='d'?-toC(s):toC(s),now=id?balances()[id]:0;
+  put(['ac',id||nid(),{bk:v.bk,k:kd,ty,...(pu?{pu}:{}),...(v.cb?{cb:v.cb}:{}),b:(v.b||0)+w-now,o:v.o??Date.now(),...(n!==bname(v.bk)?{n}:{}),...(ic?{ic}:{})}]);if($('sub').open)$('sub').close();return true},
   id&&accs().length>1?()=>{const o={...v};put(['ac',id,used?{...o,hid:true}:{x:1}]);toast(t(used?'accClosed':'gone'),()=>put(['ac',id,o]))}:null,used?t('closeAcc'):t('delete'));
+ $('frmB').onchange=e=>{if(e.target.name==='ty')$('f-b').previousElementSibling.textContent=t(CT[e.target.value]?.g==='d'?'owedNow':'balNow')};
  icon.set=x=>{ic=x;$('acIc').outerHTML=draw()};
 }
 const icon={set:null};
 const looks=(i,p)=>`<fieldset><legend>${t('icon')}</legend><div class="pick">${PICKS.map(k=>`<label><input type="radio" name="i" value="${k}" aria-label="${k}" ${k===i?'checked':''}><span>${ico(k)}</span></label>`).join('')}</div></fieldset><fieldset><legend>${t('colour')}</legend><div class="pick">${[0,1,2,3,4,5].map(k=>`<label><input type="radio" name="p" value="${k}" aria-label="${k+1}" ${k===p?'checked':''}><span class="p${k}"></span></label>`).join('')}</div></fieldset>`;
-function catForm(id,k){const v=CT[id]||{i:'star',p:3,k:k||'e'};form(t(id?'editCat':'newCat'),grp(fld('n',t('name'),id?cname(id):'','maxlength="20"'))+looks(v.i,v.p),d=>{const n=d.get('n').trim();if(!n)return toast(t('needName'));const c=id||nid(),r={i:d.get('i'),p:+d.get('p'),k:v.k,o:v.o??Object.keys(CT).length};if(!(t.has('c_'+c)&&n===t('c_'+c)))r.n=n;put(['cat',c,r]);if($('entry').open){D.c=c;drawEntry()}return true},id&&cats(v.k).length>1?()=>{const o={...v};put(['cat',id,{...o,hid:true}]);toast(t('gone'),()=>put(['cat',id,o]))}:null,t('remove'))}
+function catForm(id,k){const v=CT[id]||{i:'star',p:3,k:k||'e'};const plain=!'ei'.includes(v.k);form(t(id?(plain?'editOpt':'editCat'):plain?'newOpt':'newCat'),grp(fld('n',t('name'),id?cname(id):'','maxlength="24"')+(v.k==='y'?`<label class="f"><span>${t('countsAs')}</span><select name="g"><option value="a">${t('asset')}</option><option value="d" ${v.g==='d'?'selected':''}>${t('debt')}</option></select></label>`:''))+(v.k==='w'?'':looks(v.i,v.p)),d=>{const n=d.get('n').trim();if(!n)return toast(t('needName'));const c=id||nid(),r={i:d.get('i')||v.i,p:d.get('p')===null?v.p:+d.get('p'),k:v.k,...(v.k==='y'?{g:d.get('g')}:{}),o:v.o??Object.keys(CT).length};if(!(t.has('c_'+c)&&n===t('c_'+c)))r.n=n;put(['cat',c,r]);if($('entry').open&&!plain){D.c=c;drawEntry()}if($('sub').open)drawSub();return true},id&&(plain&&v.k!=='y'||cats(v.k).length>1)?()=>{const o={...v};put(['cat',id,{...o,hid:true}]);if($('sub').open)drawSub();toast(t('gone'),()=>put(['cat',id,o]))}:null,t('remove'))}
 function budForm(){const b=bud(),c=cats('e'),nl=`inputmode="decimal" placeholder="${t('noLimit')}"`;form(t('budget'),grp(fld('all',t('wholeMonth'),b.all?dec(b.all):'',nl))+`<p class="note">${t('catLimits')}</p>`+grp(c.map(([k])=>fld('c_'+k,esc(cname(k)),b.c?.[k]?dec(b.c[k]):'',nl)).join('')),d=>{for(const[,v]of d)if(!isNum(v)||/[-−]/.test(v))return toast(t('needNum'));put(['set','bud',{v:{all:toC(d.get('all')),c:Object.fromEntries(c.map(([k])=>[k,toC(d.get('c_'+k))]).filter(x=>x[1]))}}]);return true})}
 
 /* ---------- settings ---------- */
@@ -334,7 +349,7 @@ let subF=null;function openSub(title,f){$('subT').textContent=title;subF=f;drawS
 const drawSub=()=>{if(subF){$('subB').innerHTML=subF();state()}};
 const THEMES=[['#A8412B','#1F4C78','#2C6E5E'],['#245A8A','#B4553A','#D9A441'],['#2C6B5B','#A8412B','#F1DDB8'],['#7C3247','#2B5F8F','#D98C8C'],['#8F5A1C','#D3A552','#1F6E86']];
 const sel=(id,l,o,v)=>`<label class="f"><span>${l}</span><select id="${id}">${o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v??'')?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
-const nav=(a,l,v='',c='')=>`<button class="it" data-a="${a}"><span class="t"><span>${l}</span></span><span class="v ${c}">${v}</span>${ico('r','go2')}</button>`;
+const nav=(a,l,v='',c='',dv='')=>`<button class="it" data-a="${a}" data-v="${dv}"><span class="t"><span>${l}</span></span><span class="v ${c}">${v}</span>${ico('r','go2')}</button>`;
 let verT='';
 function settings(){[1,2,3,4].forEach(i=>fonts(i));
  const f=document.activeElement?.id,y=$('setb').scrollTop,dn=new Intl.DisplayNames(t.loc,{type:'currency'});
@@ -344,20 +359,42 @@ function settings(){[1,2,3,4].forEach(i=>fonts(i));
  <div class="list"><p class="lab">${t('fontSize')}: ${t('fs'+P.fs)}</p><div class="szs">${[14,17,20,24,28].map((s,i)=>`<button data-a="fs" data-v="${i}" aria-pressed="${i==P.fs}" aria-label="${t('fs'+i)}" style="font-size:${s}px">A</button>`).join('')}</div></div>
  <div class="list"><p class="lab">${t('fontStyle')}</p><div class="tl ffs">${[0,1,2,3,4].map(i=>`<button data-a="ff" data-v="${i}" aria-pressed="${P.ff==i}" style="font-family:var(--f${i})"><b>${{'zh-Hant':'敦煌','zh-Hans':'敦煌',ko:'가나',th:'กข'}[t.lang]||'Ag'}</b><small>123</small><span>${t('ff'+i)}</span></button>`).join('')}</div></div>
  <h2>${t('recording')}</h2>${grp(sel('sCur',t('currency'),CURS.map(c=>[c,c+' '+dn.of(c)]),cur())+sel('sAcc',t('defAcc'),[['',t('lastUsed')],...accs().map(([k])=>[k,aname(k)])],P.acc)+sel('sWs',t('weekStart'),[1,0,6].map(d=>[d,new Date(2024,0,7+d).toLocaleDateString(t.loc,{weekday:'long'})]),P.ws))}<p class="note">${t('curHint')}</p>
- ${grp(nav('budget',t('budget'),bud().all?money(bud().all):'')+nav('subCat',t('eCats'))+nav('subCatI',t('iCats'))+nav('subRep',t('repeats'),Object.keys(RU).length||''))}
+ ${grp(nav('budget',t('budget'),bud().all?money(bud().all):'')+nav('subRep',t('repeats'),Object.keys(RU).length||''))}
+ <h2>${t('lists')}</h2>${grp(LISTS.map(([k,n])=>nav('lst',t(n),cats(k).length||'','',k)).join(''))}<p class="note">${t('listsP')}</p>
  <h2>${t('sync')}</h2>${grp(nav('subSync',t('syncGit'),esc(stText()),'stt')+nav('subShot',t('shortcut')))}
  <h2>${t('data')}</h2><div class="list">${nav('csvOut',t('csvOut'))+nav('docIn',t('csvIn'))+nav('bakOut',t('bakOut'))+nav('docIn',t('bakIn'))}</div><p class="note">${t('bakNote')}</p>
  ${grp(nav('subInst',t('install'))+nav('upd',t('update'),verT))}<button class="wide" data-a="subErase">${t('erase')}</button>`;
  $('setb').scrollTop=y;if(f)$(f)?.focus();
 }
-const catList=k=>()=>`<div class="list">${cats(k).map(([i,c])=>`<button class="it" data-a="cat" data-v="${esc(i)}">${chip(c)}<span class="t"><span>${esc(cname(i))}</span></span>${ico('r','go2')}</button>`).join('')}</div><button class="wide b" data-a="cat" data-k="${k}">${t('newCat')}</button>`;
+const LISTS=[['e','eCats'],['i','iCats'],['y','yList'],['p','pList'],['w','wList'],['b','bList']];
+const catList=k=>()=>{const l=cats(k);return(l.length?`<div class="list">${l.map(([i,c])=>`<button class="it" data-a="cat" data-v="${esc(i)}">${k==='b'?badge({cb:i}):chip(c)}<span class="t"><span>${esc(cname(i))}</span>${k==='y'?`<span>${t(c.g==='d'?'debt':'asset')}</span>`:''}</span>${ico('r','go2')}</button>`).join('')}</div>`:`<p class="note" style="margin-top:0">${t('bEmpty')}</p>`)+`<button class="wide b" data-a="cat" data-k="${k}">${t('ei'.includes(k)?'newCat':'newOpt')}</button>`};
 const repList=()=>`<div class="list">${Object.entries(RU).map(([i,r])=>`<div class="it">${chip(cat(r.v||{}))}<span class="t"><span>${esc(r.v?.n||ename(r.v||{}))} ${money(r.v?.a||0)}</span><span>${t({w:'weekly',m:'monthly',y:'yearly'}[r.f]||'once')}, ${esc(t('nextOn',{d:validD(r.next)?fd(r.next,DMY):''}))}</span></span><button class="del" data-a="stop" data-v="${esc(i)}">${t('stop')}</button></div>`).join('')||`<p class="note" style="padding:14px 16px">${t('noRepeats')}</p>`}</div>`;
 const cp=s=>`<div class="cp"><code>${esc(s)}</code><button data-a="copy" data-c="${esc(s)}">${t('copy')}</button></div>`;
 const syncPage=()=>CF?`<div class="list"><div class="it"><span class="t"><span>${esc(CF.o+'/'+CF.r)}</span><span class="stt"></span></span></div></div><button class="wide b" data-a="syncNow">${t('syncNow')}</button><button class="wide" data-a="disc">${t('disconnect')}</button>`
  :`<p class="note" style="margin-top:0">${t('syncP')}</p><ol class="steps"><li>${t('sy1')}</li><li>${t('sy2')}<br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">${t('openGit')}</a></li><li>${t('sy3')}</li><li>${t('sy4')}</li></ol>
  ${grp(fld('go',t('ghUser'),location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'','autocapitalize="off" spellcheck="false"')+fld('gr',t('ghRepo'),'ledger-data','autocapitalize="off" spellcheck="false"')+fld('gt',t('ghToken'),'','type="password" placeholder="github_pat_…"'))}<p class="note">${t('ghKeep')}</p><p class="note" id="ghE" role="alert" style="color:var(--red)"></p><button class="wide p" data-a="conn">${t('connect')}</button>`;
-const shotPage=()=>`<p class="note" style="margin-top:0">${t('scP')}</p>${CF?`<ol class="steps"><li>${t('sc1')}</li><li>${t('sc2')}</li><li>${t('sc3')}</li><li>${t('sc4')}</li><li>${t('sc5')}${cp('yyyyMMddHHmmss')}</li><li>${t('sc6')}${cp(`https://api.github.com/repos/${CF.o}/${CF.r}/contents/inbox/DATE.txt`)}</li><li>${t('sc7')}<div class="cp"><code>Bearer github_pat_••••</code><button data-a="copyT">${t('copy')}</button></div></li><li>${t('sc8')}</li><li>${t('sc9')}</li><li>${t('sc10')}</li></ol><p class="note" style="margin-top:0">${t('scNote')}</p>`:`<div class="list"><p style="padding:14px 16px">${t('scNeed')}</p></div><button class="wide p" data-a="subSync" style="margin:-8px 0 20px">${t('syncGit')}</button>`}
- <h2>${t('tryShot')}</h2><textarea class="fi" id="shotT" placeholder="${t('tryShotP')}" aria-label="${t('tryShotP')}"></textarea><button class="wide b" data-a="readT">${t('readIt')}</button>`;
+/* Back Tap tutorial: each step shows how the finished action looks in the Shortcuts app */
+const tk=x=>`<i class="tk">${x}</i>`,mock=(ic,c,h,rows=[])=>`<div class="mk"><div>${`<span class="mi" style="background:${c}">${ico(ic)}</span>`}<span>${h}</span></div>${rows.map(([a,b])=>`<p><span>${a}</span><span>${b}</span></p>`).join('')}</div>`;
+const ACTS=[['cam','#6B7280','Take Screenshot'],['list','#C98A1B',`Extract text from ${tk('Screenshot')}`],['dots','#6B7280',`Encode ${tk('Text from Image')} with base64`],['cal','#C0392B',`Format ${tk('Current Date')}`],['swap','#2E8B57','Get contents of URL'],['phone','#C0392B',`Show notification ${tk('Contents of URL')}`]];
+const act=(i,...rows)=>mock(...ACTS[i],rows);
+const shotPage=()=>{
+ const li=(...x)=>`<li>${x.join('')}</li>`,last=E.filter(e=>e.auto).sort((a,b)=>(b.at||0)-(a.at||0))[0],ok=!!CF,p=k=>`<span class="sm">${t(k)}</span>`;
+ const url=ok?`https://api.github.com/repos/${CF.o}/${CF.r}/contents/inbox/`:'';
+ return`<p class="note" style="margin-top:0">${t('scP')}</p>
+ <h2>${t('tuHow')}</h2><div class="list"><p style="padding:14px 16px;line-height:1.45">${t('tuHowP')}</p></div>
+ <h2>${t('tuPre')}</h2><div class="list"><div class="it"><span class="dot ok">✓</span><span class="t"><span>${t('tuPre1')}</span></span></div><div class="it"><span class="dot ${ok?'ok':''}">${ok?'✓':'!'}</span><span class="t"><span style="white-space:normal">${t(ok?'tuPre2':'scNeed')}</span></span></div></div>
+ ${ok?'':`<button class="wide p" data-a="subSync" style="margin:-8px 0 20px">${t('syncGit')}</button>`}
+ <h2>${t('tuP1')}</h2><ol class="steps">${li(t('sc1'),`<a class="pill lk" href="shortcuts://create-shortcut">${t('tuOpen')}</a>`)}${li(t('sc2'),act(0))}${li(t('sc3'),act(1))}${li(t('sc4'),act(2,['Line Breaks',tk('None')]))}${li(t('sc5'),cp('yyyyMMddHHmmss'),act(3,['Date Format',tk('Custom')],['Format String','yyyyMMddHHmmss']))}
+ ${li(t('sc6'),ok?cp(url+'DATE.txt'):'',p('sc6b'),act(4,['URL',`…/inbox/${tk('Formatted Date')}.txt`]))}
+ ${li(t('sc7'),cp('Authorization'),ok?`<div class="cp"><code>Bearer github_pat_••••</code><button data-a="copyT">${t('copy')}</button></div>`:'',p('sc7b'),act(4,['Method',tk('PUT')],['Authorization','Bearer github_pat_…']))}
+ ${li(t('sc8'),act(4,['Request Body',tk('JSON')],['message','shot'],['content',tk('Base64 Encoded')]))}${li(t('sc9'),act(5))}</ol>
+ <p class="note" style="margin-top:0">${t('tuCheck')}</p><div class="list" style="padding:10px">${ACTS.map((_,i)=>act(i)).join('')}</div>
+ <h2>${t('tuP2')}</h2><ol class="steps">${li(t('tuB1'))}${li(t('tuB2'))}</ol>
+ <h2>${t('tuP3')}</h2><ol class="steps">${['tuT1','tuT2','tuT3','tuT4','tuT5'].map(k=>li(t(k))).join('')}</ol>
+ ${ok?`<div class="list"><div class="it"><span class="t"><span>${t('tuLast')}</span><span>${last?esc(fd(last.d,DMY)+' · '+(last.n||ename(last))+' · '+money(last.a)):t('tuNone')}</span></span></div><div class="it"><span class="t"><span class="stt"></span></span></div></div><button class="wide p" data-a="chkNow" style="margin:-8px 0 20px">${t('tuNow')}</button>`:''}
+ <h2>${t('tuTips')}</h2><div class="list" style="padding:12px 16px;line-height:1.45">${['tuTip1','tuTip2','tuTip3'].map(k=>`<p style="margin:0 0 8px">${t(k)}</p>`).join('')}</div>
+ <h2>${t('tuFix')}</h2><div class="list qa">${[1,2,3,4,5,6,7].map(i=>`<details><summary>${t('tuQ'+i)}</summary><p>${t('tuA'+i)}</p></details>`).join('')}</div>
+ <h2>${t('tryShot')}</h2><textarea class="fi" id="shotT" placeholder="${t('tryShotP')}" aria-label="${t('tryShotP')}"></textarea><button class="wide b" data-a="readT">${t('readIt')}</button>`};
 async function conn(){
  const v=i=>$('f-'+i).value.trim(),c={o:v('go'),r:v('gr'),t:v('gt')};if(!c.o||!c.r||!c.t)return;const say=s=>{if($('ghE'))$('ghE').textContent=s};say(t('syncing'));CF=c;
  try{const x=await SY.check();if(!x.priv)throw{m:t('syncPub')};if(x.push===false)throw{m:t('syncRO')};ls('gh',c);META={};document.activeElement?.blur();drawSub();await sync();render()}catch(e){CF=null;say(e.m||why(e))}
@@ -409,13 +446,13 @@ const A={
  hint(v){const e=E.find(x=>x.id===v);if(!e)return;const n=$('nt');Object.assign(D,{c:e.c,f:AC[e.f]&&!AC[e.f].hid?e.f:D.f,to:e.to||D.to});if(!D.x)D.x=dec(e.a);n.value=e.n;drawEntry()},
  key,save(){saveEntry()},again(){saveEntry(true)},delEntry(){$('entry').close();rm(D.id)},rm,claimForm,got,photo,
  pickF(v){$(v).click()},noPh(){D.p=D.pb=null;marks();$('photo').close()},async recrop(){const u=D.pb?D.pu:await getPhoto(D.p);if(u)openCrop(u,false,onPick)},cropOk(){cropOk()},whole(){cropOk(true)},rot,
- acct(v){acctForm(v)},newAcc:banks,bank(v,b){acctForm(null,v,b.dataset.k)},ownIc(){onPick=x=>icon.set(x);onPick.sq=true;$('fGal').click()},stdIc(){icon.set('')},
+ acct(v){acctForm(v)},newAcc:banks,bank(v,b){acctForm(null,v,b.dataset.k,b.dataset.c)},ownIc(){onPick=x=>icon.set(x);onPick.sq=true;$('fGal').click()},stdIc(){icon.set('')},
  cat(v,b){catForm(v,b.dataset.k||D?.t)},budget:budForm,frmDel(){$('frm').close();onDel()},stop(v){const r=RU[v];put(['ru',v,{x:1}]);toast(t('gone'),()=>put(['ru',v,r]))},
  theme(v){pref('theme',+v)},mode(v){pref('mode',v)},fs(v){pref('fs',+v)},ff(v){pref('ff',+v)},
- subCat(){openSub(t('eCats'),catList('e'))},subCatI(){openSub(t('iCats'),catList('i'))},subRep(){openSub(t('repeats'),repList)},subSync(){openSub(t('syncGit'),syncPage)},subShot(){openSub(t('shortcut'),shotPage)},subInst(){openSub(t('install'),()=>`<div class="list"><p style="padding:14px 16px;line-height:1.5">${t('installP')}</p></div>`)},
+ lst(v){openSub(t(LISTS.find(x=>x[0]===v)[1]),catList(v))},who(v){$('f-w').value=v},subRep(){openSub(t('repeats'),repList)},subSync(){openSub(t('syncGit'),syncPage)},subShot(){openSub(t('shortcut'),shotPage)},subInst(){openSub(t('install'),()=>`<div class="list"><p style="padding:14px 16px;line-height:1.5">${t('installP')}</p></div>`)},
  subErase(){openSub(t('erase'),()=>`<div class="list"><p style="padding:14px 16px;line-height:1.5">${t('eraseP')}</p></div><button class="wide" data-a="erase">${t('erase')}</button>`)},
  async erase(){CF=null;clearTimeout(lt);ls('gh',null);for(const s of['kv','photo','pend'])await idb.clear(s).catch(()=>{});location.reload()},
- conn,syncNow:sync,disc(){CF=null;ls('gh',null);st='';drawSub();render()},copy(v,b){clip(b.dataset.c)},copyT(){clip('Bearer '+CF.t)},
+ conn,syncNow:sync,async chkNow(){await sync();const y=$('subB').scrollTop;drawSub();$('subB').scrollTop=y},disc(){CF=null;ls('gh',null);st='';drawSub();render()},copy(v,b){clip(b.dataset.c)},copyT(){clip('Bearer '+CF.t)},
  readT(){const r=parseShot($('shotT').value,{d:today(),h:nowH()});if(!r.a)return toast(t('shotFail'));const v=fill(r);keep();$('sub').close();$('set').close();openEntry({...v,to:undefined,x:dec(v.a)})},
  csvOut,docIn(){$('fDoc').click()},bakOut(){give(`ledger-backup-${today()}.json`,JSON.stringify({app:'dunhuang-ledger',v:1,db:DB,prefs:P}),'application/json')},upd(){upd(true)},
  close(v,b){b.closest('dialog').close()}
@@ -423,6 +460,7 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)return void A[b.dataset.a](b.dataset.v,b);if(e.target.tagName==='DIALOG'&&!/entry|frm|crop/.test(e.target.id))e.target.close()});
 $('frmB').addEventListener('submit',e=>{e.preventDefault();if(onForm(new FormData(e.target))===true)$('frm').close()});
 $('q').addEventListener('input',results);
+addEventListener('keydown',e=>{if(e.key==='Tab')R.classList.add('tabkey')},true);addEventListener('pointerdown',()=>R.classList.remove('tabkey'),true);
 for(const i of['q','nt'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;
  if(i==='dt'){D.d=v?v.slice(0,10):null;D.h=v?v.slice(11,16):null;left()}if(i==='ac'||i==='tf')D.f=v;if(i==='tt')D.to=v;if(i==='rp')marks();

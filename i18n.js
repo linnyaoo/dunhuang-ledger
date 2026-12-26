@@ -198,17 +198,6 @@ disconnect|Disconnect|中斷連接|断开连接|연결 해제|ยกเลิก
 shortcut|Back Tap screenshots|輕點背面截圖|轻点背面截图|뒷면 탭 스크린샷|ภาพหน้าจอจากการแตะด้านหลัง
 scP|Double tap the back of your iPhone on a payment screen. The amount, account, date and time are recorded by themselves.|在付款畫面輕點 iPhone 背面兩下，金額、帳戶、日期和時間就會自動記錄。|在付款界面轻点 iPhone 背面两下，金额、账户、日期和时间就会自动记录。|결제 화면에서 iPhone 뒷면을 두 번 탭하면 금액, 계좌, 날짜와 시간이 자동으로 기록됩니다.|แตะด้านหลัง iPhone สองครั้งบนหน้าชำระเงิน จำนวนเงิน บัญชี วันและเวลาจะถูกบันทึกเอง
 scNeed|Turn on private sync first. The Shortcut delivers screenshots through it.|請先開啟私人同步，捷徑會透過它傳送截圖內容。|请先开启私人同步，快捷指令会通过它传送截图内容。|먼저 비공개 동기화를 켜세요. 단축어가 이를 통해 전달합니다.|เปิดการซิงค์ส่วนตัวก่อน คำสั่งลัดจะส่งข้อมูลผ่านทางนี้
-sc1|Open the Shortcuts app, tap + and name the shortcut Record expense. Add the actions below in order.|開啟「捷徑」App，點 +，命名為「記帳」，依序加入以下動作。|打开“快捷指令”App，点 +，命名为“记账”，依次添加以下操作。|단축어 앱에서 +를 눌러 이름을 정하고 아래 동작을 순서대로 추가하세요.|เปิดแอปคำสั่งลัด แตะ + ตั้งชื่อ แล้วเพิ่มการทำงานตามลำดับ
-sc2|Take Screenshot|截圖 (Take Screenshot)|截屏 (Take Screenshot)|스크린샷 찍기 (Take Screenshot)|ถ่ายภาพหน้าจอ (Take Screenshot)
-sc3|Extract Text from Image, using Screenshot|從影像擷取文字 (Extract Text from Image)，選截圖|从图像中提取文本 (Extract Text from Image)，选截屏|이미지에서 텍스트 추출 (Extract Text from Image), 스크린샷 선택|ดึงข้อความจากภาพ (Extract Text from Image) ใช้ภาพหน้าจอ
-sc4|Base64 Encode, using Text from Image. Set Line Breaks to None.|Base64 編碼 (Base64 Encode)，選擷取的文字，Line Breaks 設為「無」。|Base64 编码 (Base64 Encode)，选提取的文本，Line Breaks 设为“无”。|Base64 인코딩 (Base64 Encode), 추출한 텍스트 선택, 줄바꿈 없음.|เข้ารหัส Base64 (Base64 Encode) ใช้ข้อความจากภาพ ตั้ง Line Breaks เป็นไม่มี
-sc5|Format Date, using Current Date. Set Date Format to Custom and paste this format.|格式化日期 (Format Date)，選目前日期，格式選「自訂」並貼上。|格式化日期 (Format Date)，选当前日期，格式选“自定”并粘贴。|날짜 포맷 (Format Date), 현재 날짜, 사용자 설정에 붙여넣기.|จัดรูปแบบวันที่ (Format Date) ใช้วันที่ปัจจุบัน เลือกกำหนดเองแล้ววาง
-sc6|Get Contents of URL. Paste this address, then replace DATE with the Formatted Date variable.|取得 URL 內容 (Get Contents of URL)。貼上網址，把 DATE 換成「格式化日期」變數。|获取 URL 内容 (Get Contents of URL)。粘贴网址，把 DATE 换成“格式化日期”变量。|URL의 콘텐츠 가져오기 (Get Contents of URL). 주소를 붙여넣고 DATE를 포맷된 날짜 변수로 바꾸세요.|รับเนื้อหาของ URL (Get Contents of URL) วางที่อยู่ แล้วแทน DATE ด้วยตัวแปรวันที่
-sc7|In the same action, open the arrow. Set Method to PUT and add a header named Authorization with this value.|在同一動作展開箭頭。Method 設為 PUT，新增名為 Authorization 的 Header，貼上此值。|在同一操作展开箭头。Method 设为 PUT，添加名为 Authorization 的 Header，粘贴此值。|같은 동작의 화살표를 열어 Method를 PUT으로 하고 Authorization 헤더에 이 값을 넣으세요.|ในการทำงานเดิม เปิดลูกศร ตั้ง Method เป็น PUT เพิ่มเฮดเดอร์ Authorization ด้วยค่านี้
-sc8|Set Request Body to JSON. Add text field message with the word shot, and text field content with the Base64 Encoded variable.|Request Body 選 JSON。新增文字欄位 message，內容為 shot；再新增文字欄位 content，選「Base64 編碼」變數。|Request Body 选 JSON。添加文本字段 message，内容为 shot；再添加文本字段 content，选“Base64 编码”变量。|Request Body를 JSON으로. 텍스트 message에 shot, 텍스트 content에 Base64 인코딩 변수를 넣으세요.|ตั้ง Request Body เป็น JSON เพิ่มข้อความ message เป็น shot และข้อความ content เป็นตัวแปร Base64
-sc9|Show Notification, with the text Expense recorded.|顯示通知 (Show Notification)，文字為「已記帳」。|显示通知 (Show Notification)，文字为“已记账”。|알림 보기 (Show Notification), 문구는 지출 기록됨.|แสดงการแจ้งเตือน (Show Notification) ข้อความว่า บันทึกแล้ว
-sc10|On iPhone open Settings, Accessibility, Touch, Back Tap, Double Tap, and choose Record expense.|開啟 iPhone 設定、輔助使用、觸控、背面輕點、點兩下，選擇這個捷徑。|打开 iPhone 设置、辅助功能、触控、轻点背面、轻点两下，选择这个快捷指令。|iPhone 설정, 손쉬운 사용, 터치, 뒷면 탭, 이중 탭에서 이 단축어를 선택하세요.|เปิดการตั้งค่า iPhone, การช่วยการเข้าถึง, สัมผัส, แตะด้านหลัง, แตะสองครั้ง แล้วเลือกคำสั่งลัดนี้
-scNote|The first run asks for permission. Choose Always Allow. Entries appear here within about 30 seconds while the app is open, or the next time you open it.|首次執行會要求權限，請選「永遠允許」。App 開啟時約 30 秒內出現，否則下次開啟時出現。|首次运行会请求权限，请选“始终允许”。App 打开时约 30 秒内出现，否则下次打开时出现。|처음 실행할 때 항상 허용을 선택하세요. 앱이 열려 있으면 약 30초 안에, 아니면 다음에 열 때 나타납니다.|ครั้งแรกจะขออนุญาต เลือกอนุญาตเสมอ รายการจะขึ้นภายในราว 30 วินาทีเมื่อเปิดแอปอยู่ หรือเมื่อเปิดครั้งถัดไป
 copy|Copy|複製|复制|복사|คัดลอก
 copied|Copied|已複製|已复制|복사됨|คัดลอกแล้ว
 tryShot|Try the reader|試試辨識|试试识别|인식 테스트|ลองอ่านข้อความ
@@ -261,6 +250,87 @@ c_inv|Returns|投資收益|投资收益|투자 수익|ผลตอบแทน
 c_gin|Gifts|禮金|礼金|선물|ของขวัญ
 c_ref|Refunds|退款|退款|환불|เงินคืน
 c_oin|Other|其他|其他|기타|อื่นๆ
+lists|Your lists|我的清單|我的清单|내 목록|รายการของฉัน
+listsP|Add, rename or remove the options you choose from.|新增、改名或移除可選的項目。|添加、改名或移除可选的项目。|선택 항목을 추가하거나 이름을 바꾸고 제거할 수 있습니다.|เพิ่ม เปลี่ยนชื่อ หรือนำตัวเลือกออก
+yList|Account types|帳戶類型|账户类型|계좌 유형|ประเภทบัญชี
+pList|Account purposes|帳戶用途|账户用途|계좌 용도|จุดประสงค์บัญชี
+wList|Claim from|報銷對象|报销对象|청구 대상|เบิกจาก
+bList|My own banks and wallets|自訂銀行與錢包|自定义银行与钱包|직접 추가한 은행과 지갑|ธนาคารและวอลเล็ตของฉัน
+bEmpty|Add a bank or wallet that is not in the list.|加入清單上沒有的銀行或錢包。|添加列表中没有的银行或钱包。|목록에 없는 은행이나 지갑을 추가하세요.|เพิ่มธนาคารหรือวอลเล็ตที่ไม่มีในรายการ
+newOpt|Add new option|新增選項|添加选项|새 항목 추가|เพิ่มตัวเลือก
+editOpt|Edit option|編輯選項|编辑选项|항목 편집|แก้ไขตัวเลือก
+countsAs|Counts as|計為|计为|구분|นับเป็น
+purpose|Purpose|用途|用途|용도|จุดประสงค์
+noPurpose|Not set|未設定|未设置|설정 안 함|ไม่ได้ตั้ง
+byPurpose|By purpose|按用途|按用途|용도별|ตามจุดประสงค์
+addInSet|Add your own types and purposes in Settings, under Your lists.|可在「設定」的「我的清單」新增類型和用途。|可在“设置”的“我的清单”添加类型和用途。|설정의 내 목록에서 유형과 용도를 추가할 수 있습니다.|เพิ่มประเภทและจุดประสงค์ได้ที่ ตั้งค่า > รายการของฉัน
+c_ybank|Bank account|銀行帳戶|银行账户|은행 계좌|บัญชีธนาคาร
+c_ywal|E-wallet|電子錢包|电子钱包|전자지갑|อีวอลเล็ต
+c_ycash|Cash|現金|现金|현금|เงินสด
+c_yinv|Investment|投資|投资|투자|การลงทุน
+c_ycard|Credit card|信用卡|信用卡|신용카드|บัตรเครดิต
+c_yloan|Loan|貸款|贷款|대출|เงินกู้
+c_pday|Daily spending|日常開銷|日常开销|생활비|ใช้จ่ายประจำวัน
+c_psav|Savings|儲蓄|储蓄|저축|เงินออม
+c_pfd|Fixed deposit|定期存款|定期存款|정기예금|เงินฝากประจำ
+c_pemg|Emergency fund|應急基金|应急基金|비상금|เงินฉุกเฉิน
+c_pbil|Bills|帳單|账单|공과금|จ่ายบิล
+c_pinv|Investment|投資|投资|투자|การลงทุน
+c_pret|Retirement|退休|退休|노후|เกษียณ
+c_ptrip|Travel|旅行|旅行|여행|ท่องเที่ยว
+c_wco|Company|公司|公司|회사|บริษัท
+c_wins|Insurance|保險|保险|보험|ประกัน
+c_wfri|Friend|朋友|朋友|친구|เพื่อน
+tuHow|How it works|運作方式|工作方式|작동 방식|วิธีทำงาน
+tuHowP|You double tap. Your iPhone takes a screenshot, reads the words on it, and sends only the words to your private repository. This app turns them into an entry. The picture itself is not sent.|輕點兩下後，iPhone 會截圖並讀出文字，只把文字傳到你的私人儲存庫，再由本 App 變成一筆記錄。圖片本身不會傳送。|轻点两下后，iPhone 会截屏并读出文字，只把文字发送到你的私有仓库，再由本 App 变成一笔记录。图片本身不会发送。|두 번 탭하면 iPhone이 화면을 찍어 글자를 읽고, 글자만 내 비공개 저장소로 보냅니다. 앱이 이를 기록으로 바꿉니다. 사진은 보내지 않습니다.|เมื่อแตะสองครั้ง iPhone จะถ่ายหน้าจอ อ่านข้อความ แล้วส่งเฉพาะข้อความไปที่คลังส่วนตัวของคุณ แอปนี้จะเปลี่ยนเป็นรายการ โดยไม่ส่งรูปภาพ
+tuPre|Before you start|開始之前|开始之前|시작하기 전에|ก่อนเริ่ม
+tuPre1|iPhone 8 or newer|iPhone 8 或更新機型|iPhone 8 或更新机型|iPhone 8 이상|iPhone 8 ขึ้นไป
+tuPre2|Private sync with GitHub is on|已開啟 GitHub 私人同步|已开启 GitHub 私人同步|GitHub 비공개 동기화 켜짐|เปิดการซิงค์ส่วนตัวกับ GitHub แล้ว
+tuP1|Part 1: Build the shortcut|第 1 部分：建立捷徑|第 1 部分：创建快捷指令|1부: 단축어 만들기|ส่วนที่ 1: สร้างคำสั่งลัด
+tuP2|Part 2: Connect it to Back Tap|第 2 部分：設定輕點背面|第 2 部分：设置轻点背面|2부: 뒷면 탭에 연결|ส่วนที่ 2: ตั้งค่าแตะด้านหลัง
+tuP3|Part 3: Test it|第 3 部分：測試|第 3 部分：测试|3부: 테스트|ส่วนที่ 3: ทดสอบ
+tuOpen|Open Shortcuts|開啟捷徑 App|打开快捷指令 App|단축어 앱 열기|เปิดแอปคำสั่งลัด
+sc1|Open the Shortcuts app and tap + at the top right. Tap the name at the top, choose Rename, and type Record expense.|開啟「捷徑」App，點右上角的 +。點上方名稱，選「重新命名」，輸入「記帳」。|打开“快捷指令”App，点右上角的 +。点顶部名称，选“重新命名”，输入“记账”。|단축어 앱을 열고 오른쪽 위 +를 누르세요. 위쪽 이름을 눌러 이름 변경을 고르고 지출 기록이라고 입력하세요.|เปิดแอปคำสั่งลัด แตะ + มุมขวาบน แตะชื่อด้านบน เลือกเปลี่ยนชื่อ แล้วพิมพ์ว่า บันทึกรายจ่าย
+sc2|Tap the search box for actions, type Take Screenshot, and tap the result to add it. You will add every action below the same way.|點搜尋動作的欄位，輸入「截圖」(Take Screenshot)，點結果加入。以下動作都用同樣方法加入。|点搜索操作的栏位，输入“截屏”(Take Screenshot)，点结果添加。以下操作都用同样方法添加。|동작 검색창에 스크린샷 찍기(Take Screenshot)를 입력하고 결과를 눌러 추가하세요. 아래 동작도 모두 같은 방법으로 추가합니다.|แตะช่องค้นหาการทำงาน พิมพ์ถ่ายภาพหน้าจอ (Take Screenshot) แล้วแตะผลลัพธ์เพื่อเพิ่ม การทำงานถัดไปเพิ่มแบบเดียวกัน
+sc3|Add Extract Text from Image. The blue word should be Screenshot. If not, tap it and choose Screenshot.|加入「從影像擷取文字」(Extract Text from Image)。藍色字應為「截圖」，若不是，點它並選「截圖」。|添加“从图像中提取文本”(Extract Text from Image)。蓝色字应为“截屏”，若不是，点它并选“截屏”。|이미지에서 텍스트 추출(Extract Text from Image)을 추가하세요. 파란 글자가 스크린샷이어야 합니다. 아니면 눌러서 스크린샷을 고르세요.|เพิ่มดึงข้อความจากภาพ (Extract Text from Image) คำสีน้ำเงินต้องเป็นภาพหน้าจอ ถ้าไม่ใช่ให้แตะแล้วเลือก
+sc4|Add Base64 Encode. The blue word should be Text from Image. Tap the arrow and set Line Breaks to None.|加入「Base64 編碼」(Base64 Encode)。藍色字應為「影像中的文字」。點箭頭，把 Line Breaks 設為「無」。|添加“Base64 编码”(Base64 Encode)。蓝色字应为“图像中的文本”。点箭头，把 Line Breaks 设为“无”。|Base64 인코딩(Base64 Encode)을 추가하세요. 파란 글자는 이미지의 텍스트여야 합니다. 화살표를 눌러 Line Breaks를 없음으로 하세요.|เพิ่มเข้ารหัส Base64 (Base64 Encode) คำสีน้ำเงินต้องเป็นข้อความจากภาพ แตะลูกศรแล้วตั้ง Line Breaks เป็นไม่มี
+sc5|Add Format Date. Tap the date and choose Current Date. Tap the arrow, set Date Format to Custom, clear the format box and paste this:|加入「格式化日期」(Format Date)。點日期，選「目前日期」。點箭頭，格式選「自訂」，清空後貼上：|添加“格式化日期”(Format Date)。点日期，选“当前日期”。点箭头，格式选“自定”，清空后粘贴：|날짜 포맷(Format Date)을 추가하세요. 날짜를 눌러 현재 날짜를 고르고, 화살표에서 날짜 포맷을 사용자 설정으로 바꾼 뒤 비우고 붙여넣으세요:|เพิ่มจัดรูปแบบวันที่ (Format Date) แตะวันที่ เลือกวันที่ปัจจุบัน แตะลูกศร ตั้งรูปแบบเป็นกำหนดเอง ลบของเดิมแล้ววาง:
+sc6|Add Get Contents of URL. Tap the URL box and paste this address:|加入「取得 URL 內容」(Get Contents of URL)。點 URL 欄位，貼上此網址：|添加“获取 URL 内容”(Get Contents of URL)。点 URL 栏位，粘贴此网址：|URL의 콘텐츠 가져오기(Get Contents of URL)를 추가하세요. URL 칸을 눌러 이 주소를 붙여넣으세요:|เพิ่มรับเนื้อหาของ URL (Get Contents of URL) แตะช่อง URL แล้ววางที่อยู่นี้:
+sc6b|Now delete only the word DATE in that address, and choose Formatted Date from the bar above the keyboard. Keep /inbox/ before it and .txt after it.|接著只刪除網址中的 DATE，再從鍵盤上方選「格式化日期」。前面的 /inbox/ 和後面的 .txt 要保留。|接着只删除网址中的 DATE，再从键盘上方选“格式化日期”。前面的 /inbox/ 和后面的 .txt 要保留。|주소에서 DATE만 지우고 키보드 위에서 포맷된 날짜를 고르세요. 앞의 /inbox/와 뒤의 .txt는 그대로 두세요.|ลบเฉพาะคำว่า DATE ในที่อยู่ แล้วเลือกวันที่ที่จัดรูปแบบจากแถบเหนือแป้นพิมพ์ คง /inbox/ ไว้ข้างหน้าและ .txt ไว้ข้างหลัง
+sc7|Tap the arrow on the same action. Set Method to PUT. Under Headers, tap Add new header and fill in both boxes:|點同一動作的箭頭，Method 設為 PUT。在 Headers 新增一項，填入兩個欄位：|点同一操作的箭头，Method 设为 PUT。在 Headers 添加一项，填入两个栏位：|같은 동작의 화살표를 누르고 Method를 PUT으로 하세요. Headers에서 새 헤더를 추가하고 두 칸을 채우세요:|แตะลูกศรของการทำงานเดิม ตั้ง Method เป็น PUT ที่ Headers เพิ่มเฮดเดอร์ใหม่แล้วกรอกสองช่อง:
+sc7b|The second line holds your token. Do not share a picture of this step.|第二行含有你的權杖，請勿分享此步驟的畫面。|第二行含有你的令牌，请勿分享此步骤的画面。|둘째 줄에는 토큰이 들어 있습니다. 이 단계의 화면을 공유하지 마세요.|บรรทัดที่สองมีโทเค็นของคุณ อย่าแชร์ภาพขั้นตอนนี้
+sc8|Still in that action, set Request Body to JSON. Tap Add new field, choose Text, and do this twice:|仍在同一動作，Request Body 選 JSON。點「新增欄位」，選「文字」，共做兩次：|仍在同一操作，Request Body 选 JSON。点“添加新字段”，选“文本”，共做两次：|같은 동작에서 Request Body를 JSON으로 하세요. 새 필드 추가에서 텍스트를 고르고 두 번 반복하세요:|ในการทำงานเดิม ตั้ง Request Body เป็น JSON แตะเพิ่มช่องใหม่ เลือกข้อความ ทำสองครั้ง:
+sc9|Add Show Notification. For now, clear its text and choose Contents of URL, so the test shows you the answer from GitHub. Then tap Done.|加入「顯示通知」(Show Notification)。先清空文字並選「URL 內容」，測試時就能看到 GitHub 的回覆。最後點「完成」。|添加“显示通知”(Show Notification)。先清空文字并选“URL 内容”，测试时就能看到 GitHub 的回复。最后点“完成”。|알림 보기(Show Notification)를 추가하세요. 우선 문구를 지우고 URL의 콘텐츠를 고르면 테스트 때 GitHub의 응답이 보입니다. 완료를 누르세요.|เพิ่มแสดงการแจ้งเตือน (Show Notification) ตอนนี้ให้ลบข้อความแล้วเลือกเนื้อหาของ URL เพื่อเห็นคำตอบจาก GitHub ตอนทดสอบ แล้วแตะเสร็จ
+tuCheck|Your shortcut should now have these 6 actions, in this order:|捷徑現在應有這 6 個動作，順序如下：|快捷指令现在应有这 6 个操作，顺序如下：|단축어에 이 6개 동작이 순서대로 있어야 합니다:|คำสั่งลัดควรมี 6 การทำงานตามลำดับนี้:
+tuB1|Open the iPhone Settings app. Go to Accessibility, then Touch, then Back Tap at the bottom.|開啟 iPhone「設定」，進入「輔助使用」>「觸控」>最下方的「背面輕點」。|打开 iPhone“设置”，进入“辅助功能”>“触控”>最下方的“轻点背面”。|iPhone 설정 앱에서 손쉬운 사용, 터치, 맨 아래 뒷면 탭으로 가세요.|เปิดแอปตั้งค่าของ iPhone ไปที่การช่วยการเข้าถึง > สัมผัส > แตะด้านหลัง ที่ด้านล่าง
+tuB2|Tap Double Tap, scroll down to Shortcuts, and choose Record expense.|點「點兩下」，捲到「捷徑」，選「記帳」。|点“轻点两下”，滚到“快捷指令”，选“记账”。|이중 탭을 누르고 아래 단축어에서 지출 기록을 고르세요.|แตะ แตะสองครั้ง เลื่อนลงไปที่คำสั่งลัด แล้วเลือก บันทึกรายจ่าย
+tuT1|Open an old payment receipt in your bank or wallet app. It should show the amount and the date.|在銀行或錢包 App 開啟一張舊收據，畫面要有金額和日期。|在银行或钱包 App 打开一张旧收据，画面要有金额和日期。|은행이나 지갑 앱에서 예전 결제 내역을 여세요. 금액과 날짜가 보여야 합니다.|เปิดใบเสร็จเก่าในแอปธนาคารหรือวอลเล็ต ต้องเห็นจำนวนเงินและวันที่
+tuT2|Tap the back of the iPhone twice, firmly. The first time, iPhone asks for permission. Choose Always Allow or Allow each time.|用力輕點手機背面兩下。首次會要求權限，每次都選「永遠允許」或「允許」。|用力轻点手机背面两下。首次会请求权限，每次都选“始终允许”或“允许”。|뒷면을 두 번 확실하게 탭하세요. 처음에는 권한을 묻습니다. 항상 허용 또는 허용을 고르세요.|แตะด้านหลังเครื่องสองครั้งให้แน่น ครั้งแรกจะขออนุญาต เลือกอนุญาตเสมอหรืออนุญาตทุกครั้ง
+tuT3|If the notification contains the word content, it worked. If it says anything else, see Problems below.|通知中出現 content 就是成功了。若是其他文字，請看下方「疑難排解」。|通知中出现 content 就是成功了。若是其他文字，请看下方“疑难解答”。|알림에 content라는 단어가 있으면 성공입니다. 다른 내용이면 아래 문제 해결을 보세요.|ถ้าการแจ้งเตือนมีคำว่า content แสดงว่าสำเร็จ ถ้าเป็นอย่างอื่น ดูการแก้ปัญหาด้านล่าง
+tuT4|Come back here and tap Check now. The new entry appears in Ledger, on the date of the payment.|回到這裡點「立即檢查」。新記錄會出現在帳本中付款當天。|回到这里点“立即检查”。新记录会出现在账本中付款当天。|여기로 돌아와 지금 확인을 누르세요. 결제한 날짜의 가계부에 새 기록이 나타납니다.|กลับมาที่นี่แล้วแตะตรวจตอนนี้ รายการใหม่จะอยู่ในบัญชีตามวันที่ชำระ
+tuT5|All good? Open the shortcut again and change the notification text to Expense recorded.|成功後，再打開捷徑，把通知文字改成「已記帳」。|成功后，再打开快捷指令，把通知文字改成“已记账”。|잘 되면 단축어를 다시 열어 알림 문구를 지출 기록됨으로 바꾸세요.|ถ้าสำเร็จ เปิดคำสั่งลัดอีกครั้งแล้วเปลี่ยนข้อความแจ้งเตือนเป็น บันทึกแล้ว
+tuNow|Check now|立即檢查|立即检查|지금 확인|ตรวจตอนนี้
+tuLast|Last screenshot recorded|上次截圖記錄|上次截图记录|마지막 스크린샷 기록|ภาพหน้าจอล่าสุดที่บันทึก
+tuNone|None yet|尚無|暂无|아직 없음|ยังไม่มี
+tuTips|Everyday use|日常使用|日常使用|평소 사용법|การใช้ประจำวัน
+tuTip1|Double tap when the payment success page is showing, so the amount, account and date are all on screen.|在付款成功畫面輕點兩下，讓金額、帳戶和日期都在畫面上。|在付款成功页面轻点两下，让金额、账户和日期都在画面上。|결제 완료 화면에서 두 번 탭하세요. 금액, 계좌, 날짜가 모두 보여야 합니다.|แตะสองครั้งตอนหน้าชำระเงินสำเร็จ ให้เห็นจำนวนเงิน บัญชี และวันที่ครบ
+tuTip2|New entries carry a Screenshot tag. Check them, then tap All correct. Tap an entry to change anything.|新記錄會標示「截圖」。核對後點「全部正確」，點記錄可修改。|新记录会标示“截图”。核对后点“全部正确”，点记录可修改。|새 기록에는 스크린샷 표시가 붙습니다. 확인한 뒤 모두 맞음을 누르세요. 기록을 눌러 고칠 수 있습니다.|รายการใหม่มีป้ายภาพหน้าจอ ตรวจแล้วแตะถูกต้องทั้งหมด แตะรายการเพื่อแก้ไข
+tuTip3|Entries arrive within about 30 seconds while this app is open, or the next time you open it.|App 開啟時約 30 秒內出現，否則下次開啟時出現。|App 打开时约 30 秒内出现，否则下次打开时出现。|앱이 열려 있으면 약 30초 안에, 아니면 다음에 열 때 나타납니다.|รายการจะขึ้นภายในราว 30 วินาทีเมื่อเปิดแอปอยู่ หรือเมื่อเปิดครั้งถัดไป
+tuFix|Problems|疑難排解|疑难解答|문제 해결|การแก้ปัญหา
+tuQ1|Nothing happens when I tap|輕點後沒有反應|轻点后没有反应|탭해도 반응이 없어요|แตะแล้วไม่มีอะไรเกิดขึ้น
+tuA1|Open Shortcuts and tap Record expense once. If that works, check Part 2 again, tap harder, or take off a thick case.|開啟捷徑 App，直接點一次「記帳」。若可以，請重看第 2 部分、輕點用力一些，或取下厚手機殼。|打开快捷指令 App，直接点一次“记账”。若可以，请重看第 2 部分、轻点用力一些，或取下厚手机壳。|단축어 앱에서 지출 기록을 한 번 눌러 보세요. 된다면 2부를 다시 확인하고, 더 세게 탭하거나 두꺼운 케이스를 벗기세요.|เปิดแอปคำสั่งลัดแล้วแตะ บันทึกรายจ่าย หนึ่งครั้ง ถ้าได้ ให้ตรวจส่วนที่ 2 แตะแรงขึ้น หรือถอดเคสหนา
+tuQ2|It says Bad credentials|顯示 Bad credentials|显示 Bad credentials|Bad credentials라고 나와요|ขึ้นว่า Bad credentials
+tuA2|The token is wrong or has expired. Copy the line in step 7 again. It must start with Bearer and a space. If it expired, make a new token and connect sync again first.|權杖錯誤或已過期。請重新複製第 7 步那一行，開頭須是 Bearer 加一個空格。若已過期，先建立新權杖並重新連接同步。|令牌错误或已过期。请重新复制第 7 步那一行，开头须是 Bearer 加一个空格。若已过期，先创建新令牌并重新连接同步。|토큰이 틀렸거나 만료되었습니다. 7단계의 줄을 다시 복사하세요. Bearer와 빈칸으로 시작해야 합니다. 만료되었으면 새 토큰을 만들어 동기화를 다시 연결하세요.|โทเค็นผิดหรือหมดอายุ คัดลอกบรรทัดในขั้นที่ 7 ใหม่ ต้องขึ้นต้นด้วย Bearer และเว้นวรรค ถ้าหมดอายุ ให้สร้างโทเค็นใหม่และเชื่อมต่อซิงค์อีกครั้งก่อน
+tuQ3|It says Not Found|顯示 Not Found|显示 Not Found|Not Found라고 나와요|ขึ้นว่า Not Found
+tuA3|Paste the address in step 6 again. Also check that the token may open this repository, with Contents set to Read and write.|請重新貼上第 6 步的網址，並確認權杖可存取此儲存庫，且 Contents 為 Read and write。|请重新粘贴第 6 步的网址，并确认令牌可访问此仓库，且 Contents 为 Read and write。|6단계의 주소를 다시 붙여넣으세요. 토큰이 이 저장소를 열 수 있고 Contents가 Read and write인지도 확인하세요.|วางที่อยู่ในขั้นที่ 6 ใหม่ และตรวจว่าโทเค็นเปิดคลังนี้ได้ โดย Contents เป็น Read and write
+tuQ4|It mentions sha or Base64|提到 sha 或 Base64|提到 sha 或 Base64|sha나 Base64가 나와요|มีคำว่า sha หรือ Base64
+tuA4|For sha, DATE was not replaced by the Formatted Date variable in step 6. For Base64, the content field in step 8 is not the Base64 Encoded variable.|出現 sha：第 6 步的 DATE 沒有換成「格式化日期」變數。出現 Base64：第 8 步的 content 不是「Base64 編碼」變數。|出现 sha：第 6 步的 DATE 没有换成“格式化日期”变量。出现 Base64：第 8 步的 content 不是“Base64 编码”变量。|sha는 6단계의 DATE를 포맷된 날짜 변수로 바꾸지 않은 경우입니다. Base64는 8단계의 content가 Base64 인코딩 변수가 아닌 경우입니다.|ถ้าเป็น sha แปลว่า DATE ในขั้นที่ 6 ยังไม่ได้แทนด้วยตัวแปรวันที่ ถ้าเป็น Base64 แปลว่า content ในขั้นที่ 8 ไม่ใช่ตัวแปร Base64
+tuQ5|It worked, but I see no entry|成功了，但看不到記錄|成功了，但看不到记录|성공했는데 기록이 없어요|สำเร็จแต่ไม่เห็นรายการ
+tuA5|Tap Check now above. Then look in the month of the payment, because an old receipt is filed under its own date.|點上方的「立即檢查」，再到付款當月查看，舊收據會記在原本的日期。|点上方的“立即检查”，再到付款当月查看，旧收据会记在原本的日期。|위의 지금 확인을 누르고 결제한 달을 보세요. 예전 내역은 원래 날짜에 기록됩니다.|แตะตรวจตอนนี้ด้านบน แล้วดูในเดือนที่ชำระ เพราะใบเสร็จเก่าจะอยู่ตามวันที่จริง
+tuQ6|The amount or account is wrong|金額或帳戶不對|金额或账户不对|금액이나 계좌가 틀려요|จำนวนเงินหรือบัญชีผิด
+tuA6|Tap the entry to correct it. The app finds an account by the bank name on screen, so add each bank in Assets first.|點記錄即可更正。App 依畫面上的銀行名稱配對帳戶，請先在「資產」加入各銀行。|点记录即可更正。App 按画面上的银行名称匹配账户，请先在“资产”添加各银行。|기록을 눌러 고치세요. 화면의 은행 이름으로 계좌를 찾으므로 자산에 은행을 먼저 추가하세요.|แตะรายการเพื่อแก้ไข แอปหาบัญชีจากชื่อธนาคารบนหน้าจอ จึงควรเพิ่มธนาคารในสินทรัพย์ก่อน
+tuQ7|The screenshot is blank|截圖是空白的|截图是空白的|스크린샷이 비어 있어요|ภาพหน้าจอว่างเปล่า
+tuA7|Some bank apps hide their screen from screenshots. Use the receipt page or a payment notification, or enter it by hand.|有些銀行 App 會阻擋截圖。可改用收據頁或付款通知，或手動輸入。|有些银行 App 会阻止截屏。可改用收据页或付款通知，或手动输入。|일부 은행 앱은 화면 캡처를 막습니다. 영수증 화면이나 결제 알림을 쓰거나 직접 입력하세요.|บางแอปธนาคารไม่ให้จับภาพ ใช้หน้าใบเสร็จหรือการแจ้งเตือน หรือกรอกเอง
 b_cash|Cash|現金|现金|현금|เงินสด
 b_card|Credit card|信用卡|信用卡|신용카드|บัตรเครดิต
 b_loan|Loan|貸款|贷款|대출|เงินกู้

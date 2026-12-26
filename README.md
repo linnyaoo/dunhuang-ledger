@@ -4,7 +4,7 @@ A private money tracker for iPhone: ledger with budgets, bank balances and claim
 
 - `index.html`, `app.css`, `app.js`: the app
 - `i18n.js`: all text, one line per phrase in English, Traditional Chinese, Simplified Chinese, Korean and Thai
-- `parse.js`: Malaysian banks and the reader that turns screenshot text into an entry
+- `parse.js`: Malaysian banks (icons load from the App Store image server, none are stored here) and the reader that turns screenshot text into an entry
 - `store.js`: storage on the phone and sync with a private GitHub repository
 - `sw.js`: offline copy, newest version first
 

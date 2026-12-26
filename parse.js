@@ -35,6 +35,41 @@ card:['Credit card','','#6B4638','#fff',/credit\s*card|\bvisa\b|mastercard/i],
 epf:['KWSP / EPF','EPF','#203A7C','#fff'],asnb:['ASNB','ASNB','#C41230','#fff'],haji:['Tabung Haji','TH','#0F7A4A','#fff'],
 ptptn:['PTPTN','PT','#0C4DA2','#fff'],loan:['Loan','','#4C7F88','#fff'],other:['Other','','#71564A','#fff']};
 
+// Each bank's own iPhone app icon, loaded from Apple's App Store servers. No logo is stored here; the badge above shows if one cannot load.
+const LOGOS={
+maybank:'Purple211/v4/6e/33/43/6e3343d6-daaf-5249-6126-020a42915a86/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png',
+cimb:'Purple211/v4/4c/bc/70/4cbc709c-ed69-9312-a9a1-585a754781f3/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png',
+pbb:'Purple211/v4/03/ad/09/03ad09c6-b07b-1cd3-7c76-c422c8906397/AppIcon-0-1x_U007emarketing-0-11-0-85-220-0.png',
+rhb:'Purple211/v4/ac/ba/34/acba34dc-1957-8948-b6c8-97b9360059c3/ProdIcon-0-0-1x_U007ephone-0-1-85-220.png',
+hlb:'Purple211/v4/4c/76/75/4c7675cb-4ca7-74cc-a256-f5d113849109/AppIcon-0-0-1x_U007emarketing-0-11-0-sRGB-85-220.png',
+ambank:'Purple221/v4/5a/03/2e/5a032e41-0d1e-1975-a702-67812b3bae3a/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png',
+uob:'Purple221/v4/59/a0/e3/59a0e380-7269-f023-202b-c37055e2f9d7/AppIcon-0-0-1x_U007emarketing-0-4-0-85-220.png',
+ocbc:'Purple221/v4/48/da/4c/48da4c48-9b95-e174-8b83-de5820ac2fa4/AppIconMY-0-0-1x_U007emarketing-0-11-0-sRGB-85-220.png',
+hsbc:'Purple211/v4/ff/0b/e4/ff0be4b9-0864-c4a2-3db1-f67dbb6b0b1e/IconMY-0-0-1x_U007epad-0-1-0-85-220.png',
+scb:'Purple221/v4/e9/d7/b1/e9d7b132-79a1-48ab-6526-73aa87e3c723/AppIcon-0-0-1x_U007emarketing-0-2-0-85-220.png',
+bimb:'Purple221/v4/fb/49/13/fb4913b5-7fc1-933a-8c66-80017f939f34/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png',
+rakyat:'Purple221/v4/11/2c/81/112c81f1-4f0a-a581-5e03-3a5e2d218396/AppIcon-0-0-1x_U007emarketing-0-10-0-0-0-85-220.png',
+bmmb:'Purple211/v4/08/87/b9/0887b989-b2cb-c39a-f9ad-5063fe91edbe/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png',
+affin:'Purple221/v4/49/02/da/4902da3c-2253-1a1d-ee66-c3c83bd265e4/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png',
+alliance:'Purple211/v4/78/83/66/78836695-d44a-d4d9-b06e-d28a120add36/AppIcon-0-0-1x_U007emarketing-0-11-0-P3-0-0-85-220.png',
+bsn:'Purple211/v4/56/4e/af/564eaf24-f368-8c79-cdf3-66c1acf56397/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png',
+agro:'Purple211/v4/81/29/b3/8129b360-5a57-96d9-1176-0ebae644f178/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png',
+mbsb:'Purple211/v4/26/76/16/2676162d-d1e9-f5b3-b1bb-0dffc482836b/AppIcon-0-0-1x_U007epad-0-9-0-0-85-220.png',
+gx:'Purple221/v4/b7/34/40/b7344044-c9f8-782c-d518-f7bdec0e7a7f/AppIcon-0-0-1x_U007ephone-0-1-85-220.png',
+aeon:'Purple221/v4/64/dd/ed/64dded3b-0811-d16b-05be-4ae292611bef/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png',
+boostb:'Purple211/v4/6b/cf/1b/6bcf1be9-fae8-f147-02f9-1ab73fffd1af/AppIcon-End-Year-0-0-1x_U007ephone-0-1-0-85-220.png',
+ryt:'Purple211/v4/1d/63/26/1d6326d0-544c-a8cd-8d11-9af2f958767e/ios-app-icon-0-0-1x_U007ephone-0-0-0-1-0-0-85-220.png',
+tng:'Purple221/v4/d9/f4/2c/d9f42c26-452e-4ead-6fdf-0d47b030cd98/AppIcon-0-0-1x_U007ephone-0-6-0-85-220.png',
+grab:'Purple211/v4/f7/10/09/f710097a-fc29-6e9e-c264-0db19fd3ffc5/GrabIcon-0-0-1x_U007emarketing-0-6-0-85-220.png',
+boost:'Purple221/v4/56/03/c8/5603c850-0994-70ea-0ff9-290c1ed62148/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png',
+spay:'Purple211/v4/89/43/ac/8943ac14-e2ae-1e3e-3d71-4fe7066321d8/AppIcon-1x_U007ephone-0-1-0-85-220-0.png',
+bigpay:'Purple221/v4/cd/25/74/cd25746c-a733-4bf1-66ad-a6ca3cef8c8c/AppIcon-0-0-1x_U007ephone-0-1-85-220.png',
+setel:'Purple211/v4/45/b6/eb/45b6eb1c-7c2a-44d5-4d31-b2add4ebab92/SetelAppIcon-xmas-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png',
+epf:'Purple221/v4/fd/42/bd/fd42bdd5-d726-1a43-25fa-a8952fc70eb6/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png',
+asnb:'Purple211/v4/40/a9/f6/40a9f6bb-7184-606b-0e19-16fd2ec59a5f/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png',
+haji:'Purple211/v4/bb/b9/7d/bbb97de4-2134-5a25-f1cf-ab0b79a1a865/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png',
+ptptn:'Purple211/v4/a9/6b/25/a96b25a6-614b-c57f-abb4-3d2c7ac96740/AppIcon-0-0-1x_U007epad-0-1-85-220.png'};
+
 const MON={jan:1,feb:2,mar:3,mac:3,apr:4,may:5,mei:5,jun:6,jul:7,aug:8,ogo:8,ogos:8,sep:9,oct:10,okt:10,nov:11,dec:12,dis:12};
 const MN='(jan|feb|mac|mar|apr|may|mei|jun|jul|aug|ogos|ogo|sep|oct|okt|nov|dec|dis)[a-z]*\\.?';
 const p2=n=>String(n).padStart(2,'0');
@@ -94,5 +129,5 @@ function parseShot(raw,stamp){
  const c=(CAT.find(x=>x[1].test(n))||CAT.find(x=>x[1].test(all.replace(/touch.{0,3}n.{0,3}go/ig,'')))||[])[0]||'oth';
  return{a:best?best.v:0,t:inc?'i':'e',d:w.d,h:w.h,sure:w.sure,banks:Object.entries(bk).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),n:n.slice(0,60),c:inc?(/refund|退款/i.test(all)?'ref':'oin'):c};
 }
-Object.assign(g,{BANKS,parseShot});
+Object.assign(g,{BANKS,LOGOS,parseShot});
 })(globalThis);
