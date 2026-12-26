@@ -117,7 +117,7 @@ dialog[open]{display:flex;flex-direction:column}
 dialog.tall{height:calc(var(--vh,100dvh) - var(--st) - 10px)}
 dialog::backdrop{background:#17100d80}
 @media(min-width:620px){dialog{margin:auto;border-radius:32px}dialog.tall{height:min(760px,calc(var(--vh,100dvh) - 20px))}}
-@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .34s cubic-bezier(.2,.9,.25,1)}@keyframes up{from{transform:translateY(100%)}}dialog.bk{transition:transform .22s}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .34s cubic-bezier(.2,.9,.25,1)}@keyframes up{from{transform:translateY(100%)}}dialog.settle{transition:transform .22s}}
 .hd{position:relative;display:grid;grid-template-columns:minmax(76px,auto) 1fr minmax(76px,auto);align-items:center;padding:16px 16px 6px;touch-action:none}
 .hd::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--mute);opacity:.5}
 .hd h2{font-size:1rem;font-weight:600;text-align:center;grid-column:2;grid-row:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

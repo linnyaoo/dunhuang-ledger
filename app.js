@@ -419,9 +419,9 @@ document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;
  if(i==='sLang')pref('lang',v);if(i==='sFont')pref('ff',+v);if(i==='sCur')put(['set','cur',{v}]);if(i==='sAcc')pref('acc',v);if(i==='sWs')pref('ws',+v)});
 $('entry').addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;const k={Backspace:'del','-':'−',',':'.'}[e.key]||e.key;if(/^(\d|\.|\+|−|del)$/.test(k)){e.preventDefault();key(k)}});
 for(const h of document.querySelectorAll('.hd')){const d=h.closest('dialog');let y0=null,dy=0;
- h.addEventListener('pointerdown',e=>{if(e.target.tagName==='INPUT')return;y0=e.clientY;dy=0;d.classList.remove('bk')});
+ h.addEventListener('pointerdown',e=>{if(e.target.tagName==='INPUT')return;y0=e.clientY;dy=0;d.classList.remove('settle')});
  h.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){if(!h.hasPointerCapture(e.pointerId))h.setPointerCapture(e.pointerId);d.style.transform=`translateY(${dy}px)`}});
- const end=e=>{if(y0===null)return;y0=null;d.classList.add('bk');d.style.transform='';if(e.type==='pointerup'&&dy>90)d.close()};h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)}
+ const end=e=>{if(y0===null)return;y0=null;d.classList.add('settle');d.style.transform='';if(e.type==='pointerup'&&dy>90)d.close()};h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)}
 for(const b of document.querySelectorAll('.x'))b.innerHTML=ico(b.dataset.a==='delEntry'?'bin':b.dataset.v<0?'l':'r');
 
 /* ---------- keep up with the phone: date, light or dark, new version, screenshots ---------- */
