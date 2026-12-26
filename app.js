@@ -104,7 +104,7 @@ async function keepPhoto(id,b){urls[id]=URL.createObjectURL(b);try{await idb.set
 /* ---------- sync ---------- */
 let CF=null;try{CF=JSON.parse(localStorage.getItem('gh'))}catch{}
 const cfg=()=>CF;
-const SY=makeSync({cfg,db:()=>DB,meta:()=>META,saveMeta:m=>idb.set('kv','meta',m),onMerged:async()=>{build();render();await keep()},ingest,photos:{pending:()=>idb.keys('pend'),get:id=>idb.get('photo',id),sent:id=>idb.del('pend',id)}});
+const SY=makeSync({cfg,db:()=>DB,meta:()=>META,saveMeta:m=>idb.set('kv','meta',m),onMerged:async()=>{build();render();await keep()},ingest,photos:{pending:()=>idb.keys('pend'),get:id=>idb.get('photo',id),sent:id=>idb.del('pend',id)},lists:()=>pickLists()});
 let lt=null;const later=()=>{if(CF){clearTimeout(lt);lt=setTimeout(sync,2000)}};
 const why=e=>e.status===401?t('sync401'):e.status===403||e.status===404?t('sync404'):e.status?t('syncBad')+' ('+e.status+')':t('syncOffline');
 async function sync(){
@@ -131,8 +131,8 @@ function tapped(r){
  const o={};if(r.pc){const g=r.pi?'i':'e',k=cats(g).find(([k])=>[CT[k].n,...(DICT['c_'+k]||[])].some(n=>same(n,r.pc)))?.[0];if(k){o.c=k;o.t=g}else r.miss=1}
  if(r.pa){const k=accs().find(([k])=>same(aname(k),r.pa)||(!AC[k].n&&(DICT['b_'+AC[k].bk]||[]).some(n=>same(n,r.pa))))?.[0];if(k)o.f=k;else r.miss=1}return o}
 const often=(l,f)=>{const n={};for(const e of E)n[e[f]]=(n[e[f]]||0)+1;return l.map(x=>x[0]).sort((a,b)=>(n[b]||0)-(n[a]||0))};
-const accList=()=>often(accs(),'f').map(k=>'🏦 '+aname(k)).join('\n');
-const catLines=()=>[...often(cats('e'),'c').map(k=>'🔖 '+cname(k)),...often(cats('i'),'c').map(k=>'💰 '+cname(k))].join('\n');
+/* what the Shortcut fetches; the key changes when a name does, and weekly so the most used stay first */
+const pickLists=()=>{const data={accounts:often(accs(),'f').map(k=>'🏦 '+aname(k)),categories:[...often(cats('e'),'c').map(k=>'🔖 '+cname(k)),...often(cats('i'),'c').map(k=>'💰 '+cname(k))]};return{data,key:Store.hash([...data.accounts,...data.categories].sort().join('\n'))+addD(today(),-((day(today()).getDay()+6)%7))}};
 function fill(r){
  if(r.pa||r.pc){const o=tapped(r),{pa,pc,...q}=r;return{...fill({...q,...(o.f?{banks:[]}:{}),...(o.t?{t:o.t}:{})}),...o}}
  if(r.w){const all=k=>[CT[k].n,...(DICT['c_'+k]||[])],hit=(l,names)=>{let o=null,z=0;for(const[k]of l)for(const n of names(k))if(says(r.w,n)&&n.length>z){o=[k,n];z=n.length}return o};
@@ -435,8 +435,7 @@ const act=(i,...rows)=>mock(...ACTS[i],rows);
 const PAT='(RM|MYR)\\s?[0-9,]+\\.[0-9]{2}';
 const NEW=[['list','#C98A1B',`Match ${tk('pattern')} in ${tk('Extracted Text')}`],['list','#6B7280',`Get ${tk('First Item')} from ${tk('Matches')}`],['phone','#2F7FB5',`Ask for ${tk('Text')} with ${tk('Record this expense?')}`],['list','#C98A1B','Text'],['dots','#6B7280',`Encode ${tk('Text')} with base64`],['book','#C98A1B',`Get ${tk('Value')} for ${tk('message')} in ${tk('Contents of URL')}`],['phone','#C0392B',`Show notification ${tk('Provided Input')} ${tk('Dictionary Value')}`]];
 const nw=(i,...rows)=>mock(...NEW[i],rows);
-const PK=[['list','#C98A1B',`Split ${tk('Text')} by ${tk('New Lines')}`],['list','#6B7280',`Choose from ${tk('Split Text')}`]],pk=(i,...rows)=>mock(...PK[i],rows);
-const cpl=s=>`<div class="cp long"><code>${esc(s)}</code><button data-a="copy" data-c="${esc(s)}">${t('copy')}</button></div>`;
+const gv=(k,v)=>mock('book','#C98A1B',`Get ${tk('Value')} for ${tk(k)} in ${tk(v)}`),dec64=()=>mock('dots','#6B7280',`${tk('Decode')} ${tk('Dictionary Value')} with base64`),pk=(...rows)=>mock('list','#6B7280',`Choose from ${tk('Dictionary Value')}`,rows);
 const shotPage=()=>{
  const li=(...x)=>`<li>${x.join('')}</li>`,last=E.filter(e=>e.auto).sort((a,b)=>(b.at||0)-(a.at||0))[0],ok=!!CF,p=k=>`<span class="sm">${t(k)}</span>`;
  const url=ok?`https://api.github.com/repos/${CF.o}/${CF.r}/contents/inbox/`:'';
@@ -453,12 +452,14 @@ const shotPage=()=>{
  <h2>${t('tuP3')}</h2><ol class="steps">${['tuT1','tuT2','tuT3','tuT4','tuT5'].map(k=>li(t(k))).join('')}</ol>
  <h2>${t('tuP4')}</h2><p class="note" style="margin-top:0">${t('cf0')}</p><p class="note" style="margin-top:0">${t('tuNm')}</p><ol class="steps">${li(t('cf1'))}${li(t('cf2'),cp(PAT),nw(0))}${li(t('cf3'),nw(1))}${li(t('cf4'),cp(t('cfAsk')),nw(2,['Default Answer',tk('Item from List')]))}${li(t('cf5'),nw(3,['1','EDIT'],['2',tk('Provided Input')],['3','END'],['4',tk('Extracted Text')]))}${li(t('cf6'),nw(4))}${li(t('cf7'),nw(5))}${li(t('cf8'),nw(6,['Title','Expense sent']))}</ol>
  <p class="note" style="margin-top:0">${t('cfOrder')}</p><div class="list" style="padding:10px">${act(0)+act(1)+[0,1,2,3,4].map(i=>nw(i)).join('')+act(3)+act(4)+nw(5)+nw(6)}</div>
- <h2>${t('tuP5')}</h2><p class="note" style="margin-top:0">${t('ch0')}</p><ol class="steps">${li(t('ch1'),cpl(accList()),nw(3,['1',esc(accList().split('\n')[0])],['2','…']))}${li(t('ch2'),pk(0))}${li(t('ch3'),cp(t('chAcc')),pk(1,['Prompt',esc(t('chAcc'))]))}${li(t('ch4'),cpl(catLines()),cp(t('chCat')),nw(3,['1',esc(catLines().split('\n')[0])],['2','…']),pk(0),pk(1,['Prompt',esc(t('chCat'))]))}${li(t('ch5'),nw(3,['1','EDIT'],['2',tk('Provided Input')],['3',tk('Chosen Item')],['4',tk('Chosen Item')],['5','END'],['6',tk('Extracted Text')]))}${li(t('ch6'),nw(4))}</ol><p class="note" style="margin-top:0">${t('chUp')}</p>
- <p class="note" style="margin-top:0">${t('chOrder')}</p><div class="list" style="padding:10px">${act(0)+act(1)+nw(0)+nw(1)+nw(2)+[['🏦'],['🔖']].map(([x])=>nw(3,['1',x+' …'])+pk(0)+pk(1)).join('')+nw(3,['1','EDIT …'])+nw(4)+act(3)+act(4)+nw(5)+nw(6)}</div>
+ <h2>${t('tuP5')}</h2><p class="note" style="margin-top:0">${t('ch0')}</p>${ok?`<div class="list"><div class="it"><span class="dot ${META.lists?'ok':''}">${META.lists?'✓':'!'}</span><span class="t"><span style="white-space:normal">${t(META.lists?'chOn':'chOff')}</span></span></div></div>`:''}<p class="note" style="margin-top:0">${t('chOld')}</p>
+ <ol class="steps">${li(t('ch1'),ok?cp(`https://api.github.com/repos/${CF.o}/${CF.r}/contents/lists.json`):'',act(4,['URL','…/contents/lists.json'],['Method',tk('GET')]))}${li(t('ch2'),cp('Authorization'),ok?`<div class="cp"><code>Bearer github_pat_••••</code><button data-a="copyT">${t('copy')}</button></div>`:'',p('sc7b'),act(4,['Authorization','Bearer github_pat_…']))}${li(t('ch3'),cp('content'),gv('content','Contents of URL'))}${li(t('ch4'),dec64())}
+ ${li(t('ch5'),cp('accounts'),cp(t('chAcc')),gv('accounts','Base64 Encoded'),pk(['Prompt',esc(t('chAcc'))]))}${li(t('ch6'),cp('categories'),cp(t('chCat')),gv('categories','Base64 Encoded'),pk(['Prompt',esc(t('chCat'))]))}${li(t('ch7'),nw(3,['1','EDIT'],['2',tk('Provided Input')],['3',tk('Chosen Item')],['4',tk('Chosen Item')],['5','END'],['6',tk('Extracted Text')]))}${li(t('ch8'),nw(4))}</ol><p class="note" style="margin-top:0">${t('chUp')}</p>
+ <p class="note" style="margin-top:0">${t('chOrder')}</p><div class="list" style="padding:10px">${act(0)+act(1)+nw(0)+nw(1)+nw(2)+act(4,['URL','…/lists.json'])+gv('content','Contents of URL')+dec64()+gv('accounts','Base64 Encoded')+pk()+gv('categories','Base64 Encoded')+pk()+nw(3,['1','EDIT …'])+nw(4)+act(3)+act(4,['URL','…/inbox/…'])+nw(5)+nw(6)}</div>
  <h2>${t('cfUse')}</h2><div class="list wr"><div class="it"><span class="t"><b>RM 12.50</b><span>${t('cfU1')}</span></span></div><div class="it"><span class="t"><b>RM 12.50 lunch</b><span>${t('cfU2')}</span></span></div><div class="it"><span class="t"><b>RM 40 transport maybank</b><span>${t('cfU3')}</span></span></div></div><p class="note">${t('cfUse2')}</p>
  ${ok?`<div class="list"><div class="it"><span class="t"><span>${t('tuLast')}</span><span>${last?esc(fd(last.d,DMY)+' · '+(last.n||ename(last))+' · '+money(last.a)):t('tuNone')}</span></span></div><div class="it"><span class="t"><span class="stt"></span></span></div></div><button class="wide p" data-a="chkNow" style="margin:-8px 0 20px">${t('tuNow')}</button>`:''}
  <h2>${t('tuTips')}</h2><div class="list" style="padding:12px 16px;line-height:1.45">${['tuTip1','tuTip2','tuTip3'].map(k=>`<p style="margin:0 0 8px">${t(k)}</p>`).join('')}</div>
- <h2>${t('tuFix')}</h2><div class="list qa">${[1,2,3,4,5,6,7,8].map(i=>`<details><summary>${t('tuQ'+i)}</summary><p>${t('tuA'+i)}</p></details>`).join('')}</div>
+ <h2>${t('tuFix')}</h2><div class="list qa">${[1,2,3,4,5,6,7,8,9].map(i=>`<details><summary>${t('tuQ'+i)}</summary><p>${t('tuA'+i)}</p></details>`).join('')}</div>
  <h2>${t('tryShot')}</h2><textarea class="fi" id="shotT" placeholder="${t('tryShotP')}" aria-label="${t('tryShotP')}"></textarea><button class="wide b" data-a="readT">${t('readIt')}</button>`};
 async function conn(){
  const v=i=>$('f-'+i).value.trim(),c={o:v('go'),r:v('gr'),t:v('gt')};if(!c.o||!c.r||!c.t)return;const say=s=>{if($('ghE'))$('ghE').textContent=s};say(t('syncing'));CF=c;

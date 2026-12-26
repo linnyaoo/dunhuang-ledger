@@ -21,7 +21,7 @@ const idbx={get:(s,k)=>tx(s,'readonly',o=>o.get(k)),set:(s,k,v)=>tx(s,'readwrite
 const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode(...u8.subarray(i,i+32768));return btoa(s)};
 const b64t=s=>b64(new TextEncoder().encode(s));
 class HttpError extends Error{constructor(s,m){super(m||'HTTP '+s);this.status=s}}
-function makeSync({cfg,db,meta,saveMeta,onMerged,ingest,photos,base='https://api.github.com'}){
+function makeSync({cfg,db,meta,saveMeta,onMerged,ingest,photos,lists,base='https://api.github.com'}){
  const call=async(m,p,body,accept='application/vnd.github+json')=>{const c=cfg(),r=await fetch(`${base}/repos/${encodeURIComponent(c.o)}/${encodeURIComponent(c.r)}${p}`,{method:m,cache:'no-store',headers:{Authorization:'Bearer '+c.t,Accept:accept,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
   if(!r.ok)throw new HttpError(r.status);return r};
  const list=async d=>{try{const r=await(await call('GET','/contents/'+d)).json();return Array.isArray(r)?r:[]}catch(e){if(e.status===404)return[];throw e}};
@@ -36,6 +36,9 @@ function makeSync({cfg,db,meta,saveMeta,onMerged,ingest,photos,base='https://api
   if(got)await onMerged();
   for(const[n,o]of Object.entries(shards(db()))){const s=stable(o),h=hash(s);if(M.sent[n]===h)continue;
    const r=await(await call('PUT','/contents/data/'+n,{message:'Update '+n,content:b64t(s),sha:M.sha[n]})).json();M.sha[n]=r.content.sha;M.sent[n]=h;await saveMeta(M)}
+  /* account and category names for the Shortcut's lists; sent only when they change */
+  const L=lists?.();if(L&&M.lists!==L.key){let sha;try{sha=(await(await call('GET','/contents/lists.json')).json()).sha}catch(e){if(e.status!==404)throw e}
+   await call('PUT','/contents/lists.json',{message:'Update lists',content:b64t(JSON.stringify(L.data)),sha});M.lists=L.key;await saveMeta(M)}
   for(const f of inbox)try{await call('DELETE','/contents/inbox/'+encodeURIComponent(f.name),{message:'Recorded',sha:f.sha})}catch(e){if(e.status!==404&&e.status!==409)throw e}
   for(const id of await photos.pending()){const b=await photos.get(id);if(b)try{await call('PUT',`/contents/photos/${id}.jpg`,{message:'Add photo',content:b64(new Uint8Array(await b.arrayBuffer()))})}catch(e){if(e.status!==422&&e.status!==409)throw e}await photos.sent(id)}
   await saveMeta(M);return got;
