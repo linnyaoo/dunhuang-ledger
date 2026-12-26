@@ -93,9 +93,6 @@ balNow|Balance now|目前餘額|当前余额|현재 잔액|ยอดปัจจ
 owedNow|Amount owed now|目前欠款|当前欠款|현재 갚을 금액|ยอดค้างชำระ
 ownIcon|Use my own icon|使用自己的圖示|使用自己的图标|내 아이콘 사용|ใช้ไอคอนของฉัน
 bankIcon|Use the standard icon|使用預設圖示|使用默认图标|기본 아이콘 사용|ใช้ไอคอนมาตรฐาน
-closeAcc|Close account|關閉帳戶|关闭账户|계좌 닫기|ปิดบัญชี
-accClosed|Account closed. Its past entries stay.|帳戶已關閉，過往記錄保留。|账户已关闭，过往记录保留。|계좌를 닫았습니다. 지난 기록은 유지됩니다.|ปิดบัญชีแล้ว รายการเดิมยังอยู่
-accHint|Balances change by themselves as you record. Tap an account to correct it.|記帳後餘額會自動更新，點按帳戶可更正。|记账后余额会自动更新，点按账户可更正。|기록하면 잔액이 자동으로 바뀝니다. 눌러서 고칠 수 있습니다.|ยอดจะเปลี่ยนเองเมื่อบันทึก แตะบัญชีเพื่อแก้ไข
 claims|Waiting for claim|待報銷|待报销|청구 대기|รอเบิกคืน
 claimsHint|Money you paid that is coming back. It is not counted as spending, and joins your assets once received.|你先墊付、之後會收回的錢。不算入支出，收到後才計入資產。|你先垫付、之后会收回的钱。不算入支出，收到后才计入资产。|먼저 내고 돌려받을 돈입니다. 지출에 포함되지 않으며, 받으면 자산에 더해집니다.|เงินที่จ่ายไปก่อนและจะได้คืน ไม่นับเป็นรายจ่าย และจะรวมในสินทรัพย์เมื่อได้รับ
 addClaim|Add claim|新增報銷|添加报销|청구 추가|เพิ่มรายการเบิก
@@ -420,6 +417,12 @@ chUp|New accounts and categories reach the lists a few seconds after you add the
 chOrder|The finished shortcut has these 18 actions, in this order:|完成後的捷徑有這 18 個動作，順序如下：|完成后的快捷指令有这 18 个操作，顺序如下：|완성된 단축어에는 이 18개 동작이 순서대로 있습니다:|คำสั่งลัดที่เสร็จแล้วมี 18 การทำงานตามลำดับนี้:
 tuQ9|A list is empty or does not open|清單是空的或沒有出現|清单是空的或没有出现|목록이 비어 있거나 열리지 않아요|รายการว่างหรือไม่เปิด
 tuA9|Check in Part 5 that your lists are saved. Then check that the header in step 2 is filled in, step 4 says Decode, and the keys are exactly content, accounts and categories in small letters.|在第 5 部分確認清單已儲存，再檢查第 2 步的 Header 已填好、第 4 步為 Decode，鍵值為小寫的 content、accounts、categories。|在第 5 部分确认清单已保存，再检查第 2 步的 Header 已填好、第 4 步为 Decode，键为小写的 content、accounts、categories。|5부에서 목록이 저장되었는지 확인하세요. 2단계의 헤더가 채워져 있고, 4단계가 Decode이며, 키가 소문자로 content, accounts, categories인지 확인하세요.|ตรวจในส่วนที่ 5 ว่าบันทึกรายการแล้ว จากนั้นดูว่าเฮดเดอร์ในขั้นที่ 2 กรอกแล้ว ขั้นที่ 4 เป็น Decode และคีย์เป็นตัวเล็ก content, accounts, categories
+accDel|{n} deleted|已刪除 {n}|已删除 {n}|{n} 삭제됨|ลบ {n} แล้ว
+accClosed|{n} deleted. Its past entries stay in the Ledger.|已刪除 {n}，過往記錄仍保留在帳本。|已删除 {n}，过往记录仍保留在账本。|{n} 삭제됨. 지난 기록은 가계부에 남습니다.|ลบ {n} แล้ว รายการเดิมยังอยู่ในบัญชี
+noAcc|No account|無帳戶|无账户|계좌 없음|ไม่มีบัญชี
+noAccs|No accounts yet. Tap Add account to start.|還沒有帳戶，點「新增帳戶」開始。|还没有账户，点“添加账户”开始。|아직 계좌가 없습니다. 계좌 추가를 누르세요.|ยังไม่มีบัญชี แตะเพิ่มบัญชีเพื่อเริ่ม
+clDel|Claim removed. The expense stays in the Ledger.|已移除報銷，支出仍保留在帳本。|已移除报销，支出仍保留在账本。|청구를 삭제했습니다. 지출은 가계부에 남습니다.|ลบการเบิกแล้ว รายจ่ายยังอยู่ในบัญชี
+accHint|Balances change by themselves as you record. Tap an account to correct it, or swipe it right to edit or delete.|記帳後餘額會自動更新。點按帳戶可更正，向右滑可編輯或刪除。|记账后余额会自动更新。点按账户可更正，向右滑可编辑或删除。|기록하면 잔액이 자동으로 바뀝니다. 눌러서 고치거나 오른쪽으로 밀어 편집 또는 삭제하세요.|ยอดจะเปลี่ยนเองเมื่อบันทึก แตะบัญชีเพื่อแก้ไข หรือปัดขวาเพื่อแก้ไขหรือลบ
 b_cash|Cash|現金|现金|현금|เงินสด
 b_card|Credit card|信用卡|信用卡|신용카드|บัตรเครดิต
 b_loan|Loan|貸款|贷款|대출|เงินกู้
