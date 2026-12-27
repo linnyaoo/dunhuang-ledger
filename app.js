@@ -356,17 +356,18 @@ let onForm=null,onDel=null;
 function form(title,html,save,del,dt){$('frmT').textContent=title;onForm=save;onDel=del;$('frmB').onchange=null;LK=null;$('frmB').innerHTML=html+(del?`<button type="button" class="wide" data-a="frmDel">${dt||t('delete')}</button>`:'');if(!$('frm').open)$('frm').showModal();$('frmB').scrollTop=0}
 const fld=(n,l,v,x='')=>`<label class="f"><span>${l}</span><input id="f-${n}" name="${n}" value="${esc(v)}" autocomplete="off" ${x}></label>`,grp=h=>`<div class="list">${h}</div>`;
 /* ---------- what an account's purpose keeps: maturity, goals, bills and so on (saved as `pi` on the account) ---------- */
-const PF={fd:['fs','fm','fr','fa'],goal:['g','gd'],emg:['g','gd'],low:['lo'],bill:['bm','dd'],cost:['pc'],debt:['lm','dm','dd']},DATES=['fs','fm','gd'],PLAIN=['fr','dd'];
+const PF={fd:['fs','fm','fr','fi','rt'],goal:['g','gd'],emg:['g','gd'],low:['lo'],bill:['bm','dd'],cost:['pc'],debt:['lm','dm','dd']},DATES=['fs','fm','gd'],PLAIN=['fr','dd'];
 const modeOf=(ty,pu)=>CT[ty]?.g==='d'?'debt':CT[pu]?.m||'';
 const gapD=(a,b)=>Math.round((day(b)-day(a))/864e5);
-/* simple interest on the balance, unless the bank's own figure was entered */
-const payout=(p,b)=>p.fa||(p.fr&&validD(p.fs)&&validD(p.fm)?Math.round(b*(1+p.fr/100*gapD(p.fs,p.fm)/365)):0);
+/* what the deposit earns: the bank's own figure if entered, else simple interest on the balance. Older records kept the total (fa). */
+const gain=(p,b)=>p.fi!=null?p.fi:p.fa?Math.max(0,p.fa-b):p.fr&&b>0&&validD(p.fs)&&validD(p.fm)?Math.round(b*p.fr/100*gapD(p.fs,p.fm)/365):0;
+const rtOk=(p,k)=>p.rt&&p.rt!==k&&AC[p.rt]&&!AC[p.rt].hid?p.rt:'';
 const dueOn=dd=>{const T=today(),m=T.slice(0,7),a=m+'-'+p2(Math.min(dd,dim(m)));if(a>=T)return a;const n=addM(m+'-01',1).slice(0,7);return n+'-'+p2(Math.min(dd,dim(n)))};
 const avgSpend=()=>{const v=[1,2,3].map(i=>sum(inM(addM(today().slice(0,7)+'-01',-i).slice(0,7)),'e')).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b)/v.length:0};
 /* one line for the account row (s), a bar (p), a warning (bad) and a reminder for the top of the page (al) */
 function info(k,b){
  const a=AC[k],p=a.pi||{},m=modeOf(typeOf(a),a.pu),T=today(),o={s:[]},D=d=>fd(d,DMY);
- if(m==='fd'&&validD(p.fm)){const g=payout(p,b),n=gapD(T,p.fm);if(n>0)o.s.push(t('i_fd',{d:D(p.fm),n}));else{o.s.push(t('i_mat',{d:D(p.fm)}));o.bad=1;o.mat=1}if(g)o.s.push(t('i_get',{v:hid(g)}));if(n<=7)o.al=1;if(n>0&&validD(p.fs))o.p=gapD(p.fs,T)/gapD(p.fs,p.fm)*100}
+ if(m==='fd'&&validD(p.fm)){const g=gain(p,b),n=gapD(T,p.fm);if(n>0)o.s.push(t('i_fd',{d:D(p.fm),n}));else{o.s.push(t('i_mat',{d:D(p.fm)}));o.bad=1;o.mat=1}if(g)o.s.push(t('i_get',{v:hid(g)}));if(rtOk(p,k))o.s.push(t('i_ret',{a:aname(p.rt)}));if(n<=7)o.al=1;if(n>0&&validD(p.fs))o.p=gapD(p.fs,T)/gapD(p.fs,p.fm)*100}
  if((m==='goal'||m==='emg')&&p.g){const L=p.g-b;o.p=b/p.g*100;if(L<=0)o.s.push(t('i_done'));else{o.s.push(t('i_goal',{p:P.hide?'••':Math.max(0,Math.floor(o.p)),v:hid(p.g)}));if(validD(p.gd)&&p.gd>T)o.s.push(t('i_need',{v:hid(Math.ceil(L/Math.max(1,Math.ceil(gapD(T,p.gd)/30.44)))),d:D(p.gd)}))}}
  if(m==='emg'){const v=avgSpend();if(v&&b>0)o.s.push(t('i_mon',{n:P.hide?'••':(b/v).toFixed(1)}))}
  if(m==='low'&&p.lo&&b<p.lo){o.s.push(t('i_low',{v:hid(p.lo)}));o.bad=o.al=1}
@@ -374,18 +375,33 @@ function info(k,b){
  if(m==='cost'&&p.pc){const x=b-p.pc;o.s.push(t(x<0?'i_down':'i_up',{v:hid(Math.abs(x)),p:P.hide?'••':(Math.abs(x)/p.pc*100).toFixed(1)}));o.bad=x<0}
  if(m==='debt'){const w=-b;if(p.dd&&w>0){const d=dueOn(p.dd),since=addM(d,-1),paid=E.some(e=>e.t==='x'&&e.to===k&&e.d>since);if(!paid){o.s.push(t('i_due',{d:fd(d,DM)}));if(gapD(T,d)<=5)o.al=1}if(p.dm)o.s.push(t('i_pay',{v:hid(Math.min(p.dm,w))}))}if(p.lm)o.s.push(t('i_lim',{v:hid(p.lm-w)}))}
  return o}
-const alerts=(b,f='al')=>accs().map(([k,v])=>{const o=info(k,b[k]||0);return o[f]?`<div class="tip">${badge(v)}<button style="flex:1;text-align:left" data-a="acct" data-v="${esc(k)}"><b>${esc(aname(k))}</b><span class="note">${esc(o.s.join(' · '))}</span></button>${o.mat?`<button class="pill" data-a="mature" data-v="${esc(k)}">${t('matBtn')}</button>`:''}</div>`:''}).join('');
-function pfHtml(m,p){const f=PF[m];if(!f)return'';
- return grp(f.map(n=>fld(n,t('f_'+n),p[n]==null||p[n]===''?'':DATES.includes(n)||PLAIN.includes(n)?p[n]:dec(p[n]),DATES.includes(n)?'type="date"':n==='dd'?'inputmode="numeric" maxlength="2"':'inputmode="decimal" placeholder="0.00"')).join(''))+`<p class="note" id="pfN">${t(m==='fd'?'h_fd':'h_opt')}</p>`}
+const alerts=(b,f='al')=>accs().map(([k,v])=>{const o=info(k,b[k]||0);return o[f]?`<div class="tip">${badge(v)}<button style="flex:1;text-align:left" data-a="acct" data-v="${esc(k)}"><b>${esc(aname(k))}</b><span class="note">${esc(o.s.join(' · '))}</span></button>${o.mat?`<button class="pill" data-a="askFd" data-v="${esc(k)}">${t('matBtn')}</button>`:''}</div>`:''}).join('');
+const rtSel=(k,now,none)=>`<select name="rt"><option value="">${none}</option>${accs().filter(x=>x[0]!==k&&x[1].k!=='d').map(([i])=>`<option value="${esc(i)}" ${i===now?'selected':''}>${esc(aname(i))}</option>`).join('')}</select>`;
+function pfHtml(m,p,self){const f=PF[m];if(!f)return'';
+ return grp(f.map(n=>n==='rt'?`<label class="f"><span>${t('f_rt')}</span>${rtSel(self,rtOk(p,self),t('rtLater'))}</label>`:fld(n,t('f_'+n),p[n]==null||p[n]===''?'':DATES.includes(n)||PLAIN.includes(n)?p[n]:dec(p[n]),DATES.includes(n)?'type="date"':n==='dd'?'inputmode="numeric" maxlength="2"':'inputmode="decimal" placeholder="0.00"')).join(''))+`<p class="note" id="pfN">${t(m==='fd'?'h_fd':'h_opt')}</p>`}
 /* reads the detail boxes; a string back means what is wrong */
-function pfRead(m,d){const p={};for(const n of PF[m]||[]){const s=String(d.get(n)||'').trim();if(!s)continue;
+function pfRead(m,d){const p={};for(const n of PF[m]||[]){const s=String(d.get(n)||'').trim();if(!s)continue;if(n==='rt'){p.rt=s;continue}
   if(DATES.includes(n)){if(validD(s))p[n]=s;continue}if(!isNum(s)||/[-−]/.test(s))return'needNum';
   if(n==='dd'){if(!(+s>=1&&+s<=31&&+s%1===0))return'badDay';p[n]=+s}else if(n==='fr')p[n]=parseFloat(s.replace(/,/g,''))||0;else p[n]=toC(s)}
  return p.fs&&p.fm&&p.fm<=p.fs?'badDates':p}
+/* on the maturity date: did the money arrive? Yes moves the deposit and its interest to the return account. */
+let askK=null,ready=false;
+const fdNo=()=>{try{return JSON.parse(localStorage.getItem('fdno'))||{}}catch{return{}}};
+function askFd(k){const a=AC[k],p=a?.pi||{};if(!a||!validD(p.fm))return;const b=balances()[k]||0,g=gain(p,b),rt=rtOk(p,k);askK=k;
+ $('askB').innerHTML=`<div class="askh">${badge(a)}<h2>${t('askT')}</h2><p>${esc(t('askP',{a:aname(k),d:fd(p.fm,DMY)}))}</p></div>`+grp(`<div class="f"><span>${t('askDep')}</span><b>${hid(b)}</b></div>`+fld('ai',t('askInt'),g?dec(g):'','inputmode="decimal" placeholder="0.00"')+`<div class="f"><span>${t('askTot')}</span><b id="askS">${hid(b+g)}</b></div><label class="f"><span>${t('f_rt')}</span>${rtSel(k,rt,t('rtPick'))}</label>`)+`<button class="wide go" data-a="askYes">${t('askYes')}</button><button class="wide b" data-a="askNo">${t('askNo')}</button><button class="link" data-a="askRen">${t('askRen')}</button>`;
+ $('f-ai').oninput=e=>{$('askS').textContent=hid(b+(isNum(e.target.value)?Math.max(0,toC(e.target.value)):0))};if(!$('ask').open)$('ask').showModal();document.activeElement?.blur()}
+function askYes(){const k=askK,a=AC[k],p=a?.pi||{},s=$('f-ai').value.trim(),to=$('askB').querySelector('[name=rt]').value,b=balances()[k]||0,g=toC(s||'0');
+ if(!a||!validD(p.fm))return $('ask').close();if(!isNum(s)||g<0)return toast(t('needNum'));if(!to||!AC[to])return toast(t('rtNeed'));if(b+g<=0)return toast(t('needAmt'));
+ const{fa,fi,fm,fs,...keepP}=p,{u,...was}=a,id='m'+k+fm.replace(/-/g,''),e={d:fm<=today()?fm:today(),h:'12:00',at:Date.now()},ops=[];
+ if(g>0)ops.push(['e',id,{t:'i',a:g,c:'inv',f:k,to:null,n:t('matInt'),...e}]);ops.push(['e',id+'x',{t:'x',a:b+g,c:null,f:k,to,n:'',...e}],['ac',k,{...was,pi:{...keepP,rt:to}}]);
+ $('ask').close();put(...ops);toast(t('fdDone',{v:money(b+g),a:aname(to)}),()=>put(['e',id,{x:1}],['e',id+'x',{x:1}],['ac',k,was]))}
+/* asks once a day per deposit, never on top of something you are doing */
+function askDue(){if(!ready||document.hidden||mv||document.querySelector('dialog[open]'))return;const T=today(),no=fdNo(),b=balances();
+ const x=accs().find(([k,a])=>modeOf(typeOf(a),a.pu)==='fd'&&validD(a.pi?.fm)&&a.pi.fm<=T&&(b[k]||0)>0&&no[k]!==T);if(x)askFd(x[0])}
 function mature(k){
  const a=AC[k];if(!a)return;const p=a.pi||{},b=balances()[k]||0,dt=validD(p.fm)?p.fm:today(),nx=!p.fs?'':p.fs.slice(8)===dt.slice(8)?addM(dt,(+dt.slice(0,4)-+p.fs.slice(0,4))*12+ +dt.slice(5,7)-+p.fs.slice(5,7)):addD(dt,gapD(p.fs,dt));
- form(t('matT'),grp(fld('ma',t('matAmt'),dec(Math.max(b,payout(p,b))),'inputmode="decimal"')+fld('md',t('matDate'),dt,'type="date"')+`<label class="f"><span>${t('matThen')}</span><select name="to"><option value="">${t('matRenew')}</option>${accs().filter(x=>x[0]!==k&&x[1].k!=='d').map(([i])=>`<option value="${esc(i)}">${esc(t('matMove',{a:aname(i)}))}</option>`).join('')}</select></label>`+fld('mn',t('matNext'),nx,'type="date"'))+`<p class="note">${t('matHint')}</p>`,d=>{
-  const s=d.get('ma').trim(),v=toC(s),to=d.get('to'),on=validD(d.get('md'))?d.get('md'):dt,nm=d.get('mn'),id='m'+k+dt.replace(/-/g,''),{fa,fm,fs,...keepP}=p;if(!isNum(s)||v<=0)return toast(t('needAmt'));if(v<b)return toast(t('matLow'));if(!to&&nm&&nm<=dt)return toast(t('badDates'));
+ form(t('matT'),grp(fld('ma',t('matAmt'),dec(Math.max(b,b+gain(p,b))),'inputmode="decimal"')+fld('md',t('matDate'),dt,'type="date"')+`<label class="f"><span>${t('matThen')}</span><select name="to"><option value="">${t('matRenew')}</option>${accs().filter(x=>x[0]!==k&&x[1].k!=='d').map(([i])=>`<option value="${esc(i)}">${esc(t('matMove',{a:aname(i)}))}</option>`).join('')}</select></label>`+fld('mn',t('matNext'),nx,'type="date"'))+`<p class="note">${t('matHint')}</p>`,d=>{
+  const s=d.get('ma').trim(),v=toC(s),to=d.get('to'),on=validD(d.get('md'))?d.get('md'):dt,nm=d.get('mn'),id='m'+k+dt.replace(/-/g,''),{fa,fi,fm,fs,...keepP}=p;if(!isNum(s)||v<=0)return toast(t('needAmt'));if(v<b)return toast(t('matLow'));if(!to&&nm&&nm<=dt)return toast(t('badDates'));
   const ops=[],e={d:on,h:'12:00',at:Date.now()};if(v>b)ops.push(['e',id,{t:'i',a:v-b,c:'inv',f:k,to:null,n:t('matInt'),...e}]);if(to)ops.push(['e',id+'x',{t:'x',a:v,c:null,f:k,to,n:'',...e}]);
   ops.push(['ac',k,{...a,pi:to?keepP:{...keepP,fs:dt,...(validD(nm)?{fm:nm}:{})}}]);put(...ops);toast(t('saved',{n:aname(k),v:money(v)}));return true});
  $('frmB').onchange=e=>{if(e.target.name==='to')$('f-mn').closest('.f').hidden=!!e.target.value}}
@@ -396,19 +412,20 @@ function delAcc(id){const{u,...o}=AC[id]||{};if(!o.bk)return;const n=aname(id),u
 function delClaim(id){const e=DB.e[id];if(!e?.cl)return;const{cl,...v}=e;put(['e',id,v]);toast(t('clDel'),()=>put(['e',id,e]))}
 function acctForm(id,bk,k,cb){
  const v=AC[id]||{bk,k,b:0,...(cb?{cb,n:cname(cb)}:{})},bal=id?balances()[id]:0,ty0=typeOf(v),debt=(CT[ty0]?.g||v.k)==='d';let ic=v.ic||'';
+ const had={...(v.pi||{})};if(had.fa){if(had.fi==null)had.fi=Math.max(0,had.fa-bal);delete had.fa}
  const draw=()=>`<div style="display:flex;justify-content:center;gap:14px;align-items:center;margin:4px 0 16px" id="acIc">${badge({bk:v.bk,cb:v.cb,ic})}<button type="button" class="link" data-a="ownIc">${t('ownIcon')}</button>${ic?`<button type="button" class="link" data-a="stdIc">${t('bankIcon')}</button>`:''}</div>`;
  const opt=(k,on)=>`<option value="${esc(k)}" ${on?'selected':''}>${esc(cname(k))}</option>`,list=(q,now,f=()=>1)=>Object.entries(CT).filter(([k,c])=>c.k===q&&(!c.hid||k===now)&&f(c)).sort((a,b)=>(a[1].o??99)-(b[1].o??99)).map(([k])=>opt(k,k===now)).join('');
  form(t(id?'editAccount':'newAccount'),draw()+grp(fld('n',t('name'),v.n||bname(v.bk),'maxlength="30"')
   +`<label class="f"><span>${t('kind')}</span><select name="ty"><optgroup label="${t('assets')}">${list('y',ty0,c=>c.g!=='d')}</optgroup><optgroup label="${t('debts')}">${list('y',ty0,c=>c.g==='d')}</optgroup></select></label>`
   +`<label class="f"><span>${t('purpose')}</span><select name="pu"><option value="">${t('noPurpose')}</option>${list('p',v.pu)}</select></label>`
-  +fld('b',t(debt?'owedNow':'balNow'),id?dec(debt?-bal:bal):'','inputmode="decimal" placeholder="0.00"'))+`<div id="pf">${pfHtml(modeOf(ty0,v.pu),v.pi||{})}</div><p class="note">${t('accHint')} ${t('addInSet')}</p>`,d=>{
+  +fld('b',t(debt?'owedNow':'balNow'),id?dec(debt?-bal:bal):'','inputmode="decimal" placeholder="0.00"'))+`<div id="pf">${pfHtml(modeOf(ty0,v.pu),had,id)}</div><p class="note">${t('accHint')} ${t('addInSet')}</p>`,d=>{
   const n=d.get('n').trim(),s=d.get('b').trim();if(!n)return toast(t('needName'));if(!isNum(s))return toast(t('needNum'));const ty=d.get('ty'),pu=d.get('pu'),kd=CT[ty]?.g||'a',pm=modeOf(ty,pu),pi=pfRead(pm,d);if(typeof pi==='string')return toast(t(pi));const w=kd==='d'?-toC(s):toC(s),now=id?balances()[id]:0;
   put(['ac',id||nid(),{bk:v.bk,k:kd,ty,...(pu?{pu}:{}),...(Object.keys(pi).length?{pi}:{}),...(v.cb?{cb:v.cb}:{}),b:(v.b||0)+w-now,o:v.o??Date.now(),...(n!==bname(v.bk)?{n}:{}),...(ic?{ic}:{})}]);if($('sub').open)$('sub').close();return true},
   id?()=>delAcc(id):null);
  /* the details follow the type and purpose; what was typed stays if you switch back */
- const had={...(v.pi||{})},est=()=>{const F=new FormData($('frmB')),m=modeOf(F.get('ty'),F.get('pu')),p=pfRead(m,F),e=$('pfN');if(m!=='fd'||!e||typeof p==='string')return;const q=payout({...p,fa:0},toC(F.get('b')||''));$('f-fa').placeholder=q?dec(q):'0.00'};
+ const est=()=>{const F=new FormData($('frmB')),m=modeOf(F.get('ty'),F.get('pu')),p=pfRead(m,F),e=$('pfN');if(m!=='fd'||!e||typeof p==='string')return;const q=gain({...p,fi:null},toC(F.get('b')||''));$('f-fi').placeholder=q?dec(q):'0.00'};
  $('frmB').onchange=e=>{const n=e.target.name,F=new FormData($('frmB'));if(n==='ty')$('f-b').previousElementSibling.textContent=t(CT[e.target.value]?.g==='d'?'owedNow':'balNow');
-  if(n==='ty'||n==='pu')$('pf').innerHTML=pfHtml(modeOf(F.get('ty'),F.get('pu')),had);else{const m=modeOf(F.get('ty'),F.get('pu')),p=pfRead(m,F);if(typeof p!=='string'){for(const x of PF[m]||[])delete had[x];Object.assign(had,p)}}est()};est();
+  if(n==='ty'||n==='pu')$('pf').innerHTML=pfHtml(modeOf(F.get('ty'),F.get('pu')),had,id);else{const m=modeOf(F.get('ty'),F.get('pu')),p=pfRead(m,F);if(typeof p!=='string'){for(const x of PF[m]||[])delete had[x];Object.assign(had,p)}}est()};est();
  icon.set=x=>{ic=x;$('acIc').outerHTML=draw()};
 }
 const icon={set:null};
@@ -534,7 +551,7 @@ const A={
  allOk(){put(...E.filter(e=>e.s).map(e=>{const{s,...v}=bare(e);return['e',e.id,v]}))},fixShot(k){const v=DB.inb[k];openEntry({d:v.d,h:v.h,inb:k});toast(v.tx.replace(/\s+/g,' ').slice(0,140))},dropShot(k){const o=DB.inb[k];put(['inb',k,{x:1}]);toast(t('deleted'),()=>put(['inb',k,o]))},
  type(v){D.t=v;if(v!=='x'&&CT[D.c]?.k!==v)D.c=cats(v)[0]?.[0];drawEntry()},pick(v){D.c=v;for(const b of $('cats').querySelectorAll('[data-a=pick]'))b.setAttribute('aria-pressed',b.dataset.v===v)},
  hint(v){const e=E.find(x=>x.id===v);if(!e)return;const n=$('nt');Object.assign(D,{c:e.c,f:AC[e.f]&&!AC[e.f].hid?e.f:D.f,to:e.to||D.to});if(!D.x)D.x=dec(e.a);n.value=e.n;drawEntry()},
- mature,delAcc,delClaim,key,save(){saveEntry()},again(){saveEntry(true)},delEntry(){$('entry').close();rm(D.id)},rm,claimForm,got,photo,
+ askFd,askYes,askNo(){$('ask').close()},askRen(){const k=askK;$('ask').close();mature(k)},delAcc,delClaim,key,save(){saveEntry()},again(){saveEntry(true)},delEntry(){$('entry').close();rm(D.id)},rm,claimForm,got,photo,
  pickF(v){$(v).click()},noPh(){D.p=D.pb=null;marks();$('photo').close()},async recrop(){const u=D.pb?D.pu:await getPhoto(D.p);if(u)openCrop(u,false,onPick)},cropOk(){cropOk()},whole(){cropOk(true)},rot,
  acct(v){acctForm(v)},newAcc:banks,bank(v,b){acctForm(null,v,b.dataset.k,b.dataset.c)},ownIc(){onPick=x=>icon.set(x);onPick.sq=true;$('fGal').click()},stdIc(){icon.set('')},lkPic(){onPick=x=>LK&&lkSet({im:x,em:''});onPick.sq=true;$('fGal').click()},lkStd(){lkSet({im:'',em:''})},
  cat(v,b){catForm(v,b.dataset.k||D?.t)},budget:budForm,frmDel(){$('frm').close();onDel()},stop(v){const r=RU[v];put(['ru',v,{x:1}]);toast(t('gone'),()=>put(['ru',v,r]))},
@@ -607,14 +624,15 @@ for(const b of document.querySelectorAll('.x'))b.innerHTML=ico(b.dataset.a==='de
 /* ---------- keep up with the phone: date, light or dark, new version, screenshots ---------- */
 let seen=today();
 function tick(){if(P.mode==='auto'&&(dark.matches?'dark':'light')!==R.dataset.mode){look();render()}const n=today();if(n!==seen){if(S.d===seen)S.d=n;else if(M()===seen.slice(0,7)&&S.d>seen)S.d=n;seen=n;due();render();if($('entry').open&&!D.d&&!D.id)$('dt').value=n+'T'+nowH()}}
+$('ask').addEventListener('close',()=>{if(askK)ls('fdno',{...fdNo(),[askK]:today()})});
 function wake(){if(document.hidden)return;look();tick();render();sync();upd()}
 document.addEventListener('visibilitychange',wake);addEventListener('pageshow',e=>{if(e.persisted)wake()});addEventListener('online',()=>sync());
-setInterval(tick,5000);setInterval(()=>{if(!document.hidden)sync()},30000);setInterval(()=>{if(!document.hidden)upd()},120000);
+setInterval(()=>{tick();askDue()},5000);setInterval(()=>{if(!document.hidden)sync()},30000);setInterval(()=>{if(!document.hidden)upd()},120000);
 
 (async()=>{
  look();
  try{DB={...blank(),...await idb.get('kv','db')};META=await idb.get('kv','meta')||{}}catch{noStore=true;setTimeout(()=>toast(t('noStore')),500)}
- build();render();if(CF)await sync();due();upd();navigator.storage?.persist?.().catch(()=>{});
+ build();render();if(CF)await sync();due();ready=true;askDue();upd();navigator.storage?.persist?.().catch(()=>{});
  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 })();

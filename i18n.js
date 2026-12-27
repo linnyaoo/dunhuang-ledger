@@ -332,7 +332,7 @@ tuQ7|The screenshot is blank|截圖是空白的|截图是空白的|스크린샷�
 tuA7|Some bank apps hide their screen from screenshots. Use the receipt page or a payment notification, or enter it by hand.|有些銀行 App 會阻擋截圖。可改用收據頁或付款通知，或手動輸入。|有些银行 App 会阻止截屏。可改用收据页或付款通知，或手动输入。|일부 은행 앱은 화면 캡처를 막습니다. 영수증 화면이나 결제 알림을 쓰거나 직접 입력하세요.|บางแอปธนาคารไม่ให้จับภาพ ใช้หน้าใบเสร็จหรือการแจ้งเตือน หรือกรอกเอง
 details|Details to record|要記錄的資料|要记录的信息|기록할 항목|ข้อมูลที่จะบันทึก
 m_none|Nothing extra|無|无|없음|ไม่มี
-m_fd|Fixed deposit: maturity and payout|定存：到期日和到期金額|定存：到期日和到期金额|정기예금: 만기일과 수령액|เงินฝากประจำ: วันครบกำหนดและยอดรับ
+m_fd|Fixed deposit: maturity, interest, return account|定存：到期日、利息和收款帳戶|定存：到期日、利息和收款账户|정기예금: 만기일, 이자, 입금 계좌|เงินฝากประจำ: วันครบกำหนด ดอกเบี้ย และบัญชีรับเงิน
 m_goal|Goal: target and date|目標：金額和日期|目标：金额和日期|목표: 금액과 날짜|เป้าหมาย: จำนวนและวันที่
 m_emg|Emergency: target and months covered|應急：目標和可支撐月數|应急：目标和可支撑月数|비상금: 목표와 버틸 수 있는 개월|ฉุกเฉิน: เป้าหมายและจำนวนเดือนที่พอใช้
 m_low|Low balance reminder|餘額過低提醒|余额过低提醒|잔액 부족 알림|เตือนยอดเงินต่ำ
@@ -341,7 +341,21 @@ m_cost|Investment: profit and loss|投資：盈虧|投资：盈亏|투자: 손�
 f_fs|Start date|存入日期|存入日期|시작일|วันที่เริ่มฝาก
 f_fm|Maturity date|到期日|到期日|만기일|วันครบกำหนด
 f_fr|Interest rate, % a year|年利率 %|年利率 %|연 이자율 %|ดอกเบี้ย % ต่อปี
-f_fa|Amount at maturity|到期可得金額|到期可得金额|만기 수령액|ยอดรับเมื่อครบกำหนด
+f_fi|Interest at maturity|到期利息|到期利息|만기 이자|ดอกเบี้ยเมื่อครบกำหนด
+f_rt|Return account|收款帳戶|收款账户|입금 계좌|บัญชีรับเงิน
+rtLater|Choose later|稍後選擇|稍后选择|나중에 선택|เลือกภายหลัง
+rtPick|Choose an account|選擇帳戶|选择账户|계좌 선택|เลือกบัญชี
+rtNeed|Choose the account that received the money|請選擇收款帳戶|请选择收款账户|돈을 받은 계좌를 선택하세요|เลือกบัญชีที่ได้รับเงิน
+i_ret|returns to {a}|轉入 {a}|转入 {a}|{a} 입금|เข้าบัญชี {a}
+askT|Did you receive the money?|收到款項了嗎？|收到款项了吗？|돈을 받으셨나요?|ได้รับเงินแล้วหรือยัง?
+askP|{a} matured on {d}.|{a} 已於 {d} 到期。|{a} 已于 {d} 到期。|{a} 만기일: {d}|{a} ครบกำหนดเมื่อ {d}
+askDep|Deposit|本金|本金|원금|เงินต้น
+askInt|Interest|利息|利息|이자|ดอกเบี้ย
+askTot|Total|合計|合计|합계|รวม
+askYes|Yes, received|已收到|已收到|네, 받았습니다|ได้รับแล้ว
+askNo|Not yet|還沒有|还没有|아직이요|ยังไม่ได้รับ
+askRen|Renew the deposit or change details|續存或更改資料|续存或更改信息|재예치 또는 내용 변경|ฝากต่อหรือแก้ไขรายละเอียด
+fdDone|{v} added to {a}|{v} 已加入 {a}|{v} 已加入 {a}|{a}에 {v} 입금됨|เพิ่ม {v} เข้า {a} แล้ว
 f_g|Target amount|目標金額|目标金额|목표 금액|จำนวนเป้าหมาย
 f_gd|Target date|目標日期|目标日期|목표일|วันที่เป้าหมาย
 f_lo|Remind me when below|低於此金額時提醒|低于此金额时提醒|이 금액보다 적으면 알림|เตือนเมื่อต่ำกว่า
@@ -350,10 +364,10 @@ f_dd|Due day (1 to 31)|每月繳費日（1 至 31）|每月缴费日（1 至 31�
 f_pc|Amount invested|投入本金|投入本金|투자 원금|เงินที่ลงทุนไป
 f_lm|Credit limit|信用額度|信用额度|한도|วงเงิน
 f_dm|Monthly payment|每月還款|每月还款|월 납부액|ยอดผ่อนต่อเดือน
-h_fd|Leave the maturity amount empty and it is worked out from the balance, rate and dates. If you fill it in, your number is used.|到期金額留空時，會按餘額、利率和日期計算；填寫後以你的數字為準。|到期金额留空时，会按余额、利率和日期计算；填写后以你的数字为准。|수령액을 비워 두면 잔액, 이자율, 날짜로 계산합니다. 입력하면 그 금액을 씁니다.|เว้นยอดรับไว้จะคำนวณจากยอดเงิน ดอกเบี้ย และวันที่ ถ้ากรอกจะใช้ตัวเลขของคุณ
+h_fd|Leave the interest empty and it is worked out from the balance, rate and dates. If you fill it in, your number is used. On the maturity date the app asks if the money arrived, then adds the deposit and interest to the return account.|利息留空時，會按餘額、利率和日期計算；填寫後以你的數字為準。到期當天 App 會詢問是否已收到款項，確認後把本金和利息加入收款帳戶。|利息留空时，会按余额、利率和日期计算；填写后以你的数字为准。到期当天 App 会询问是否已收到款项，确认后把本金和利息加入收款账户。|이자를 비워 두면 잔액, 이자율, 날짜로 계산합니다. 입력하면 그 금액을 씁니다. 만기일에 돈을 받았는지 묻고, 확인하면 원금과 이자를 입금 계좌에 더합니다.|เว้นดอกเบี้ยไว้จะคำนวณจากยอดเงิน อัตราดอกเบี้ย และวันที่ ถ้ากรอกจะใช้ตัวเลขของคุณ เมื่อครบกำหนด แอปจะถามว่าได้รับเงินหรือยัง แล้วเพิ่มเงินต้นและดอกเบี้ยเข้าบัญชีรับเงิน
 h_opt|All of these are optional.|以上皆可不填。|以上均可不填。|모두 선택 사항입니다.|ไม่จำเป็นต้องกรอก
 i_fd|Matures {d}, in {n} days|{d} 到期，還有 {n} 天|{d} 到期，还有 {n} 天|{d} 만기, {n}일 남음|ครบกำหนด {d} อีก {n} วัน
-i_get|you get {v}|到期可得 {v}|到期可得 {v}|수령액 {v}|รับ {v}
+i_get|interest {v}|利息 {v}|利息 {v}|이자 {v}|ดอกเบี้ย {v}
 i_mat|Matured on {d}|已於 {d} 到期|已于 {d} 到期|{d} 만기됨|ครบกำหนดแล้ว {d}
 i_goal|{p}% of {v}|{v} 的 {p}%|{v} 的 {p}%|{v} 중 {p}%|{p}% ของ {v}
 i_need|save {v} a month until {d}|到 {d} 前每月存 {v}|到 {d} 前每月存 {v}|{d}까지 매월 {v} 저축|ออมเดือนละ {v} ถึง {d}
