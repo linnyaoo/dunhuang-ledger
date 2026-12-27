@@ -145,7 +145,10 @@ function fill(r){
  const past=r.n&&E.find(e=>e.n===r.n&&e.t===r.t&&!e.s);
  return{t:r.t,a:r.a,c:past?past.c:r.c,f:f||defAcc()||null,to:null,n:r.n,d:r.d,h:r.h};
 }
-const defAcc=()=>AC[P.acc]&&!AC[P.acc].hid?P.acc:AC[P.last]&&!AC[P.last].hid?P.last:accs()[0]?.[0];
+/* new entries start on the account chosen in Settings; until one is chosen, on Touch 'n Go */
+const tngAcc=()=>(accs().find(([,a])=>a.bk==='tng')||accs().find(([k])=>/touch\s*.?\s*n\s*.?\s*go|\btng\b/i.test(aname(k))))?.[0];
+const accPick=()=>P.acc==='last'?'last':AC[P.acc]&&!AC[P.acc].hid?P.acc:tngAcc()||'last';
+const defAcc=()=>accPick()!=='last'?accPick():AC[P.last]&&!AC[P.last].hid?P.last:accs()[0]?.[0];
 
 /* repeats: ids come from rule + date, so two devices never double them */
 const step=(d,f,dd)=>{if(f==='w')return addD(d,7);const m=addM(d.slice(0,7)+'-01',f==='y'?12:1).slice(0,7);return m+'-'+p2(Math.min(dd,dim(m)))};
@@ -434,7 +437,7 @@ function settings(){[1,2,3,4].forEach(i=>fonts(i));
  <div class="list"><p class="lab">${t('fontSize')}: ${t('fs'+P.fs)}</p><div class="szs">${[14,17,20,24,28].map((s,i)=>`<button data-a="fs" data-v="${i}" aria-pressed="${i==P.fs}" aria-label="${t('fs'+i)}" style="font-size:${s}px">A</button>`).join('')}</div></div>
  <div class="list"><p class="lab">${t('fontStyle')}</p><div class="tl ffs">${[0,1,2,3,4].map(i=>`<button data-a="ff" data-v="${i}" aria-pressed="${P.ff==i}" style="font-family:var(--f${i})"><b>${{'zh-Hant':'敦煌','zh-Hans':'敦煌',ko:'가나',th:'กข'}[t.lang]||'Ag'}</b><small>123</small><span>${t('ff'+i)}</span></button>`).join('')}</div></div>
  <div class="list"><p class="lab">${t('bold')}</p><div style="padding:8px 14px 14px">${seg('bo',P.bo,[[0,t('bo0')],[1,t('bo1')]])}</div></div>
- <h2>${t('recording')}</h2>${grp(sel('sCur',t('currency'),CURS.map(c=>[c,c+' '+dn.of(c)]),cur())+sel('sAcc',t('defAcc'),[['',t('lastUsed')],...accs().map(([k])=>[k,aname(k)])],P.acc)+sel('sWs',t('weekStart'),[1,0,6].map(d=>[d,new Date(2024,0,7+d).toLocaleDateString(t.loc,{weekday:'long'})]),P.ws))}<p class="note">${t('curHint')}</p>
+ <h2>${t('recording')}</h2>${grp(sel('sCur',t('currency'),CURS.map(c=>[c,c+' '+dn.of(c)]),cur())+sel('sAcc',t('defAcc'),[['last',t('lastUsed')],...accs().map(([k])=>[k,aname(k)])],accPick())+sel('sWs',t('weekStart'),[1,0,6].map(d=>[d,new Date(2024,0,7+d).toLocaleDateString(t.loc,{weekday:'long'})]),P.ws))}<p class="note">${t('curHint')}</p>
  ${grp(nav('budget',t('budget'),bud().all?money(bud().all):'')+nav('subRep',t('repeats'),Object.keys(RU).length||''))}
  <h2>${t('lists')}</h2>${grp(LISTS.map(([k,n])=>nav('lst',t(n),cats(k).length||'','',k)).join(''))}<p class="note">${t('listsP')}</p>
  <h2>${t('sync')}</h2>${grp(nav('subSync',t('syncGit'),esc(stText()),'stt')+nav('subShot',t('shortcut')))}
