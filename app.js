@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=i=>document.getElementById(i),R=document.documentElement;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const IC={food:'M7 3v7a2 2 0 0 1-4 0V3M5 12v9M5 3v5M17 3c-3 1-4 5-4 9h4zM17 3v18',cup:'M5 8h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5V5M12 2.5V5',cart:'M2 4h3l2.5 11h10L20 7H6M9 20h.01M16 20h.01',bus:'M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01',bag:'M5 8h14l1 13H4zM9 11V6a3 3 0 0 1 6 0v5',home:'M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6',bolt:'M13 2 5 14h6l-1 8 8-12h-6z',phone:'M7 2h10v20H7zM11 18.5h2',heart:'M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 14.5 12 20 12 20z',play:'M3 5h18v14H3zM10 9v6l5-3z',book:'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',plane:'M21 3 3 10l7 4 4 7zM10 14l5-5',gift:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C7 9 7 3 9.5 4S12 9 12 9s0-4 2.500-5S17 9 12 9',paw:'M12 12c-3 0-5 3-5 5.500S9 20 12 20s5 0 5-2.500-2-5.500-5-5.500zM5 11h.01M9 6h.01M15 6h.01M19 11h.01',shirt:'M8 3 3 7l2 4 2-1v11h10V10l2 1 2-4-5-4c-1 3-7 3-8 0z',dots:'M5 12h.01M12 12h.01M19 12h.01',brief:'M3 8h18v12H3zM9 8V4h6v4M3 13h18',star:'M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17l-5.600 3.200 1.200-6.300L3 9.600l6.300-.8z',up:'M3 17l6-6 4 4 8-9M15 6h6v6',back:'M4 9h11a5 5 0 0 1 0 10h-4M8 5 4 9l4 4',bank:'M3 9l9-6 9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18',card:'M2 5h20v14H2zM2 10h20M6 15h4',swap:'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',list:'M5 4h14v17H5zM9 9h6M9 13h6M9 17h3',cal:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',pie:'M12 3a9 9 0 1 0 9 9h-9zM16 3.500A9 9 0 0 1 20.500 8H16z',plus:'M12 5v14M5 12h14',find:'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21',gear:'M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM10.300 3h3.400l.5 2.600 2 1.200 2.500-.9 1.700 3-2 1.700v2.800l2 1.700-1.700 3-2.500-.9-2 1.200-.5 2.600h-3.400l-.5-2.600-2-1.200-2.500.9-1.700-3 2-1.700v-2.800l-2-1.700 1.700-3 2.500.9 2-1.200z',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',bin:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',bs:'M9 5h12v14H9l-6-7zM12.500 9.500l5 5M17.500 9.500l-5 5',cam:'M3 8h4l2-3h6l2 3h4v12H3zM12 10.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',claim:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 12h7M12 9l-3 3 3 3',loop:'M4 11a7 7 0 0 1 12-4l3 3M19 5v5h-5M20 13a7 7 0 0 1-12 4l-3-3M5 19v-5h5',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',noeye:'M4 4l16 16M10 5.300C16.500 4 22 12 22 12s-1 1.900-3 3.700M6.500 7C3.700 9 2 12 2 12s4 7 10 7c1.600 0 3-.5 4.300-1.100',ok:'M5 13l4 4L19 7'};
+const IC={grip:'M5 8h14M5 12h14M5 16h14',food:'M7 3v7a2 2 0 0 1-4 0V3M5 12v9M5 3v5M17 3c-3 1-4 5-4 9h4zM17 3v18',cup:'M5 8h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5V5M12 2.5V5',cart:'M2 4h3l2.5 11h10L20 7H6M9 20h.01M16 20h.01',bus:'M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01',bag:'M5 8h14l1 13H4zM9 11V6a3 3 0 0 1 6 0v5',home:'M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6',bolt:'M13 2 5 14h6l-1 8 8-12h-6z',phone:'M7 2h10v20H7zM11 18.5h2',heart:'M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 14.5 12 20 12 20z',play:'M3 5h18v14H3zM10 9v6l5-3z',book:'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',plane:'M21 3 3 10l7 4 4 7zM10 14l5-5',gift:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C7 9 7 3 9.5 4S12 9 12 9s0-4 2.500-5S17 9 12 9',paw:'M12 12c-3 0-5 3-5 5.500S9 20 12 20s5 0 5-2.500-2-5.500-5-5.500zM5 11h.01M9 6h.01M15 6h.01M19 11h.01',shirt:'M8 3 3 7l2 4 2-1v11h10V10l2 1 2-4-5-4c-1 3-7 3-8 0z',dots:'M5 12h.01M12 12h.01M19 12h.01',brief:'M3 8h18v12H3zM9 8V4h6v4M3 13h18',star:'M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17l-5.600 3.200 1.200-6.300L3 9.600l6.300-.8z',up:'M3 17l6-6 4 4 8-9M15 6h6v6',back:'M4 9h11a5 5 0 0 1 0 10h-4M8 5 4 9l4 4',bank:'M3 9l9-6 9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18',card:'M2 5h20v14H2zM2 10h20M6 15h4',swap:'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',list:'M5 4h14v17H5zM9 9h6M9 13h6M9 17h3',cal:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',pie:'M12 3a9 9 0 1 0 9 9h-9zM16 3.500A9 9 0 0 1 20.500 8H16z',plus:'M12 5v14M5 12h14',find:'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21',gear:'M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM10.300 3h3.400l.5 2.600 2 1.200 2.500-.9 1.700 3-2 1.700v2.800l2 1.700-1.700 3-2.500-.9-2 1.200-.5 2.600h-3.400l-.5-2.600-2-1.200-2.500.9-1.700-3 2-1.700v-2.800l-2-1.700 1.700-3 2.500.9 2-1.200z',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',bin:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',bs:'M9 5h12v14H9l-6-7zM12.500 9.500l5 5M17.500 9.500l-5 5',cam:'M3 8h4l2-3h6l2 3h4v12H3zM12 10.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',claim:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 12h7M12 9l-3 3 3 3',loop:'M4 11a7 7 0 0 1 12-4l3 3M19 5v5h-5M20 13a7 7 0 0 1-12 4l-3-3M5 19v-5h5',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',noeye:'M4 4l16 16M10 5.300C16.500 4 22 12 22 12s-1 1.900-3 3.700M6.500 7C3.700 9 2 12 2 12s4 7 10 7c1.600 0 3-.5 4.300-1.100',ok:'M5 13l4 4L19 7'};
 IC.pen='M4 20h4L19.5 8.500l-4-4L4 16zM13.500 6.500l4 4';
 const ico=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||IC.dots}"/></svg>`;
 const PICKS=['food','cup','cart','bus','bag','home','bolt','phone','heart','play','book','plane','gift','paw','shirt','brief','star','up','back','bank','card','dots'];
@@ -87,7 +87,9 @@ const accs=()=>Object.entries(AC).filter(([,v])=>!v.hid).sort((a,b)=>(a[1].o??99
 /* an account's type; older accounts have none saved, so it follows from the bank */
 const WAL=['tng','grab','boost','spay','bigpay','setel'],INV=['epf','asnb','haji'];
 const typeOf=a=>CT[a.ty]?a.ty:a.k==='d'?(a.bk==='card'?'ycard':'yloan'):a.bk==='cash'?'ycash':WAL.includes(a.bk)?'ywal':INV.includes(a.bk)?'yinv':'ybank';
-const cats=k=>Object.entries(CT).filter(([,v])=>v.k===k&&!v.hid).sort((a,b)=>(a[1].o??99)-(b[1].o??99));
+/* the order you dragged things into, saved with your records; anything newer goes last */
+const rank=(k,[id])=>{const l=DB.set['ord_'+k]?.v,i=Array.isArray(l)?l.indexOf(id):0;return i<0?1e4:i};
+const cats=k=>Object.entries(CT).filter(([,v])=>v.k===k&&!v.hid).sort((a,b)=>rank(k,a)-rank(k,b)||(a[1].o??99)-(b[1].o??99));
 function balances(){const b={},add=(k,v)=>{if(k)b[k]=(b[k]||0)+v};for(const k in AC)b[k]=AC[k].b||0;
  for(const e of E){if(e.t==='i')add(e.f,e.a);else{add(e.f,-e.a);if(e.t==='x')add(e.to,e.a)}if(e.cl?.dn)add(e.cl.to,e.cl.a)}return b}
 const totals=()=>{const b=balances(),v=accs().map(([k])=>b[k]||0);return{b,as:v.reduce((x,y)=>x+Math.max(0,y),0),de:v.reduce((x,y)=>x+Math.max(0,-y),0)}};
@@ -408,7 +410,7 @@ function budForm(){const b=bud(),c=cats('e'),nl=`inputmode="decimal" placeholder
 
 /* ---------- settings ---------- */
 let subF=null;function openSub(title,f){$('subT').textContent=title;subF=f;drawSub();if(!$('sub').open)$('sub').showModal();$('subB').scrollTop=0}
-const drawSub=()=>{if(subF){$('subB').innerHTML=subF();state()}};
+const drawSub=()=>{if(subF&&!mv?.on){$('subB').innerHTML=subF();state()}};
 const THEMES=[['#A8412B','#1F4C78','#2C6E5E'],['#0B3C91','#C4261C','#E39B00'],['#006B52','#B8261C','#EDA91A'],['#A80F3F','#15327F','#007A6A'],['#4F1C8A','#E39B00','#006F8C']];
 const sel=(id,l,o,v)=>`<label class="f"><span>${l}</span><select id="${id}">${o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v??'')?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
 const nav=(a,l,v='',c='',dv='')=>`<button class="it" data-a="${a}" data-v="${dv}"><span class="t"><span>${l}</span></span><span class="v ${c}">${v}</span>${ico('r','go2')}</button>`;
@@ -430,7 +432,7 @@ function settings(){[1,2,3,4].forEach(i=>fonts(i));
  $('setb').scrollTop=y;if(f)$(f)?.focus();
 }
 const LISTS=[['e','eCats'],['i','iCats'],['y','yList'],['p','pList'],['w','wList'],['b','bList']];
-const catList=k=>()=>{const l=cats(k);return(l.length?`<div class="list">${l.map(([i,c])=>`<button class="it" data-a="cat" data-v="${esc(i)}">${k==='b'?badge({cb:i}):chip(c)}<span class="t"><span>${esc(cname(i))}</span>${k==='y'?`<span>${t(c.g==='d'?'debt':'asset')}</span>`:k==='p'?`<span>${t('m_'+(c.m||'none'))}</span>`:''}</span>${ico('r','go2')}</button>`).join('')}</div>`:`<p class="note" style="margin-top:0">${t('bEmpty')}</p>`)+`<button class="wide b" data-a="cat" data-k="${k}">${t('ei'.includes(k)?'newCat':'newOpt')}</button>`};
+const catList=k=>()=>{const l=cats(k);return(l.length?`<div class="list ord" data-k="${k}">${l.map(([i,c])=>`<button class="it" data-a="cat" data-v="${esc(i)}">${k==='b'?badge({cb:i}):chip(c)}<span class="t"><span>${esc(cname(i))}</span>${k==='y'?`<span>${t(c.g==='d'?'debt':'asset')}</span>`:k==='p'?`<span>${t('m_'+(c.m||'none'))}</span>`:''}</span><span class="grip">${ico('grip')}</span></button>`).join('')}</div>${l.length>1?`<p class="note">${t('ei'.includes(k)?'ordP':'ordQ')}</p>`:''}`:`<p class="note" style="margin-top:0">${t('bEmpty')}</p>`)+`<button class="wide b" data-a="cat" data-k="${k}">${t('ei'.includes(k)?'newCat':'newOpt')}</button>`};
 const repList=()=>`<div class="list">${Object.entries(RU).map(([i,r])=>`<div class="it">${chip(cat(r.v||{}))}<span class="t"><span>${esc(r.v?.n||ename(r.v||{}))} ${money(r.v?.a||0)}</span><span>${t({w:'weekly',m:'monthly',y:'yearly'}[r.f]||'once')}, ${esc(t('nextOn',{d:validD(r.next)?fd(r.next,DMY):''}))}</span></span><button class="del" data-a="stop" data-v="${esc(i)}">${t('stop')}</button></div>`).join('')||`<p class="note" style="padding:14px 16px">${t('noRepeats')}</p>`}</div>`;
 const cp=s=>`<div class="cp"><code>${esc(s)}</code><button data-a="copy" data-c="${esc(s)}">${t('copy')}</button></div>`;
 const syncPage=()=>CF?`<div class="list"><div class="it"><span class="t"><span>${esc(CF.o+'/'+CF.r)}</span><span class="stt"></span></span></div></div><button class="wide b" data-a="syncNow">${t('syncNow')}</button><button class="wide" data-a="disc">${t('disconnect')}</button>`
@@ -543,6 +545,37 @@ addEventListener('pointermove',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.cl
  let x=sw.b+dx;if(x>sw.l)x=sw.l+(x-sw.l)/4;if(x<-sw.w)x=-sw.w+(x+sw.w)/4;sw.n=x;sw.r.firstElementChild.style.transform=`translateX(${x}px)`});
 const swEnd=e=>{if(!sw)return;const{r,on,n,b,l,w}=sw;sw=null;if(!on)return;r.classList.remove('drag');swEat=e.type==='pointerup';if(e.type!=='pointerup')return swSet(r,b);swSet(r,b?(b>0?n>l*.7?l:0:n<-w*.7?-w:0):n>l*.3?l:n<-w*.3?-w:0)};
 addEventListener('pointerup',swEnd);addEventListener('pointercancel',swEnd);
+/* Hold an icon or a row, then drag it to a new place. Only transforms move while dragging; the real order changes on release. */
+let mv=null,mvEat=false,mvT;
+const mvDrop=()=>{clearTimeout(mvT);mv=null};
+function mvStart(){const g=mv;if(!g||!g.el.isConnected)return mvDrop();g.on=true;
+ const q=g.box.getBoundingClientRect();g.sx=g.sc.scrollLeft;g.sy=g.sc.scrollTop;
+ g.els=[...g.box.querySelectorAll(g.sel)];g.at=g.els.map(e=>{const b=e.getBoundingClientRect();return{x:b.left-q.left,y:b.top-q.top,w:b.width,h:b.height}});
+ g.i=g.to=g.els.indexOf(g.el);g.box.classList.add('moving');g.el.classList.add('held');mvEat=true;requestAnimationFrame(mvRoll);mvMove()}
+/* where every item sits when the held one is at place n */
+function mvPlace(g,n){const o=g.els.map((_,i)=>i);o.splice(n,0,o.splice(g.i,1)[0]);const p=[];let y=g.at[0].y;o.forEach((i,j)=>{p[i]=g.list?{x:g.at[i].x,y}:g.at[j];y+=g.at[i].h});return p}
+function mvMove(){const g=mv;if(!g?.on)return;const a=g.at[g.i],dx=g.list?0:g.px-g.x+g.sc.scrollLeft-g.sx;let dy=g.py-g.y+g.sc.scrollTop-g.sy;
+ if(g.list){const z=g.at[g.at.length-1];dy=Math.max(g.at[0].y-a.y,Math.min(z.y+z.h-a.h-a.y,dy))}
+ g.el.style.transform=`translate(${dx}px,${dy}px) scale(${g.list?1.02:1.14})`;
+ let n=g.to,m=1/0;g.at.forEach((b,i)=>{const d=Math.hypot(g.list?0:b.x+b.w/2-a.x-a.w/2-dx,b.y+b.h/2-a.y-a.h/2-dy);if(d<m-.5){m=d;n=i}});
+ if(n===g.to)return;g.to=n;mvPlace(g,n).forEach((p,i)=>{if(i!==g.i)g.els[i].style.transform=`translate(${p.x-g.at[i].x}px,${p.y-g.at[i].y}px)`})}
+/* near an edge, the list scrolls along */
+function mvRoll(){const g=mv;if(!g?.on||g.end)return;const b=g.sc.getBoundingClientRect(),v=(p,a,z)=>p<a+36?-Math.min(9,(a+36-p)/4):p>z-36?Math.min(9,(p-z+36)/4):0,x=g.sc.scrollLeft,y=g.sc.scrollTop;
+ g.sc.scrollTop+=v(g.py,b.top,Math.min(b.bottom,innerHeight));if(!g.list)g.sc.scrollLeft+=v(g.px,b.left,b.right);if(x!==g.sc.scrollLeft||y!==g.sc.scrollTop)mvMove();requestAnimationFrame(mvRoll)}
+function mvEnd(ok){clearTimeout(mvT);const g=mv;if(!g||g.end)return;if(!g.on)return mv=null;g.end=true;if(!ok){g.to=g.i;for(const e of g.els)e.style.transform=''}
+ const p=mvPlace(g,g.to)[g.i],a=g.at[g.i];g.el.classList.add('drop');g.el.style.transform=`translate(${p.x-a.x}px,${p.y-a.y}px)`;
+ setTimeout(()=>{const o=[...g.els];o.splice(g.to,0,o.splice(g.i,1)[0]);const same=g.to===g.i;g.box.classList.add('still');
+  if(!same&&g.box.isConnected){const z=g.els[g.els.length-1].nextSibling;for(const e of o)g.box.insertBefore(e,z)}
+  for(const e of o){e.style.transform='';e.classList.remove('held','drop')}g.box.classList.remove('moving');void g.box.offsetWidth;g.box.classList.remove('still');mv=null;
+  if(!same)put(['set','ord_'+g.k,{v:o.map(e=>e.dataset.v)}])},190)}
+addEventListener('pointerdown',e=>{mvEat=false;if(mv){if(!mv.end)mvEnd(false);return}if(!e.isPrimary||e.button)return;
+ const el=e.target.closest?.('#cats>[data-a=pick],.ord>.it');if(!el)return;const list=el.classList.contains('it'),box=el.parentElement;
+ mv={el,box,list,sc:list?$('subB'):box,sel:list?':scope>.it':':scope>[data-a=pick]',k:list?box.dataset.k:D.t,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY};
+ if(e.target.closest('.grip'))mvStart();else mvT=setTimeout(mvStart,380)});
+addEventListener('pointermove',e=>{if(!mv||!e.isPrimary||mv.end)return;mv.px=e.clientX;mv.py=e.clientY;if(mv.on)mvMove();else if(Math.hypot(mv.px-mv.x,mv.py-mv.y)>9)mvDrop()});
+addEventListener('pointerup',()=>mvEnd(true));addEventListener('pointercancel',()=>mvEnd(false));
+for(const i of['cats','subB']){$(i).addEventListener('touchmove',e=>{if(mv?.on&&e.cancelable)e.preventDefault()},{passive:false});$(i).addEventListener('contextmenu',e=>{if(mv||mvEat)e.preventDefault()})}
+addEventListener('click',e=>{if(mvEat){mvEat=false;if(e.target.closest?.('#cats,.ord')){e.stopImmediatePropagation();e.preventDefault()}}},true);
 /* the tap that ends a swipe, or closes an open row, must not also open the entry */
 addEventListener('click',e=>{const r=e.target.closest?.('.sw');if(swEat){swEat=false;e.stopPropagation();e.preventDefault();return}if(r&&+r.dataset.x){const btn=e.target.closest('.sl,.sr');swSet(r,0);if(!btn){e.stopPropagation();e.preventDefault()}}},true);
 addEventListener('keydown',e=>{if(e.key==='Tab')R.classList.add('tabkey')},true);addEventListener('pointerdown',()=>R.classList.remove('tabkey'),true);
