@@ -155,10 +155,15 @@ function due(){const ops=[],T=today();for(const[id,r]of Object.entries(RU)){let 
 let S={tab:'ledger',d:today(),per:'m',kind:'e',hit:null};
 const M=()=>S.d.slice(0,7);
 const TABS=[['ledger','list'],['assets','bank'],['calendar','cal'],['stats','pie']];
-const chip=c=>`<span class="ic p${(c.p|0)%6}">${ico(c.i)}</span>`;
+const isPic=x=>typeof x==='string'&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(x);
+/* the last emoji in what was typed, or nothing; families, flags and skin tones count as one */
+const emo=s=>{s=String(s||'').slice(-60);const l=self.Intl?.Segmenter?[...new Intl.Segmenter().segment(s)].map(x=>x.segment):[s];return l.filter(x=>/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u.test(x)).pop()||''};
+/* what goes inside an icon: your photo, your emoji, or a drawn one */
+const face=c=>isPic(c.im)?`<img src="${c.im}" alt="">`:c.em&&emo(c.em)?`<span class="em">${esc(emo(c.em))}</span>`:ico(c.i);
+const chip=c=>`<span class="ic p${(c.p|0)%6}">${face(c)}</span>`;
 const logo=k=>LOGOS[k]?`<img class="web" src="https://is1-ssl.mzstatic.com/image/thumb/${LOGOS[k]}/180x180bb.jpg" alt="" decoding="sync">`:'';
 document.addEventListener('error',e=>{if(e.target.classList?.contains('web'))e.target.remove()},true);
-const badge=a=>{const b=BANKS[a.bk]||BANKS.other,x=b[1],o=CT[a.cb];if(a.ic&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(a.ic))return`<span class="bk"><img src="${a.ic}" alt=""></span>`;if(o)return`<span class="bk own p${(o.p|0)%6}">${ico(o.i)}</span>`;
+const badge=a=>{const b=BANKS[a.bk]||BANKS.other,x=b[1],o=CT[a.cb];if(a.ic&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(a.ic))return`<span class="bk"><img src="${a.ic}" alt=""></span>`;if(o)return`<span class="bk own p${(o.p|0)%6}">${face(o)}</span>`;
  return`<span class="bk l${x.length}" style="background:${b[2]};color:${b[3]}">${x||ico(a.bk==='card'?'card':a.bk==='loan'?'home':'bank')}${logo(a.bk)}</span>`};
 function item(e,o={}){
  const L=o.left?.[e.id],sub=[o.date?fd(e.d,DMY):'',e.t==='x'?aname(e.f)+' → '+aname(e.to):aname(e.f),e.h||'',e.n?ename(e):''].filter(Boolean).join(' · ');
@@ -327,8 +332,8 @@ const rect=()=>{const{r}=CR,s=$('rect').style;s.left=r.x+'px';s.top=r.y+'px';s.w
   CR.r=r;rect()});
  for(const n of['pointerup','pointercancel'])S0.addEventListener(n,()=>g=null)}
 function cropOk(all){
- const{c,r,k,sq,cb}=CR,q=all===true?{x:0,y:0,w:c.width,h:c.height}:{x:r.x/k,y:r.y/k,w:r.w/k,h:r.h/k},m=sq?Math.min(1,96/q.w):Math.min(1,1280/Math.max(q.w,q.h)),o=document.createElement('canvas');
- o.width=Math.max(1,Math.round(q.w*m));o.height=Math.max(1,Math.round(q.h*m));o.getContext('2d').drawImage(c,q.x,q.y,q.w,q.h,0,0,o.width,o.height);$('crop').close();
+ const{c,r,k,sq,cb}=CR,q=all===true?{x:0,y:0,w:c.width,h:c.height}:{x:r.x/k,y:r.y/k,w:r.w/k,h:r.h/k},m=sq?Math.min(1,144/q.w):Math.min(1,1280/Math.max(q.w,q.h)),o=document.createElement('canvas');
+ o.width=Math.max(1,Math.round(q.w*m));o.height=Math.max(1,Math.round(q.h*m));const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.drawImage(c,q.x,q.y,q.w,q.h,0,0,o.width,o.height);$('crop').close();
  if(sq)cb(o.toDataURL('image/jpeg',.85));else o.toBlob(b=>b?cb(b):toast(t('badPhoto')),'image/jpeg',.82);
 }
 function rot(){const{c}=CR,o=document.createElement('canvas');o.width=c.height;o.height=c.width;const x=o.getContext('2d');x.translate(o.width,0);x.rotate(Math.PI/2);x.drawImage(c,0,0);CR.c=o;stage()}
@@ -345,7 +350,7 @@ function results(){
 
 /* ---------- small forms ---------- */
 let onForm=null,onDel=null;
-function form(title,html,save,del,dt){$('frmT').textContent=title;onForm=save;onDel=del;$('frmB').onchange=null;$('frmB').innerHTML=html+(del?`<button type="button" class="wide" data-a="frmDel">${dt||t('delete')}</button>`:'');if(!$('frm').open)$('frm').showModal();$('frmB').scrollTop=0}
+function form(title,html,save,del,dt){$('frmT').textContent=title;onForm=save;onDel=del;$('frmB').onchange=null;LK=null;$('frmB').innerHTML=html+(del?`<button type="button" class="wide" data-a="frmDel">${dt||t('delete')}</button>`:'');if(!$('frm').open)$('frm').showModal();$('frmB').scrollTop=0}
 const fld=(n,l,v,x='')=>`<label class="f"><span>${l}</span><input id="f-${n}" name="${n}" value="${esc(v)}" autocomplete="off" ${x}></label>`,grp=h=>`<div class="list">${h}</div>`;
 /* ---------- what an account's purpose keeps: maturity, goals, bills and so on (saved as `pi` on the account) ---------- */
 const PF={fd:['fs','fm','fr','fa'],goal:['g','gd'],emg:['g','gd'],low:['lo'],bill:['bm','dd'],cost:['pc'],debt:['lm','dm','dd']},DATES=['fs','fm','gd'],PLAIN=['fr','dd'];
@@ -404,8 +409,14 @@ function acctForm(id,bk,k,cb){
  icon.set=x=>{ic=x;$('acIc').outerHTML=draw()};
 }
 const icon={set:null};
-const looks=(i,p)=>`<fieldset><legend>${t('icon')}</legend><div class="pick">${PICKS.map(k=>`<label><input type="radio" name="i" value="${k}" aria-label="${k}" ${k===i?'checked':''}><span>${ico(k)}</span></label>`).join('')}</div></fieldset><fieldset><legend>${t('colour')}</legend><div class="pick">${[0,1,2,3,4,5].map(k=>`<label><input type="radio" name="p" value="${k}" aria-label="${k+1}" ${k===p?'checked':''}><span class="p${k}"></span></label>`).join('')}</div></fieldset>`;
-function catForm(id,k){const v=CT[id]||{i:'star',p:3,k:k||'e'};const plain=!'ei'.includes(v.k);form(t(id?(plain?'editOpt':'editCat'):plain?'newOpt':'newCat'),grp(fld('n',t('name'),id?cname(id):'','maxlength="24"')+(v.k==='y'?`<label class="f"><span>${t('countsAs')}</span><select name="g"><option value="a">${t('asset')}</option><option value="d" ${v.g==='d'?'selected':''}>${t('debt')}</option></select></label>`:v.k==='p'?`<label class="f"><span>${t('details')}</span><select name="m">${['','fd','goal','emg','low','bill','cost'].map(m=>`<option value="${m}" ${m===(v.m||'')?'selected':''}>${t('m_'+(m||'none'))}</option>`).join('')}</select></label>`:''))+(v.k==='w'?'':looks(v.i,v.p)),d=>{const n=d.get('n').trim();if(!n)return toast(t('needName'));const c=id||nid(),r={i:d.get('i')||v.i,p:d.get('p')===null?v.p:+d.get('p'),k:v.k,...(v.k==='y'?{g:d.get('g')}:v.k==='p'?{m:d.get('m')}:{}),o:v.o??Object.keys(CT).length};if(!(t.has('c_'+c)&&n===t('c_'+c)))r.n=n;put(['cat',c,r]);if($('entry').open&&!plain){D.c=c;drawEntry()}if($('sub').open)drawSub();return true},id&&(plain&&v.k!=='y'||cats(v.k).length>1)?()=>{const o={...v};put(['cat',id,{...o,hid:true}]);if($('sub').open)drawSub();toast(t('gone'),()=>put(['cat',id,o]))}:null,t('remove'))}
+/* icon and colour for a category: your own photo or emoji wins over the drawn icons until you pick one of those */
+let LK=null;
+const lookTop=()=>`<div id="lkT">${chip(LK)}<button type="button" class="link" data-a="lkPic">${t('icPhoto')}</button>${LK.im||LK.em?`<button type="button" class="link" data-a="lkStd">${t('bankIcon')}</button>`:''}</div>`;
+const looks=v=>{LK={i:v.i,p:v.p|0,im:isPic(v.im)?v.im:'',em:emo(v.em)};return lookTop()+grp(`<label class="f"><span>${t('icEmoji')}</span><input id="lkE" value="${esc(LK.em)}" placeholder="😀" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`)+`<p class="note">${t('icEmojiP')}</p><fieldset><legend>${t('icon')}</legend><div class="pick">${PICKS.map(k=>`<label><input type="radio" name="i" value="${k}" aria-label="${k}" ${k===v.i&&!LK.im&&!LK.em?'checked':''}><span>${ico(k)}</span></label>`).join('')}</div></fieldset><fieldset><legend>${t('colour')}</legend><div class="pick">${[0,1,2,3,4,5].map(k=>`<label><input type="radio" name="p" value="${k}" aria-label="${k+1}" ${k===v.p?'checked':''}><span class="p${k}"></span></label>`).join('')}</div></fieldset>`};
+function lkSet(o){Object.assign(LK,o);$('lkT').outerHTML=lookTop();$('lkE').value=LK.em;const own=LK.im||LK.em;for(const x of $('frmB').querySelectorAll('[name=i]'))x.checked=!own&&x.value===LK.i}
+const lkWire=()=>{$('frmB').onchange=e=>{const x=e.target;if(x.name==='i')lkSet({i:x.value,im:'',em:''});if(x.name==='p')lkSet({p:+x.value})};
+ $('lkE').oninput=e=>{if(e.isComposing)return;const x=e.target,m=emo(x.value);lkSet(m?{em:m,im:''}:{em:''})}};
+function catForm(id,k){const v=CT[id]||{i:'star',p:3,k:k||'e'};const plain=!'ei'.includes(v.k),top=v.k==='w'?'':looks(v),mine=top&&LK;form(t(id?(plain?'editOpt':'editCat'):plain?'newOpt':'newCat'),grp(fld('n',t('name'),id?cname(id):'','maxlength="24"')+(v.k==='y'?`<label class="f"><span>${t('countsAs')}</span><select name="g"><option value="a">${t('asset')}</option><option value="d" ${v.g==='d'?'selected':''}>${t('debt')}</option></select></label>`:v.k==='p'?`<label class="f"><span>${t('details')}</span><select name="m">${['','fd','goal','emg','low','bill','cost'].map(m=>`<option value="${m}" ${m===(v.m||'')?'selected':''}>${t('m_'+(m||'none'))}</option>`).join('')}</select></label>`:''))+top,d=>{const n=d.get('n').trim();if(!n)return toast(t('needName'));const c=id||nid(),r={i:mine?mine.i:v.i,p:mine?mine.p:v.p,k:v.k,...(mine?.im?{im:mine.im}:mine?.em?{em:mine.em}:{}),...(v.k==='y'?{g:d.get('g')}:v.k==='p'?{m:d.get('m')}:{}),o:v.o??Object.keys(CT).length};if(!(t.has('c_'+c)&&n===t('c_'+c)))r.n=n;put(['cat',c,r]);if($('entry').open&&!plain){D.c=c;drawEntry()}if($('sub').open)drawSub();return true},id&&(plain&&v.k!=='y'||cats(v.k).length>1)?()=>{const o={...v};put(['cat',id,{...o,hid:true}]);if($('sub').open)drawSub();toast(t('gone'),()=>put(['cat',id,o]))}:null,t('remove'));if(mine){LK=mine;lkWire()}}
 function budForm(){const b=bud(),c=cats('e'),nl=`inputmode="decimal" placeholder="${t('noLimit')}"`;form(t('budget'),grp(fld('all',t('wholeMonth'),b.all?dec(b.all):'',nl))+`<p class="note">${t('catLimits')}</p>`+grp(c.map(([k])=>fld('c_'+k,esc(cname(k)),b.c?.[k]?dec(b.c[k]):'',nl)).join('')),d=>{for(const[,v]of d)if(!isNum(v)||/[-−]/.test(v))return toast(t('needNum'));put(['set','bud',{v:{all:toC(d.get('all')),c:Object.fromEntries(c.map(([k])=>[k,toC(d.get('c_'+k))]).filter(x=>x[1]))}}]);return true})}
 
 /* ---------- settings ---------- */
@@ -522,7 +533,7 @@ const A={
  hint(v){const e=E.find(x=>x.id===v);if(!e)return;const n=$('nt');Object.assign(D,{c:e.c,f:AC[e.f]&&!AC[e.f].hid?e.f:D.f,to:e.to||D.to});if(!D.x)D.x=dec(e.a);n.value=e.n;drawEntry()},
  mature,delAcc,delClaim,key,save(){saveEntry()},again(){saveEntry(true)},delEntry(){$('entry').close();rm(D.id)},rm,claimForm,got,photo,
  pickF(v){$(v).click()},noPh(){D.p=D.pb=null;marks();$('photo').close()},async recrop(){const u=D.pb?D.pu:await getPhoto(D.p);if(u)openCrop(u,false,onPick)},cropOk(){cropOk()},whole(){cropOk(true)},rot,
- acct(v){acctForm(v)},newAcc:banks,bank(v,b){acctForm(null,v,b.dataset.k,b.dataset.c)},ownIc(){onPick=x=>icon.set(x);onPick.sq=true;$('fGal').click()},stdIc(){icon.set('')},
+ acct(v){acctForm(v)},newAcc:banks,bank(v,b){acctForm(null,v,b.dataset.k,b.dataset.c)},ownIc(){onPick=x=>icon.set(x);onPick.sq=true;$('fGal').click()},stdIc(){icon.set('')},lkPic(){onPick=x=>LK&&lkSet({im:x,em:''});onPick.sq=true;$('fGal').click()},lkStd(){lkSet({im:'',em:''})},
  cat(v,b){catForm(v,b.dataset.k||D?.t)},budget:budForm,frmDel(){$('frm').close();onDel()},stop(v){const r=RU[v];put(['ru',v,{x:1}]);toast(t('gone'),()=>put(['ru',v,r]))},
  theme(v){pref('theme',+v)},mode(v){pref('mode',v)},fs(v){pref('fs',+v)},ff(v){pref('ff',+v)},bo(v){pref('bo',+v)},
  lst(v){openSub(t(LISTS.find(x=>x[0]===v)[1]),catList(v))},who(v){$('f-w').value=v},subRep(){openSub(t('repeats'),repList)},subSync(){openSub(t('syncGit'),syncPage)},subShot(){openSub(t('shortcut'),shotPage)},subInst(){openSub(t('install'),()=>`<div class="list"><p style="padding:14px 16px;line-height:1.5">${t('installP')}</p></div>`)},

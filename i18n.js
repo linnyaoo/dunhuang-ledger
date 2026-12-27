@@ -428,6 +428,9 @@ clDel|Claim removed. The expense stays in the Ledger.|已移除報銷，支出�
 accHint|Balances change by themselves as you record. Tap an account to correct it, or swipe it right to edit or delete.|記帳後餘額會自動更新。點按帳戶可更正，向右滑可編輯或刪除。|记账后余额会自动更新。点按账户可更正，向右滑可编辑或删除。|기록하면 잔액이 자동으로 바뀝니다. 눌러서 고치거나 오른쪽으로 밀어 편집 또는 삭제하세요.|ยอดจะเปลี่ยนเองเมื่อบันทึก แตะบัญชีเพื่อแก้ไข หรือปัดขวาเพื่อแก้ไขหรือลบ
 ordP|Hold a row and drag it up or down. New entry shows the same order, and you can also hold and move the icons there.|按住一列可上下拖動排序。「新記錄」會顯示相同順序，在那裡也能按住圖示移動。|按住一行可上下拖动排序。“新记录”会显示相同顺序，在那里也能按住图标移动。|행을 길게 누른 채 위아래로 끌어 순서를 바꾸세요. 새 기록에도 같은 순서로 나타나며, 거기서도 아이콘을 길게 눌러 옮길 수 있습니다.|แตะแถวค้างไว้แล้วลากขึ้นหรือลงเพื่อเรียงลำดับ หน้ารายการใหม่จะเรียงเหมือนกัน และแตะไอคอนค้างไว้เพื่อย้ายที่นั่นได้ด้วย
 ordQ|Hold a row and drag it up or down to change the order.|按住一列可上下拖動，改變順序。|按住一行可上下拖动，改变顺序。|행을 길게 누른 채 위아래로 끌어 순서를 바꾸세요.|แตะแถวค้างไว้แล้วลากขึ้นหรือลงเพื่อเปลี่ยนลำดับ
+icPhoto|Use my photo|使用我的照片|使用我的照片|내 사진 사용|ใช้รูปของฉัน
+icEmoji|Emoji|表情符號|表情符号|이모티콘|อีโมจิ
+icEmojiP|Tap the box, switch your keyboard to emoji and choose one. Or use a photo, or an icon below.|點此欄，切換到表情符號鍵盤並選一個。也可使用照片或下方圖示。|点此栏，切换到表情符号键盘并选一个。也可使用照片或下方图标。|칸을 누르고 키보드를 이모티콘으로 바꿔 하나를 고르세요. 사진이나 아래 아이콘도 쓸 수 있습니다.|แตะช่องนี้ เปลี่ยนแป้นพิมพ์เป็นอีโมจิแล้วเลือกหนึ่งตัว หรือใช้รูปภาพ หรือไอคอนด้านล่าง
 b_cash|Cash|現金|现金|현금|เงินสด
 b_card|Credit card|信用卡|信用卡|신용카드|บัตรเครดิต
 b_loan|Loan|貸款|贷款|대출|เงินกู้
