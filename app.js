@@ -160,10 +160,10 @@ const isPic=x=>typeof x==='string'&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(x)
 const emo=s=>{s=String(s||'').slice(-60);const l=self.Intl?.Segmenter?[...new Intl.Segmenter().segment(s)].map(x=>x.segment):[s];return l.filter(x=>/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u.test(x)).pop()||''};
 /* what goes inside an icon: your photo, your emoji, or a drawn one */
 const face=c=>isPic(c.im)?`<img src="${c.im}" alt="">`:c.em&&emo(c.em)?`<span class="em">${esc(emo(c.em))}</span>`:ico(c.i);
-const chip=c=>`<span class="ic p${(c.p|0)%6}">${face(c)}</span>`;
+const chip=c=>`<span class="ic p${(c.p|0)%12}">${face(c)}</span>`;
 const logo=k=>LOGOS[k]?`<img class="web" src="https://is1-ssl.mzstatic.com/image/thumb/${LOGOS[k]}/180x180bb.jpg" alt="" decoding="sync">`:'';
 document.addEventListener('error',e=>{if(e.target.classList?.contains('web'))e.target.remove()},true);
-const badge=a=>{const b=BANKS[a.bk]||BANKS.other,x=b[1],o=CT[a.cb];if(a.ic&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(a.ic))return`<span class="bk"><img src="${a.ic}" alt=""></span>`;if(o)return`<span class="bk own p${(o.p|0)%6}">${face(o)}</span>`;
+const badge=a=>{const b=BANKS[a.bk]||BANKS.other,x=b[1],o=CT[a.cb];if(a.ic&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(a.ic))return`<span class="bk"><img src="${a.ic}" alt=""></span>`;if(o)return`<span class="bk own p${(o.p|0)%12}">${face(o)}</span>`;
  return`<span class="bk l${x.length}" style="background:${b[2]};color:${b[3]}">${x||ico(a.bk==='card'?'card':a.bk==='loan'?'home':'bank')}${logo(a.bk)}</span>`};
 function item(e,o={}){
  const L=o.left?.[e.id],sub=[o.date?fd(e.d,DMY):'',e.t==='x'?aname(e.f)+' → '+aname(e.to):aname(e.f),e.h||'',e.n?ename(e):''].filter(Boolean).join(' · ');
@@ -412,7 +412,7 @@ const icon={set:null};
 /* icon and colour for a category: your own photo or emoji wins over the drawn icons until you pick one of those */
 let LK=null;
 const lookTop=()=>`<div id="lkT">${chip(LK)}<button type="button" class="link" data-a="lkPic">${t('icPhoto')}</button>${LK.im||LK.em?`<button type="button" class="link" data-a="lkStd">${t('bankIcon')}</button>`:''}</div>`;
-const looks=v=>{LK={i:v.i,p:v.p|0,im:isPic(v.im)?v.im:'',em:emo(v.em)};return lookTop()+grp(`<label class="f"><span>${t('icEmoji')}</span><input id="lkE" value="${esc(LK.em)}" placeholder="😀" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`)+`<p class="note">${t('icEmojiP')}</p><fieldset><legend>${t('icon')}</legend><div class="pick">${PICKS.map(k=>`<label><input type="radio" name="i" value="${k}" aria-label="${k}" ${k===v.i&&!LK.im&&!LK.em?'checked':''}><span>${ico(k)}</span></label>`).join('')}</div></fieldset><fieldset><legend>${t('colour')}</legend><div class="pick">${[0,1,2,3,4,5].map(k=>`<label><input type="radio" name="p" value="${k}" aria-label="${k+1}" ${k===v.p?'checked':''}><span class="p${k}"></span></label>`).join('')}</div></fieldset>`};
+const looks=v=>{LK={i:v.i,p:v.p|0,im:isPic(v.im)?v.im:'',em:emo(v.em)};return lookTop()+grp(`<label class="f"><span>${t('icEmoji')}</span><input id="lkE" value="${esc(LK.em)}" placeholder="😀" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`)+`<p class="note">${t('icEmojiP')}</p><fieldset><legend>${t('icon')}</legend><div class="pick">${PICKS.map(k=>`<label><input type="radio" name="i" value="${k}" aria-label="${k}" ${k===v.i&&!LK.im&&!LK.em?'checked':''}><span>${ico(k)}</span></label>`).join('')}</div></fieldset><fieldset><legend>${t('colour')}</legend><div class="pick">${[...Array(12).keys()].map(k=>`<label><input type="radio" name="p" value="${k}" aria-label="${k+1}" ${k===v.p?'checked':''}><span class="p${k}"></span></label>`).join('')}</div></fieldset>`};
 function lkSet(o){Object.assign(LK,o);$('lkT').outerHTML=lookTop();$('lkE').value=LK.em;const own=LK.im||LK.em;for(const x of $('frmB').querySelectorAll('[name=i]'))x.checked=!own&&x.value===LK.i}
 const lkWire=()=>{$('frmB').onchange=e=>{const x=e.target;if(x.name==='i')lkSet({i:x.value,im:'',em:''});if(x.name==='p')lkSet({p:+x.value})};
  $('lkE').oninput=e=>{if(e.isComposing)return;const x=e.target,m=emo(x.value);lkSet(m?{em:m,im:''}:{em:''})}};

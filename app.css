@@ -77,10 +77,12 @@ section{margin-bottom:26px}
 @media(prefers-reduced-motion:reduce){.sw .tr{transition:none}}
 .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#FFF6E6;flex:none}.ic svg{width:20px;height:20px}
 .p0{background:#A8412B}.p1{background:#2B5F8F}.p2{background:#3A7D6C}.p3{background:#AD6D22}.p4{background:#6B4638}.p5{background:#4C7F88}
+/* vermilion, carmine, violet, lotus pink, indigo, moss */
+.p6{background:#C2561F}.p7{background:#7A2342}.p8{background:#6A4484}.p9{background:#B04A66}.p10{background:#1D3B66}.p11{background:#66702A}
 /* the four mineral themes use purer pigments for icons and charts */
 :root:not([data-theme="0"])[data-mode=light]{--red:#A01B12;--green:#005A44;--q0:#C4261C;--q1:#1F6FD6;--q2:#B87A00;--q3:#00906A;--q4:#9A35AE;--q5:#77707C}
 :root:not([data-theme="0"])[data-mode=dark]{--red:#F2805F;--green:#5FD0AC;--q0:#E0523F;--q1:#3F86E0;--q2:#B88422;--q3:#1E9E78;--q4:#B560C8;--q5:#8C8594}
-:root:not([data-theme="0"]) .p0{background:#C4261C}:root:not([data-theme="0"]) .p1{background:#1450B8}:root:not([data-theme="0"]) .p2{background:#007D5D}:root:not([data-theme="0"]) .p3{background:#B86A00}:root:not([data-theme="0"]) .p4{background:#7A2391}:root:not([data-theme="0"]) .p5{background:#00788F}
+:root:not([data-theme="0"]) .p0{background:#C4261C}:root:not([data-theme="0"]) .p1{background:#1450B8}:root:not([data-theme="0"]) .p2{background:#007D5D}:root:not([data-theme="0"]) .p3{background:#B86A00}:root:not([data-theme="0"]) .p4{background:#7A2391}:root:not([data-theme="0"]) .p5{background:#00788F}:root:not([data-theme="0"]) .p6{background:#C94A0C}:root:not([data-theme="0"]) .p7{background:#8F0F3A}:root:not([data-theme="0"]) .p8{background:#5A2AA0}:root:not([data-theme="0"]) .p9{background:#C2316A}:root:not([data-theme="0"]) .p10{background:#0B2F7A}:root:not([data-theme="0"]) .p11{background:#5C6E00}
 .empty{text-align:center;padding:22px 12px 8px}.empty p{color:var(--mute);max-width:32ch;margin:6px auto 18px;font-size:0.882rem}
 .go{background:var(--act);color:#fff;font-weight:var(--w6);min-height:50px;padding:0 24px;border-radius:25px}
 .del{color:var(--red);min-height:44px;padding:0 4px}
