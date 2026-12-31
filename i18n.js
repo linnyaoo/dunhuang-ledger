@@ -93,22 +93,40 @@ balNow|Balance now|目前餘額|当前余额|현재 잔액|ยอดปัจจ
 owedNow|Amount owed now|目前欠款|当前欠款|현재 갚을 금액|ยอดค้างชำระ
 ownIcon|Use my own icon|使用自己的圖示|使用自己的图标|내 아이콘 사용|ใช้ไอคอนของฉัน
 bankIcon|Use the standard icon|使用預設圖示|使用默认图标|기본 아이콘 사용|ใช้ไอคอนมาตรฐาน
-claims|Waiting for claim|待報銷|待报销|청구 대기|รอเบิกคืน
-claimsHint|Money you paid that is coming back. It is not counted as spending, and joins your assets once received.|你先墊付、之後會收回的錢。不算入支出，收到後才計入資產。|你先垫付、之后会收回的钱。不算入支出，收到后才计入资产。|먼저 내고 돌려받을 돈입니다. 지출에 포함되지 않으며, 받으면 자산에 더해집니다.|เงินที่จ่ายไปก่อนและจะได้คืน ไม่นับเป็นรายจ่าย และจะรวมในสินทรัพย์เมื่อได้รับ
-addClaim|Add claim|新增報銷|添加报销|청구 추가|เพิ่มรายการเบิก
-claim|Claim|報銷|报销|청구|เบิกคืน
-claimAmt|Amount to claim|報銷金額|报销金额|청구 금액|จำนวนที่เบิก
-claimWho|Claim from|向誰報銷|向谁报销|청구 대상|เบิกจาก
+claims|Others owe you|待收回的款項|待收回的款项|돌려받을 돈|เงินที่รอรับคืน
+claimsHint|The part others owe you is not counted as your spending. Each repayment is added to the account you choose.|別人要還的部分不算入你的支出。每次還款會加入你選的帳戶。|别人要还的部分不算入你的支出。每次还款会加入你选的账户。|돌려받을 금액은 내 지출에 포함되지 않습니다. 받은 돈은 선택한 계좌에 더해집니다.|ส่วนที่คนอื่นต้องคืนไม่นับเป็นรายจ่ายของคุณ เงินที่ได้คืนจะเข้าบัญชีที่คุณเลือก
+addClaim|Add|新增|添加|추가|เพิ่ม
+claim|I paid first|我先墊付|我先垫付|내가 먼저 결제|ฉันจ่ายไปก่อน
+claimAmt|Others owe me|別人應還金額|别人应还金额|돌려받을 금액|คนอื่นต้องคืน
+claimWho|Who owes me|誰要還我|谁要还我|갚을 사람|ใครต้องคืน
 claimWhoP|Company, insurance, friend|公司、保險、朋友|公司、保险、朋友|회사, 보험, 친구|บริษัท ประกัน เพื่อน
 fullAmt|Full amount|全額|全额|전액|เต็มจำนวน
-notClaim|Not a claim|不報銷|不报销|청구 안 함|ไม่เบิก
+notClaim|Nobody owes me for this|這筆不用還|这笔不用还|돌려받을 돈 없음|รายการนี้ไม่มีใครต้องคืน
 gotIt|Received|已收到|已收到|받음|ได้รับแล้ว
-gotTo|Received into|收款帳戶|收款账户|입금 계좌|รับเข้าบัญชี
+gotTo|Paid back into|還款存入帳戶|还款存入账户|입금 계좌|คืนเข้าบัญชี
 notGot|Mark as still waiting|改為待收|改为待收|대기로 되돌리기|เปลี่ยนเป็นยังไม่ได้รับ
-claimed|Claimed back {v}|已報銷 {v}|已报销 {v}|{v} 돌려받음|ได้คืน {v}
-claiming|Claiming {v}|報銷中 {v}|报销中 {v}|{v} 청구 중|กำลังเบิก {v}
-noClaims|Nothing waiting. Mark an expense as a claim when you add it.|沒有待報銷的項目。記帳時可標記為報銷。|没有待报销的项目。记账时可标记为报销。|대기 중인 항목이 없습니다. 지출을 추가할 때 청구로 표시하세요.|ไม่มีรายการรอ ทำเครื่องหมายเบิกคืนได้ตอนเพิ่มรายจ่าย
+claimed|Paid back in full: {v}|已全部還清 {v}|已全部还清 {v}|전액 돌려받음 {v}|ได้คืนครบ {v}
+claiming|Still owed {v}|尚欠 {v}|还欠 {v}|받을 금액 {v}|ยังค้างคืน {v}
+noClaims|Nobody owes you. When you add an expense, tap I paid first.|沒有待收回的款項。新增支出時，點按「我先墊付」。|没有待收回的款项。添加支出时，点按“我先垫付”。|돌려받을 돈이 없습니다. 지출을 추가할 때 ‘내가 먼저 결제’를 누르세요.|ไม่มีใครค้างคืนเงิน ตอนเพิ่มรายจ่าย ให้แตะ “ฉันจ่ายไปก่อน”
 over30|{n} days|{n} 天|{n} 天|{n}일|{n} วัน
+psGot|Already paid back|已還給我|已还给我|돌려받은 돈|ได้คืนแล้ว
+psNow|Amount paid back|還款金額|还款金额|돌려받은 금액|จำนวนที่ได้คืน
+psLeft|Still owed|尚欠|还欠|남은 금액|ยังค้างอยู่
+psOf|{v} of {t} back|已還 {v}／{t}|已还 {v}／{t}|{t} 중 {v} 받음|ได้คืน {v} จาก {t}
+psOwe|owed {t}|應還 {t}|应还 {t}|받을 돈 {t}|ต้องคืน {t}
+psSet|Set amount|設定金額|设置金额|금액 설정|ตั้งจำนวน
+psAdd|Record|記錄還款|记录还款|기록|บันทึก
+psT|Record repayment|記錄還款|记录还款|돌려받은 돈 기록|บันทึกเงินที่ได้คืน
+psIn|Paid back to you|收到還款|收到还款|돌려받음|ได้รับเงินคืน
+psAll|All paid back|已全部還清|已全部还清|전액 받음|ได้คืนครบแล้ว
+psMore|See all {n}|查看全部 {n} 筆|查看全部 {n} 笔|{n}건 모두 보기|ดูทั้งหมด {n} รายการ
+psBig|This is more than they owe you|還款總額超過應還金額|还款总额超过应还金额|돌려받을 금액보다 많습니다|มากกว่าจำนวนที่ต้องคืน
+hBal|Balance {v}|餘額 {v}|余额 {v}|잔액 {v}|คงเหลือ {v}
+hOwed|Owed {v}|欠款 {v}|欠款 {v}|갚을 돈 {v}|ค้างชำระ {v}
+hAdj|Balance corrected|更正餘額|更正余额|잔액 수정|แก้ไขยอดคงเหลือ
+hStart|Starting balance|初始餘額|初始余额|시작 잔액|ยอดเริ่มต้น
+hNone|No transactions in this account yet.|此帳戶還沒有交易。|此账户还没有交易。|이 계좌에는 아직 거래가 없습니다.|ยังไม่มีรายการในบัญชีนี้
+hMore|Show older|顯示更早的記錄|显示更早的记录|이전 내역 보기|ดูรายการเก่ากว่า
 week|Week|週|周|주|สัปดาห์
 month|Month|月|月|월|เดือน
 year|Year|年|年|년|ปี
@@ -225,7 +243,7 @@ needAmt|Enter an amount above zero|請輸入大於零的金額|请输入大于�
 needTwo|Choose two different accounts|請選擇兩個不同的帳戶|请选择两个不同的账户|서로 다른 계좌를 선택하세요|เลือกบัญชีที่ต่างกันสองบัญชี
 needName|Enter a name|請輸入名稱|请输入名称|이름을 입력하세요|ใส่ชื่อ
 needNum|Enter a plain number, such as 250.00|請輸入數字，例如 250.00|请输入数字，例如 250.00|250.00처럼 숫자로 입력하세요|ใส่ตัวเลข เช่น 250.00
-claimBig|The claim cannot be more than the expense|報銷金額不能超過支出|报销金额不能超过支出|청구 금액은 지출보다 클 수 없습니다|จำนวนที่เบิกต้องไม่เกินรายจ่าย
+claimBig|Others cannot owe more than the expense|應還金額不能超過支出|应还金额不能超过支出|돌려받을 금액은 지출보다 클 수 없습니다|จำนวนที่ต้องคืนต้องไม่เกินรายจ่าย
 noStore|This browser is blocking storage, so nothing can be kept.|瀏覽器封鎖了儲存功能，無法保留資料。|浏览器屏蔽了存储功能，无法保留数据。|브라우저가 저장을 차단해 데이터를 보관할 수 없습니다.|เบราว์เซอร์ปิดกั้นที่เก็บข้อมูล จึงบันทึกไม่ได้
 gone|Removed|已移除|已移除|삭제됨|ถูกลบแล้ว
 c_food|Food|餐飲|餐饮|식비|อาหาร
@@ -254,7 +272,7 @@ lists|Your lists|我的清單|我的清单|내 목록|ตัวเลือก�
 listsP|Add, rename or remove the options you choose from.|新增、改名或移除可選的項目。|添加、改名或移除可选的项目。|선택 항목을 추가하거나 이름을 바꾸고 제거할 수 있습니다.|เพิ่ม เปลี่ยนชื่อ หรือนำตัวเลือกออก
 yList|Account types|帳戶類型|账户类型|계좌 유형|ประเภทบัญชี
 pList|Account purposes|帳戶用途|账户用途|계좌 용도|วัตถุประสงค์บัญชี
-wList|Claim from|報銷對象|报销对象|청구 대상|เบิกจาก
+wList|Who owes me|還款對象|还款对象|갚을 사람|ใครต้องคืน
 bList|My own banks and wallets|自訂銀行與錢包|自定义银行与钱包|직접 추가한 은행과 지갑|ธนาคารและวอลเล็ตของฉัน
 bEmpty|Add a bank or wallet that is not in the list.|加入清單上沒有的銀行或錢包。|添加列表中没有的银行或钱包。|목록에 없는 은행이나 지갑을 추가하세요.|เพิ่มธนาคารหรือวอลเล็ตที่ไม่มีในรายการ
 newOpt|Add new option|新增選項|添加选项|새 항목 추가|เพิ่มตัวเลือก
@@ -438,8 +456,8 @@ accDel|{n} deleted|已刪除 {n}|已删除 {n}|{n} 삭제됨|ลบ {n} แล�
 accClosed|{n} deleted. Its past entries stay in the Ledger.|已刪除 {n}，過往記錄仍保留在帳本。|已删除 {n}，过往记录仍保留在账本。|{n} 삭제됨. 지난 기록은 가계부에 남습니다.|ลบ {n} แล้ว รายการเดิมยังอยู่ในหน้ารายการ
 noAcc|No account|無帳戶|无账户|계좌 없음|ไม่มีบัญชี
 noAccs|No accounts yet. Tap Add account to start.|還沒有帳戶，點「新增帳戶」開始。|还没有账户，点“添加账户”开始。|아직 계좌가 없습니다. 계좌 추가를 누르세요.|ยังไม่มีบัญชี แตะเพิ่มบัญชีเพื่อเริ่ม
-clDel|Claim removed. The expense stays in the Ledger.|已移除報銷，支出仍保留在帳本。|已移除报销，支出仍保留在账本。|청구를 삭제했습니다. 지출은 가계부에 남습니다.|ลบการเบิกแล้ว รายจ่ายยังอยู่ในหน้ารายการ
-accHint|Balances change by themselves as you record. Tap an account to correct it, or swipe it right to edit or delete.|記帳後餘額會自動更新。點按帳戶可更正，向右滑可編輯或刪除。|记账后余额会自动更新。点按账户可更正，向右滑可编辑或删除。|기록하면 잔액이 자동으로 바뀝니다. 눌러서 고치거나 오른쪽으로 밀어 편집 또는 삭제하세요.|ยอดจะเปลี่ยนเองเมื่อบันทึก แตะบัญชีเพื่อแก้ไข หรือปัดขวาเพื่อแก้ไขหรือลบ
+clDel|Removed from Others owe you. The full amount now counts as spending.|已從待收回的款項移除，全額計入支出。|已从待收回的款项移除，全额计入支出。|돌려받을 돈에서 삭제했습니다. 이제 전액이 지출로 계산됩니다.|ลบออกจากเงินที่รอรับคืนแล้ว ยอดเต็มจะนับเป็นรายจ่าย
+accHint|Balances change by themselves as you record. Tap an account to see its history, or swipe it right to edit or delete.|記帳後餘額會自動更新。點按帳戶可查看明細，向右滑可編輯或刪除。|记账后余额会自动更新。点按账户可查看明细，向右滑可编辑或删除。|기록하면 잔액이 자동으로 바뀝니다. 계좌를 누르면 내역이 보이고, 오른쪽으로 밀면 편집하거나 삭제할 수 있습니다.|ยอดเงินเปลี่ยนเองเมื่อคุณบันทึก แตะบัญชีเพื่อดูประวัติ หรือปัดไปทางขวาเพื่อแก้ไขหรือลบ
 ordP|Hold a row and drag it up or down. New entry shows the same order, and you can also hold and move the icons there.|按住一列可上下拖動排序。「新記錄」會顯示相同順序，在那裡也能按住圖示移動。|按住一行可上下拖动排序。“新记录”会显示相同顺序，在那里也能按住图标移动。|행을 길게 누른 채 위아래로 끌어 순서를 바꾸세요. 새 기록에도 같은 순서로 나타나며, 거기서도 아이콘을 길게 눌러 옮길 수 있습니다.|แตะแถวค้างไว้แล้วลากขึ้นหรือลงเพื่อเรียงลำดับ หน้ารายการใหม่จะเรียงเหมือนกัน และแตะไอคอนค้างไว้เพื่อย้ายที่นั่นได้ด้วย
 ordQ|Hold a row and drag it up or down to change the order.|按住一列可上下拖動，改變順序。|按住一行可上下拖动，改变顺序。|행을 길게 누른 채 위아래로 끌어 순서를 바꾸세요.|แตะแถวค้างไว้แล้วลากขึ้นหรือลงเพื่อเปลี่ยนลำดับ
 icPhoto|Use my photo|使用我的照片|使用我的照片|내 사진 사용|ใช้รูปของฉัน

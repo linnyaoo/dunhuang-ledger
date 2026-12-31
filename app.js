@@ -90,8 +90,10 @@ const typeOf=a=>CT[a.ty]?a.ty:a.k==='d'?(a.bk==='card'?'ycard':'yloan'):a.bk==='
 /* the order you dragged things into, saved with your records; anything newer goes last */
 const rank=(k,[id])=>{const l=DB.set['ord_'+k]?.v,i=Array.isArray(l)?l.indexOf(id):0;return i<0?1e4:i};
 const cats=k=>Object.entries(CT).filter(([,v])=>v.k===k&&!v.hid).sort((a,b)=>rank(k,a)-rank(k,b)||(a[1].o??99)-(b[1].o??99));
+/* what others paid back so far; older records had one full repayment (dn, to) */
+const pays=c=>c?.ps||(c?.dn?[{a:c.a,to:c.to,d:c.dn}]:[]),paid=c=>pays(c).reduce((s,p)=>s+p.a,0),owes=e=>e.cl?Math.max(0,e.cl.a-paid(e.cl)):0;
 function balances(){const b={},add=(k,v)=>{if(k)b[k]=(b[k]||0)+v};for(const k in AC)b[k]=AC[k].b||0;
- for(const e of E){if(e.t==='i')add(e.f,e.a);else{add(e.f,-e.a);if(e.t==='x')add(e.to,e.a)}if(e.cl?.dn)add(e.cl.to,e.cl.a)}return b}
+ for(const e of E){if(e.t==='i')add(e.f,e.a);else{add(e.f,-e.a);if(e.t==='x')add(e.to,e.a)}for(const p of pays(e.cl))add(p.to,p.a)}return b}
 const totals=()=>{const b=balances(),v=accs().map(([k])=>b[k]||0);return{b,as:v.reduce((x,y)=>x+Math.max(0,y),0),de:v.reduce((x,y)=>x+Math.max(0,-y),0)}};
 const bud=()=>DB.set.bud?.v||{};
 /* what was left of the month's budget after each expense */
@@ -170,18 +172,22 @@ const badge=a=>{const b=BANKS[a.bk]||BANKS.other,x=b[1],o=CT[a.cb];if(a.ic&&/^da
  return`<span class="bk l${x.length}" style="background:${b[2]};color:${b[3]}">${x||ico(a.bk==='card'?'card':a.bk==='loan'?'home':'bank')}${logo(a.bk)}</span>`};
 function item(e,o={}){
  const L=o.left?.[e.id],sub=[o.date?fd(e.d,DMY):'',e.t==='x'?aname(e.f)+' → '+aname(e.to):aname(e.f),e.h||'',e.n?ename(e):''].filter(Boolean).join(' · ');
- const cl=e.cl?`<em>${esc(t(e.cl.dn?'claimed':'claiming',{v:money(e.cl.a)})+(e.cl.w?', '+e.cl.w:''))}</em>`:'';
+ const cl=e.cl?`<em>${esc(t(owes(e)?'claiming':'claimed',{v:money(owes(e)||e.cl.a)})+(e.cl.w?', '+e.cl.w:''))}</em>`:'';
  return`<button class="it" data-a="edit" data-v="${esc(e.id)}">${chip(cat(e))}<span class="t"><span>${esc(e.n||ename(e))}${e.s?`<span class="tag">${t('shot')}</span>`:''}${e.p?' '+ico('cam','go2'):''}</span><span>${esc(sub)}</span>${cl}${L===undefined?'':`<em class="${L<0?'bad':''}">${t(L<0?'bOver':'bLeft',{v:money(Math.abs(L))})}</em>`}</span><span class="a ${e.t==='i'?'in':''}">${e.t==='x'?money(e.a):money(e.t==='i'?e.a:-e.a,1)}</span></button>`}
 /* swA/swD: what Edit and Delete do for this row */
 const swB=(c,a,k,i,id)=>`<button class="${c}" data-a="${a}" data-v="${esc(id)}" tabindex="-1">${ico(i)}${t(k)}</button>`;
 const swRow=(html,id,swA,swD)=>{const del=swB('rm',swD,'delete','bin',id);return`<div class="sw"><div class="tr"><div class="sl">${swB('edit',swA,'edit','pen',id)}${del}</div>${html}<div class="sr">${del}</div></div></div>`};
 const swipe=(e,o)=>swRow(item(e,o),e.id,'edit','rm');
 const days=(l,o)=>{const g={};for(const e of l)(g[e.d]??=[]).push(e);return Object.entries(g).map(([d,x])=>{const a=sum(x,'e'),i=sum(x,'i');return`<div class="day"><span><b>${d===today()?t('today'):fd(d,{weekday:'long'})}</b> ${fd(d,DM)}</span><span>${[i?t('in')+' '+money(i):'',a?t('out')+' '+money(a):''].filter(Boolean).join('  ')}</span></div><div class="list">${x.map(e=>swipe(e,o)).join('')}</div>`}).join('')};
+/* one thing you paid first: who owes, how much is back, how much is still to come */
+const cs=e=>{const g=paid(e.cl),o=owes(e);return swRow(`<div class="it owe" style="padding-right:10px"><button class="t" style="text-align:left" data-a="edit" data-v="${esc(e.id)}"><span>${esc(e.n||ename(e))}${e.cl.w?' · '+esc(e.cl.w):''}</span><span>${esc(fd(e.d,DM))} · ${o?g?t('psOf',{v:hid(g),t:hid(e.cl.a)}):t('over30',{n:Math.max(0,Math.round((day(today())-day(e.d))/864e5))}):t('psAll')+' → '+esc([...new Set(pays(e.cl).map(p=>aname(p.to)))].join(', '))}</span>${g&&o&&!P.hide?`<i class="pg"><i style="width:${g/e.cl.a*100}%"></i></i>`:''}</button><span class="a">${hid(o||e.cl.a)}</span><button class="pill" data-a="got" data-v="${esc(e.id)}">${t(o?'psAdd':'edit')}</button></div>`,e.id,'edit','delClaim')};
 const seg=(a,c,o)=>`<div class="seg">${o.map(([v,n])=>`<button data-a="${a}" data-v="${v}" aria-pressed="${String(v)===String(c)}">${n}</button>`).join('')}</div>`;
+/* the exact amount, without the currency sign, sized to fit its day */
+const ex=(c,p='')=>{money(0);const v=p+nf.formatToParts(c/100).filter(x=>/integer|decimal|fraction/.test(x.type)).map(x=>x.value).join('');return`<small style="--n:${v.length}">${v}</small>`};
 function grid(m,l,cls=''){
  const off=(day(m).getDay()-P.ws+7)%7,by={};for(const e of l){const x=by[e.d]??={o:0,i:0};x.o+=sp(e);x.i+=e.t==='i'?e.a:0}const mx=Math.max(1,...Object.values(by).map(x=>x.o));
  let h=[...Array(7)].map((_,i)=>`<span>${new Date(2024,0,7+i+P.ws).toLocaleDateString(t.loc,{weekday:t.lang==='th'||t.lang==='en'?'short':'narrow'})}</span>`).join('');
- for(let i=1;i<=dim(m);i++){const d=m+'-'+p2(i),x=by[d]||{o:0,i:0};h+=`<button data-a="${cls?'dayGo':'day'}" data-v="${d}" aria-pressed="${!cls&&d===S.d}" aria-label="${esc(fd(d,DM)+', '+t('spent')+' '+money(x.o)+', '+t('received')+' '+money(x.i))}" style="${i===1?`grid-column:${off+1};`:''}--h:${x.o>0?Math.round(8+x.o/mx*34):0}%"><span class="${d===today()?'now':''}">${i}</span><small>${x.o>0?short(x.o):x.i?'+'+short(x.i):'&nbsp;'}</small></button>`}
+ for(let i=1;i<=dim(m);i++){const d=m+'-'+p2(i),x=by[d]||{o:0,i:0};h+=`<button data-a="${cls?'dayGo':'day'}" data-v="${d}" aria-pressed="${!cls&&d===S.d}" aria-label="${esc(fd(d,DM)+', '+t('spent')+' '+money(x.o)+', '+t('received')+' '+money(x.i))}" style="${i===1?`grid-column:${off+1};`:''}--h:${x.o>0?Math.round(8+x.o/mx*34):0}%"><span class="${d===today()?'now':''}">${i}</span>${x.o>0?ex(x.o):x.i?ex(x.i,'+'):'<small>&nbsp;</small>'}</button>`}
  return`<div class="cal ${cls}">${h}</div>`}
 /* ---------- period for Stats ---------- */
 const wk=d=>addD(d,-((day(d).getDay()-P.ws+7)%7));
@@ -205,16 +211,16 @@ const V={
   if(B){const L=B-s,dl=dim(m)-new Date().getDate()+1;h+=`<section class="box"><div class="row"><h2>${t(L<0?'over':'left',{v:money(Math.abs(L))})}</h2><button class="link" data-a="budget">${t('edit')}</button></div><div class="track ${L<0?'over':''}"><i style="width:${Math.max(0,Math.min(100,s/B*100))}%"></i></div><p class="note">${t('bUsed',{p:Math.round(s/B*100),v:money(B)})}${now&&L>0?'<br>'+t('perDay',{v:money(Math.floor(L/dl))}):''}</p>`;
    h+=Object.entries(bud().c||{}).filter(([k,v])=>v>0&&CT[k]).map(([k,v])=>{const x=sum(l.filter(e=>e.c===k),'e');return`<div style="margin-top:10px"><div class="row"><span>${esc(cname(k))}</span><span class="note">${t(x>v?'over':'left',{v:money(Math.abs(v-x))})}</span></div><div class="track ${x>v?'over':''}"><i style="width:${Math.max(0,Math.min(100,x/v*100))}%"></i></div></div>`}).join('')+'</section>'}
   else h+=`<section class="box" style="padding-block:6px"><div class="row"><p>${t('noBudget')}</p><button class="link" data-a="budget">${t('setBudget')}</button></div></section>`;
+  const ow=now?E.filter(owes):[];if(ow.length)h+=`<section><div class="row"><h2>${t('claims')}</h2><b style="padding-right:16px">${hid(ow.reduce((s,e)=>s+owes(e),0))}</b></div><div class="list">${ow.slice(0,3).map(cs).join('')}${ow.length>3?`<button class="it" data-a="tab" data-v="assets"><span class="t"><span>${t('psMore',{n:ow.length})}</span></span>${ico('r','go2')}</button>`:''}</div></section>`;
   return h+(l.length?days(l,{left:runLeft(m)}):`<div class="empty"><h2>${t('emptyT',{m:mName(m)})}</h2><p>${t('emptyP')}</p><button class="go" data-a="new">${t('add')}</button></div>`)},
  assets(){
-  const{b}=totals(),row=([k,v])=>{const x=b[k]||0,o=info(k,x);return`<button class="it" data-a="acct" data-v="${esc(k)}">${badge(v)}<span class="t"><span>${esc(aname(k))}</span></span><span class="a" ${x<0?'style="color:var(--red)"':''}>${hid(v.k==='d'?-x:x)}</span>${ico('r','go2')}<span class="dt"><span>${esc([CT[v.pu]?cname(v.pu):'',cname(typeOf(v))].filter(Boolean).join(' · '))}</span>${o.s.length?`<em class="${o.bad?'bad':''}">${esc(o.s.join(' · '))}</em>`:''}${o.p>=0&&!P.hide?`<i class="pg"><i style="width:${Math.min(100,o.p)}%"></i></i>`:''}</span></button>`};
-  const sr=a=>swRow(row(a),a[0],'acct','delAcc'),cs=e=>swRow(cr(e),e.id,'edit','delClaim');
-  const as=accs().filter(a=>a[1].k!=='d'),de=accs().filter(a=>a[1].k==='d'),cl=E.filter(e=>e.cl),open=cl.filter(e=>!e.cl.dn),dn=cl.filter(e=>e.cl.dn).slice(0,5);
-  const cr=e=>`<div class="it" style="padding-right:10px"><button class="t" style="text-align:left" data-a="edit" data-v="${esc(e.id)}"><span>${esc(e.n||ename(e))}${e.cl.w?' · '+esc(e.cl.w):''}</span><span>${esc(fd(e.d,DM))} · ${e.cl.dn?t('gotIt')+' → '+esc(aname(e.cl.to)):t('over30',{n:Math.max(0,Math.round((day(today())-day(e.d))/864e5))})}</span></button><span class="a">${hid(e.cl.a)}</span><button class="pill" data-a="got" data-v="${esc(e.id)}">${e.cl.dn?t('undo'):t('gotIt')}</button></div>`;
+  const{b}=totals(),row=([k,v])=>{const x=b[k]||0,o=info(k,x);return`<button class="it" data-a="hist" data-v="${esc(k)}">${badge(v)}<span class="t"><span>${esc(aname(k))}</span></span><span class="a" ${x<0?'style="color:var(--red)"':''}>${hid(v.k==='d'?-x:x)}</span>${ico('r','go2')}<span class="dt"><span>${esc([CT[v.pu]?cname(v.pu):'',cname(typeOf(v))].filter(Boolean).join(' · '))}</span>${o.s.length?`<em class="${o.bad?'bad':''}">${esc(o.s.join(' · '))}</em>`:''}${o.p>=0&&!P.hide?`<i class="pg"><i style="width:${Math.min(100,o.p)}%"></i></i>`:''}</span></button>`};
+  const sr=a=>swRow(row(a),a[0],'acct','delAcc');
+  const as=accs().filter(a=>a[1].k!=='d'),de=accs().filter(a=>a[1].k==='d'),cl=E.filter(e=>e.cl),open=cl.filter(owes),dn=cl.filter(e=>!owes(e)).slice(0,5);
   const pt={};for(const[k,v]of as)if(CT[v.pu])pt[v.pu]=(pt[v.pu]||0)+(b[k]||0);const pl=Object.entries(pt).sort((x,y)=>y[1]-x[1]),pm=Math.max(1,...pl.map(x=>x[1]));
   const pur=pl.length?`<section class="box" style="padding-top:14px"><h2>${t('byPurpose')}</h2>${pl.map(([k,v])=>`<div class="rk"><span>${chip(CT[k])}<span class="g"><span><span>${esc(cname(k))}</span><b>${hid(v)}</b></span>${P.hide?'':`<span class="track"><i style="width:${Math.max(0,v/pm*100)}%"></i></span>`}</span></span></div>`).join('')}</section>`:'';
   return alerts(b,'mat')+`<section><div class="row"><h2>${t('assets')}</h2><button class="link" data-a="newAcc" data-v="a">${t('addAccount')}</button></div><div class="list" style="margin-bottom:10px">${as.map(sr).join('')||`<p class="note" style="padding:14px 16px">${t('noAccs')}</p>`}</div><p class="note" style="padding:0 16px">${t('accHint')}</p></section>${pur}
-  <section><div class="row"><h2>${t('claims')}</h2><button class="link" data-a="newClaim">${t('addClaim')}</button></div><div class="list" style="margin-bottom:10px">${open.length?`<div class="it"><span class="t"><b>${t('claims')}</b></span><b class="a">${hid(open.reduce((s,e)=>s+e.cl.a,0))}</b></div>`:''}${open.map(cs).join('')||`<p class="note" style="padding:14px 16px">${t('noClaims')}</p>`}${dn.map(cs).join('')}</div><p class="note" style="padding:0 16px">${t('claimsHint')}</p></section>
+  <section><div class="row"><h2>${t('claims')}</h2><button class="link" data-a="newClaim">${t('addClaim')}</button></div><div class="list" style="margin-bottom:10px">${open.length?`<div class="it"><span class="t"><b>${t('claims')}</b></span><b class="a">${hid(open.reduce((s,e)=>s+owes(e),0))}</b></div>`:''}${open.map(cs).join('')||`<p class="note" style="padding:14px 16px">${t('noClaims')}</p>`}${dn.map(cs).join('')}</div><p class="note" style="padding:0 16px">${t('claimsHint')}</p></section>
   <section><div class="row"><h2>${t('debts')}</h2><button class="link" data-a="newAcc" data-v="d">${t('addAccount')}</button></div><div class="list">${de.map(sr).join('')||`<p class="note" style="padding:14px 16px">${sym()} 0.00</p>`}</div></section>`},
  calendar(){const l=inM(M()),s=l.filter(e=>e.d===S.d);return grid(M(),l)+(s.length?days(s,{left:runLeft(M())}):`<div class="day"><span><b>${S.d===today()?t('today'):fd(S.d,{weekday:'long'})}</b> ${fd(S.d,DM)}</span></div><p class="note" style="padding:0 16px">${t('nothingDay')}</p>`)+`<button class="link" style="padding:0 16px" data-a="newOn">${t('addDay')}</button>`},
  stats(){
@@ -267,19 +273,19 @@ function drawEntry(){
  $('eDel').hidden=!D.id;$('eT').textContent=t(D.id?'editEntry':'newEntry');
  const x=D.t==='x',cs=cats(D.t);if(!x&&CT[D.c]?.hid)cs.push([D.c,CT[D.c]]);
  $('cats').innerHTML=x?`<div class="list"><label class="f"><span>${t('from')}</span><select id="tf">${acOpts(D.f)}</select></label><label class="f"><span>${t('to')}</span><select id="tt">${acOpts(D.to)}</select></label></div>`:cs.map(([k,c])=>`<button data-a="pick" data-v="${esc(k)}" aria-pressed="${k===D.c}">${chip(c)}${esc(cname(k))}</button>`).join('')+`<button data-a="cat"><span class="ic" style="background:var(--fill);color:var(--ink)">${ico('plus')}</span>${t('new')}</button>`;
- $('ac').innerHTML=acOpts(D.f);$('ac').hidden=x;$('bC').hidden=D.t!=='e';marks();amount();hints();
+ $('ac').innerHTML=acOpts(D.f);$('ac').hidden=x;$('owe').hidden=D.t!=='e';marks();amount();
 }
+function owe(){const c=D.cl,x=Math.max(0,calc(D.x)),a=c?c.a??x:0,g=paid(c&&{...c,a});$('owe').innerHTML=ico('claim')+`<span>${t('claim')}</span><b>${c?esc((c.w?c.w+' · ':'')+(g?a>g?t('claiming',{v:money(a-g)}):t('psAll'):t('psOwe',{t:money(a)}))):t('psSet')}</b>`+ico('r','go2');$('owe').classList.toggle('on',!!c)}
 function marks(){
- $('bC').innerHTML=ico('claim');$('bC').classList.toggle('on',!!D.cl);$('bR').firstElementChild.innerHTML=ico('loop');$('bR').classList.toggle('on',!!$('rp').value);
+ owe();$('bR').firstElementChild.innerHTML=ico('loop');$('bR').classList.toggle('on',!!$('rp').value);
  $('bP').innerHTML=ico('cam');$('bP').classList.toggle('on',!!(D.p||D.pb));const d=D;if(D.pb)$('bP').innerHTML=`<img src="${D.pu}" alt="">`;else if(D.p)getPhoto(D.p).then(u=>{if(u&&D===d&&!D.pb)$('bP').innerHTML=`<img src="${u}" alt="">`});
 }
-function amount(){const s=/\d[+−]/.test(D.x);$('amt').innerHTML=(s?`<small>${esc(D.x)}</small>`:'')+`<span>${s||!D.x?money(calc(D.x)):esc(sym()+(/[A-Z]$/.test(sym())?' ':'')+D.x)}</span>`;left()}
+function amount(){const s=/\d[+−]/.test(D.x);$('amt').innerHTML=(s?`<small>${esc(D.x)}</small>`:'')+`<span>${s||!D.x?money(calc(D.x)):esc(sym()+(/[A-Z]$/.test(sym())?' ':'')+D.x)}</span>`;left();owe()}
 function left(){
  const B=bud().all,a=Math.max(0,calc(D.x)),m=$('dt').value.slice(0,7)||today().slice(0,7);let s='',bad=false;
  if(B&&D.t==='e'){const c=D.cl?Math.min(D.cl.a??a,a):0,L=B-sum(inM(m).filter(e=>e.id!==D.id),'e')-(a-c);bad=L<0;s=t(bad?'bAfterOver':'bAfter',{v:money(Math.abs(L))})}
  $('left').textContent=s;$('left').classList.toggle('bad',bad);
 }
-function hints(){const seen=new Set,h=[];if(!D.id)for(const e of E){if(e.t!==D.t||!e.n||seen.has(e.n))continue;seen.add(e.n);h.push(e);if(h.length>5)break}$('hint').hidden=!h.length;$('hint').innerHTML=h.map(e=>`<button data-a="hint" data-v="${esc(e.id)}">${esc(e.n)} ${money(e.a)}</button>`).join('')}
 function key(k){
  if(k==='del')D.x=D.x.slice(0,-1);else if(k==='+'||k==='−'){if(!D.x)return;D.x=D.x.replace(/[+−.]$/,'')+k}
  else{const n=D.x.split(/[+−]/).pop();if(k==='.'&&n.includes('.')||/\.\d\d$/.test(n)||k!=='.'&&!n.includes('.')&&n.length>8)return;if(n==='0'&&k!=='.')D.x=D.x.slice(0,-1);D.x+=k==='.'&&!n?'0.':k}
@@ -289,7 +295,7 @@ function saveEntry(again){
  const a=calc(D.x);if(a<=0)return toast(t('needAmt'));if(D.t==='x'&&(!D.to||!D.f||D.f===D.to))return toast(t('needTwo'));
  const old=D.id?DB.e[D.id]:null,d=D.d||today(),h=D.h||(D.d?$('dt').value.slice(11,16):nowH())||'12:00';
  const v={t:D.t,a,c:D.t==='x'?null:D.c,f:D.f||null,to:D.t==='x'?D.to:null,n:$('nt').value.trim(),d,h,at:old?.at||Date.now()},id=D.id||nid(),ops=[];
- if(D.t==='e'&&D.cl){const c=D.cl.a??a;if(c>a)return toast(t('claimBig'));v.cl={...D.cl,a:c,w:D.cl.w||'',fl:D.cl.a==null||undefined};if(!v.cl.fl)delete v.cl.fl}
+ if(D.t==='e'&&D.cl){const c=D.cl.a??a;if(c>a)return toast(t('claimBig'));if(paid({...D.cl,a:c})>c)return toast(t('psBig'));v.cl={...D.cl,a:c,w:D.cl.w||'',fl:D.cl.a==null||undefined};if(!v.cl.fl)delete v.cl.fl}
  if(old?.r)v.r=old.r;if(old?.auto)v.auto=1;
  if(D.pb){v.p=nid();keepPhoto(v.p,D.pb)}else if(D.p)v.p=D.p;
  const f=$('rp').value;if(f&&!D.id){const r=nid(),dd=+d.slice(8);v.r=r;ops.push(['ru',r,{f,dd,next:step(d,f,dd),v:{t:v.t,a,c:v.c,f:v.f,to:v.to,n:v.n,h}}])}
@@ -300,10 +306,43 @@ function saveEntry(again){
  toast(t('saved',{n:ename(v),v:money(a)})+(B&&v.t==='e'?' · '+t(L<0?'bOver':'bLeft',{v:money(Math.abs(L))}):''));if(again)openEntry(again0);
 }
 function rm(id){const o=DB.e[id];if(!o||o.x)return;put(['e',id,{x:1,d:o.d}]);toast(t('deleted'),()=>put(['e',id,o]))}
+let PS=[],psId=null;
+const psList=()=>PS.map((p,i)=>`<div class="f"><span>${esc(fd(p.d,DM)+' · '+aname(p.to))}</span><b>${hid(p.a)}</b><button type="button" class="x" data-a="psRm" data-v="${i}" aria-label="${t('delete')}">${ico('bin')}</button></div>`).join('');
+const psSum=()=>PS.reduce((s,p)=>s+p.a,0);
+/* the part both forms share: what came back already, and one more payment */
+const psHtml=(f,v)=>`<div class="list" id="psL" ${PS.length?'':'hidden'}>${psList()}</div>`+grp(fld('pa',t('psNow'),v?dec(v):'','inputmode="decimal" placeholder="0.00"')+`<label class="f"><span>${t('gotTo')}</span><select name="pt">${acOpts(AC[f]&&!AC[f].hid?f:defAcc())}</select></label>`+fld('pd',t('matDate'),today(),'type="date"'));
+/* adds the new payment to the list; false when something is wrong */
+function psRead(d,max){const s=d.get('pa').trim();if(!isNum(s)||/[-−]/.test(s))return toast(t('needNum')),false;const a=toC(s||'0'),dt=validD(d.get('pd'))?d.get('pd'):today(),l=[...PS];
+ if(a>0){if(!AC[d.get('pt')])return toast(t('rtPick')),false;l.push({a,to:d.get('pt'),d:dt,h:dt===today()?nowH():'12:00',at:Date.now()})}
+ if(max&&l.reduce((s,p)=>s+p.a,0)>max)return toast(t('psBig')),false;return l}
 function claimForm(){
- const c=D.cl;form(t('claim'),grp(fld('a',t('claimAmt'),c&&c.a!=null&&!c.fl?dec(c.a):'',`inputmode="decimal" placeholder="${t('fullAmt')}"`)+fld('w',t('claimWho'),c?.w||'',`maxlength="40" placeholder="${t('claimWhoP')}"`))+`<div class="whos">${cats('w').map(([k])=>`<button type="button" class="pill" data-a="who" data-v="${esc(cname(k))}">${esc(cname(k))}</button>`).join('')}</div><p class="note">${t('claimsHint')}</p>`,d=>{const s=d.get('a').trim();if(!isNum(s))return toast(t('needNum'));const a=s?toC(s):null;if(a!==null&&a<=0)return toast(t('needAmt'));D.cl={a,w:d.get('w').trim(),...(c?.dn?{dn:c.dn,to:c.to}:{})};marks();left();return true},c?()=>{D.cl=null;marks();left()}:null,t('notClaim'))}
-function got(id){const e=DB.e[id];if(!e?.cl)return;if(e.cl.dn){const{dn,to,...c}=e.cl;return put(['e',id,{...e,cl:c}])}
- form(t('gotIt'),grp(`<label class="f"><span>${t('gotTo')}</span><select name="to">${acOpts(e.f)}</select></label>`+fld('dn',t('dateTime').split(/ and |和|와 |และ/)[0],today(),'type="date"')),d=>{put(['e',id,{...DB.e[id],cl:{...e.cl,to:d.get('to'),dn:validD(d.get('dn'))?d.get('dn'):today()}}]);toast(t('claimed',{v:money(e.cl.a)}));return true})}
+ const c=D.cl;PS=[...pays(c)];
+ form(t('claim'),grp(fld('a',t('claimAmt'),c&&c.a!=null&&!c.fl?dec(c.a):'',`inputmode="decimal" placeholder="${calc(D.x)>0?dec(calc(D.x)):t('fullAmt')}"`)+fld('w',t('claimWho'),c?.w||'',`maxlength="40" placeholder="${t('claimWhoP')}"`))+`<div class="whos">${cats('w').map(([k])=>`<button type="button" class="pill" data-a="who" data-v="${esc(cname(k))}">${esc(cname(k))}</button>`).join('')}</div><h2 class="sh">${t('psGot')}</h2>${psHtml(D.f)}<p class="note">${t('claimsHint')}</p>`,d=>{
+  const s=d.get('a').trim(),x=calc(D.x);if(!isNum(s))return toast(t('needNum'));const a=s?toC(s):null;if(a!==null&&a<=0)return toast(t('needAmt'));if(x>0&&a>x)return toast(t('claimBig'));
+  const ps=psRead(d,a??Math.max(0,x));if(!ps)return;D.cl={a,w:d.get('w').trim(),...(ps.length?{ps}:{})};marks();left();return true},c?()=>{D.cl=null;marks();left()}:null,t('notClaim'))}
+function got(id){
+ const e=DB.e[id];if(!e?.cl)return;PS=[...pays(e.cl)];psId=id;const o=owes(e);
+ form(t('psT'),grp(`<div class="f"><span>${t('claimAmt')}</span><b>${hid(e.cl.a)}</b></div><div class="f"><span>${t('psLeft')}</span><b id="psO">${hid(o)}</b></div>`)+psHtml(pays(e.cl).at(-1)?.to||e.f,o),d=>{
+  const ps=psRead(d,e.cl.a);if(!ps)return;const{dn,to,ps:_,...c}=e.cl;put(['e',id,{...DB.e[id],cl:{...c,...(ps.length?{ps}:{})}}]);const l=Math.max(0,e.cl.a-ps.reduce((s,p)=>s+p.a,0));toast(l?t('claiming',{v:money(l)}):t('claimed',{v:money(e.cl.a)}),()=>put(['e',id,e]));return true})}
+function psRm(i){PS.splice(+i,1);$('psL').innerHTML=psList();$('psL').hidden=!PS.length;if($('psO')){const e=E.find(x=>x.id===psId);if(e)$('psO').textContent=hid(Math.max(0,e.cl.a-psSum()))}}
+
+/* ---------- account history: everything in and out, with the balance after each ---------- */
+let HN=100;
+function moves(k){
+ const l=[],a=AC[k],add=(v,e,o)=>l.push({v,d:e.d,h:e.h||'12:00',at:e.at||0,...o});
+ for(const e of E){if(e.f===k)add(e.t==='i'?e.a:-e.a,e,{e});if(e.t==='x'&&e.to===k)add(e.a,e,{e});for(const p of pays(e.cl))if(p.to===k)add(p.a,p,{e,p})}
+ let b=a.b||0;for(const j of a.adj||[]){b-=j.a;add(j.a,j,{j})}
+ l.sort((x,y)=>(x.d+x.h).localeCompare(y.d+y.h)||x.at-y.at);const b0=b;for(const m of l)m.b=b+=m.v;return{l:l.reverse(),b0,b}}
+function hist(k){HN=100;openSub(aname(k),()=>{
+ const a=AC[k];if(!a)return'';const{l,b0,b}=moves(k),s=a.k==='d'?-1:1,bal=v=>t(s<0?'hOwed':'hBal',{v:hid(v*s||0)}),sg=v=>P.hide?hid(v):money(v,1);
+ let h=`<div class="hb">${badge(a)}<span>${t(s<0?'owedNow':'balNow')}</span><b>${hid(b*s||0)}</b><button class="pill" data-a="acct" data-v="${esc(k)}">${t('editAccount')}</button></div>`,g={};
+ for(const m of l)(g[m.d.slice(0,7)]??=[0,0])[m.v>0?0:1]+=m.v;
+ let last='',open=0;for(const m of l.slice(0,HN)){const mo=m.d.slice(0,7);if(mo!==last){h+=(open?'</div>':'')+`<div class="day"><span><b>${esc(mName(mo))}</b></span><span>${[g[mo][0]?t('in')+' '+hid(g[mo][0]):'',g[mo][1]?t('out')+' '+hid(-g[mo][1]):''].filter(Boolean).join('  ')}</span></div><div class="list">`;last=mo;open=1}
+  const e=m.e,n=m.j?t('hAdj'):m.p?t('psIn'):e.n||ename(e),sub=[fd(m.d,DM),m.h,m.p?[e.cl.w,e.n||ename(e)].filter(Boolean).join(', '):e?.t==='x'?aname(e.f)+' → '+aname(e.to):e?.n?ename(e):''].filter(Boolean).join(' · ');
+  h+=`<${m.j?'div':'button'} class="it" ${m.j?'':`data-a="edit" data-v="${esc(e.id)}"`}>${m.j?`<span class="ic" style="background:var(--fill);color:var(--ink)">${ico('pen')}</span>`:chip(m.p?{i:'back',p:2}:cat(e))}<span class="t"><span>${esc(n)}</span><span>${esc(sub)}</span></span><span class="a ${m.v>0?'in':''}">${sg(m.v)}<small>${bal(m.b)}</small></span></${m.j?'div':'button'}>`}
+ if(open)h+='</div>';else h+=`<p class="note" style="padding:6px 16px 14px">${t('hNone')}</p>`;
+ if(l.length>HN)return h+`<button class="wide b" data-a="histMore">${t('hMore')}</button>`;
+ return h+`<div class="list"><div class="it"><span class="t"><span>${t('hStart')}</span></span><span class="a">${hid(b0*s||0)}</span></div></div>`})}
 
 /* ---------- photo and crop ---------- */
 let onPick=null,CR=null;
@@ -407,7 +446,7 @@ function mature(k){
  $('frmB').onchange=e=>{if(e.target.name==='to')$('f-mn').closest('.f').hidden=!!e.target.value}}
 function banks(k){const ids=k==='d'?['card','spl','loan','ptptn','maybank','cimb','pbb','rhb','hlb','other']:Object.keys(BANKS).filter(b=>!DEBTS.includes(b));openSub(t('chooseBank'),()=>`<div class="banks">${ids.map(b=>`<button data-a="bank" data-v="${b}" data-k="${k}">${badge({bk:b})}${esc(bname(b))}</button>`).join('')}${cats('b').map(([i,c])=>`<button data-a="bank" data-v="other" data-k="${k}" data-c="${esc(i)}">${badge({cb:i})}${esc(cname(i))}</button>`).join('')}<button data-a="cat" data-k="b"><span class="bk own" style="background:var(--fill);color:var(--ink)">${ico('plus')}</span>${t('newOpt')}</button></div>`)}
 /* any account can go, even the last. One with entries is only hidden, so those entries keep its name. */
-function delAcc(id){const{u,...o}=AC[id]||{};if(!o.bk)return;const n=aname(id),used=E.some(e=>e.f===id||e.to===id||e.cl?.to===id)||Object.values(RU).some(r=>r.v?.f===id||r.v?.to===id);
+function delAcc(id){const{u,...o}=AC[id]||{};if(!o.bk)return;const n=aname(id),used=E.some(e=>e.f===id||e.to===id||pays(e.cl).some(p=>p.to===id))||Object.values(RU).some(r=>r.v?.f===id||r.v?.to===id);
  put(['ac',id,used?{...o,hid:true}:{x:1}]);toast(t(used?'accClosed':'accDel',{n}),()=>put(['ac',id,o]))}
 function delClaim(id){const e=DB.e[id];if(!e?.cl)return;const{cl,...v}=e;put(['e',id,v]);toast(t('clDel'),()=>put(['e',id,e]))}
 function acctForm(id,bk,k,cb){
@@ -420,8 +459,8 @@ function acctForm(id,bk,k,cb){
   +`<label class="f"><span>${t('purpose')}</span><select name="pu"><option value="">${t('noPurpose')}</option>${list('p',v.pu)}</select></label>`
   +fld('b',t(debt?'owedNow':'balNow'),id?dec(debt?-bal:bal):'','inputmode="decimal" placeholder="0.00"'))+`<div id="pf">${pfHtml(modeOf(ty0,v.pu),had,id)}</div><p class="note">${t('accHint')} ${t('addInSet')}</p>`,d=>{
   const n=d.get('n').trim(),s=d.get('b').trim();if(!n)return toast(t('needName'));if(!isNum(s))return toast(t('needNum'));const ty=d.get('ty'),pu=d.get('pu'),kd=CT[ty]?.g||'a',pm=modeOf(ty,pu),pi=pfRead(pm,d);if(typeof pi==='string')return toast(t(pi));const w=kd==='d'?-toC(s):toC(s),now=id?balances()[id]:0;
-  put(['ac',id||nid(),{bk:v.bk,k:kd,ty,...(pu?{pu}:{}),...(Object.keys(pi).length?{pi}:{}),...(v.cb?{cb:v.cb}:{}),b:(v.b||0)+w-now,o:v.o??Date.now(),...(n!==bname(v.bk)?{n}:{}),...(ic?{ic}:{})}]);if($('sub').open)$('sub').close();return true},
-  id?()=>delAcc(id):null);
+  put(['ac',id||nid(),{bk:v.bk,k:kd,ty,...(pu?{pu}:{}),...(Object.keys(pi).length?{pi}:{}),...(v.cb?{cb:v.cb}:{}),b:(v.b||0)+w-now,...(()=>{const j=[...(v.adj||[])];if(id&&w!==now)j.push({a:w-now,d:today(),h:nowH(),at:Date.now()});return j.length?{adj:j}:{}})(),o:v.o??Date.now(),...(n!==bname(v.bk)?{n}:{}),...(ic?{ic}:{})}]);if(!id&&$('sub').open)$('sub').close();return true},
+  id?()=>{if($('sub').open)$('sub').close();delAcc(id)}:null);
  /* the details follow the type and purpose; what was typed stays if you switch back */
  const est=()=>{const F=new FormData($('frmB')),m=modeOf(F.get('ty'),F.get('pu')),p=pfRead(m,F),e=$('pfN');if(m!=='fd'||!e||typeof p==='string')return;const q=gain({...p,fi:null},toC(F.get('b')||''));$('f-fi').placeholder=q?dec(q):'0.00'};
  $('frmB').onchange=e=>{const n=e.target.name,F=new FormData($('frmB'));if(n==='ty')$('f-b').previousElementSibling.textContent=t(CT[e.target.value]?.g==='d'?'owedNow':'balNow');
@@ -510,13 +549,13 @@ async function conn(){
 /* ---------- import and export ---------- */
 async function give(name,text,type){const f=new File([text],name,{type});try{if(/iP(hone|ad|od)/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 const TY={e:'Expense',i:'Income',x:'Transfer'},enC=id=>CT[id]?.n||DICT['c_'+id]?.[0]||'Other',enA=id=>{const a=AC[id]||DB.ac[id];return a?a.n||BANKS[a.bk]?.[0]||'Other':''};
-function csvOut(){const c=s=>{s=String(s??'');if(/^[=+\-@\t]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};give(`ledger-${today()}.csv`,'\ufeff'+['Date,Time,Type,Category,Amount,Account,To account,Note,Claim,Claim from,Claim received',...E.map(e=>[e.d,e.h||'',TY[e.t],c(e.t==='x'?'Transfer':enC(e.c)),(e.a/100).toFixed(2),c(enA(e.f)),c(e.to?enA(e.to):''),c(e.n),e.cl?(e.cl.a/100).toFixed(2):'',c(e.cl?.w),e.cl?.dn||''].join(','))].join('\r\n'),'text/csv')}
+function csvOut(){const c=s=>{s=String(s??'');if(/^[=+\-@\t]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};give(`ledger-${today()}.csv`,'\ufeff'+['Date,Time,Type,Category,Amount,Account,To account,Note,Claim,Claim from,Claim received,Claim payments',...E.map(e=>[e.d,e.h||'',TY[e.t],c(e.t==='x'?'Transfer':enC(e.c)),(e.a/100).toFixed(2),c(enA(e.f)),c(e.to?enA(e.to):''),c(e.n),e.cl?(e.cl.a/100).toFixed(2):'',c(e.cl?.w),e.cl&&!owes(e)?pays(e.cl).map(p=>p.d).sort().pop()||'':'',c(pays(e.cl).map(p=>[p.d,(p.a/100).toFixed(2),enA(p.to).replace(/;/g,' ')].join(' ')).join('; '))].join(','))].join('\r\n'),'text/csv')}
 function parseCSV(s){const o=[];let r=[],f='',q=false;s=s.replace(/^\ufeff/,'');for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;r.push(f);o.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);o.push(r)}return o.filter(r=>r.some(Boolean))}
 function csvIn(s){
  const[h,...rows]=parseCSV(s),ix=n=>h.findIndex(x=>x.trim().toLowerCase()===n),g=(r,n)=>{const i=ix(n);return i<0?'':(r[i]||'').trim().replace(/^'(?=[=+\-@])/,'')};if(ix('date')<0||ix('amount')<0)throw 0;
  const ops=[],na={},acc=n=>{if(!n)return defAcc();const x=n.toLowerCase(),k=Object.keys(AC).find(k=>[enA(k),aname(k)].some(y=>y.toLowerCase()===x));if(k)return k;if(na[x])return na[x];const id=nid();const b=Object.keys(BANKS).find(b=>BANKS[b][0].toLowerCase()===x||BANKS[b][4]?.test(n))||(x==='bank'?'other':'other');ops.push(['ac',id,{bk:b,k:DEBTS.includes(b)?'d':'a',b:0,o:Date.now()+ops.length,n}]);return na[x]=id};
  let n=0;rows.forEach((r,i)=>{const d=g(r,'date'),a=Math.abs(toC(g(r,'amount')));if(!validD(d)||!a)return;const T=g(r,'type').toLowerCase(),ty=T.startsWith('inc')?'i':T.startsWith('tra')?'x':'e',cn=g(r,'category').toLowerCase(),c=ty==='x'?null:Object.keys(CT).find(k=>CT[k].k===ty&&[CT[k].n,...(DICT['c_'+k]||[])].some(y=>y?.toLowerCase()===cn))||(ty==='i'?'oin':'oth'),ca=toC(g(r,'claim'));
-  const v={t:ty,a,c,f:acc(g(r,'account')),to:ty==='x'?acc(g(r,'to account')):null,n:g(r,'note').slice(0,120),d,h:/^\d\d:\d\d$/.test(g(r,'time'))?g(r,'time'):'12:00',at:i};if(ca&&ty==='e'){v.cl={a:Math.min(a,ca),w:g(r,'claim from')};if(validD(g(r,'claim received'))){v.cl.dn=g(r,'claim received');v.cl.to=v.f}}
+  const v={t:ty,a,c,f:acc(g(r,'account')),to:ty==='x'?acc(g(r,'to account')):null,n:g(r,'note').slice(0,120),d,h:/^\d\d:\d\d$/.test(g(r,'time'))?g(r,'time'):'12:00',at:i};if(ca&&ty==='e'){v.cl={a:Math.min(a,ca),w:g(r,'claim from')};const ps=g(r,'claim payments').split(';').map(x=>/^\s*(\d{4}-\d\d-\d\d) ([\d.]+) (.+?)\s*$/.exec(x)).filter(m=>m&&validD(m[1])&&toC(m[2])>0).map(m=>({a:toC(m[2]),to:acc(m[3]),d:m[1],h:'12:00',at:i}));if(ps.length&&ps.reduce((s,p)=>s+p.a,0)<=v.cl.a)v.cl.ps=ps;else if(validD(g(r,'claim received'))){v.cl.dn=g(r,'claim received');v.cl.to=v.f}}
   const id='c'+Store.hash(r.join('|')+rows.slice(0,i).filter(q=>q.join('|')===r.join('|')).length);if(!DB.e[id]||DB.e[id].x){ops.push(['e',id,v]);n++}});
  if(ops.length)put(...ops);toast(t('imported',{n}));
 }
@@ -550,8 +589,7 @@ const A={
  edit(v){const e=E.find(x=>x.id===v);if(e)openEntry({...e,to:e.to||undefined,x:dec(e.a),h:e.h||'12:00',cl:e.cl?{...e.cl,a:e.cl.fl?null:e.cl.a}:null})},
  allOk(){put(...E.filter(e=>e.s).map(e=>{const{s,...v}=bare(e);return['e',e.id,v]}))},fixShot(k){const v=DB.inb[k];openEntry({d:v.d,h:v.h,inb:k});toast(v.tx.replace(/\s+/g,' ').slice(0,140))},dropShot(k){const o=DB.inb[k];put(['inb',k,{x:1}]);toast(t('deleted'),()=>put(['inb',k,o]))},
  type(v){D.t=v;if(v!=='x'&&CT[D.c]?.k!==v)D.c=cats(v)[0]?.[0];drawEntry()},pick(v){D.c=v;for(const b of $('cats').querySelectorAll('[data-a=pick]'))b.setAttribute('aria-pressed',b.dataset.v===v)},
- hint(v){const e=E.find(x=>x.id===v);if(!e)return;const n=$('nt');Object.assign(D,{c:e.c,f:AC[e.f]&&!AC[e.f].hid?e.f:D.f,to:e.to||D.to});if(!D.x)D.x=dec(e.a);n.value=e.n;drawEntry()},
- askFd,askYes,askNo(){$('ask').close()},askRen(){const k=askK;$('ask').close();mature(k)},delAcc,delClaim,key,save(){saveEntry()},again(){saveEntry(true)},delEntry(){$('entry').close();rm(D.id)},rm,claimForm,got,photo,
+ hist,histMore(){HN+=100;drawSub()},psRm,askFd,askYes,askNo(){$('ask').close()},askRen(){const k=askK;$('ask').close();mature(k)},delAcc,delClaim,key,save(){saveEntry()},again(){saveEntry(true)},delEntry(){$('entry').close();rm(D.id)},rm,claimForm,got,photo,
  pickF(v){$(v).click()},noPh(){D.p=D.pb=null;marks();$('photo').close()},async recrop(){const u=D.pb?D.pu:await getPhoto(D.p);if(u)openCrop(u,false,onPick)},cropOk(){cropOk()},whole(){cropOk(true)},rot,
  acct(v){acctForm(v)},newAcc:banks,bank(v,b){acctForm(null,v,b.dataset.k,b.dataset.c)},ownIc(){onPick=x=>icon.set(x);onPick.sq=true;$('fGal').click()},stdIc(){icon.set('')},lkPic(){onPick=x=>LK&&lkSet({im:x,em:''});onPick.sq=true;$('fGal').click()},lkStd(){lkSet({im:'',em:''})},
  cat(v,b){catForm(v,b.dataset.k||D?.t)},budget:budForm,frmDel(){$('frm').close();onDel()},stop(v){const r=RU[v];put(['ru',v,{x:1}]);toast(t('gone'),()=>put(['ru',v,r]))},
