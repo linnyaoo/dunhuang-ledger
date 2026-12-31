@@ -349,3 +349,6 @@ dialog::backdrop{background:#17100d47}
 .sh{font-size:1rem;padding:4px 16px 8px}#frmB .f>b{margin-left:auto}#psL{margin-bottom:10px}#psL[hidden]{display:none}
 .nrow{flex-wrap:wrap}.nrow #nt{min-width:0}#owe{margin:0;flex:0 0 100%}#owe[hidden]{display:none}.it.owe .t span,.it.owe .t span+span{white-space:normal;overflow-wrap:anywhere}@media(max-height:700px){#owe{flex:0 0 44px;order:1;min-height:42px;padding:0;justify-content:center}.nrow .ib{order:2}#owe>:not(svg:first-child){display:none}#owe.on{background:var(--act);color:#fff}}
 #subB .it .t span+span{white-space:normal}
+/* people who owe a share */
+.pp{gap:8px;padding-right:4px}.pp input{min-width:0}.pp [name=pn]{flex:1.5;text-align:left;color:var(--ink)}.pp [name=px]{flex:1}.pp .x{flex:none}#frmB .f>span>small,#psL .f>span>*{display:block}#frmB .f small{color:var(--mute);font-size:.8rem}#psL b{font-weight:var(--w5)}.whos .pill.on{color:var(--blue)}#ppE[hidden],#pwF[hidden],#ppS[hidden]{display:none}
+.hm{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 8px}.hm .x:disabled{opacity:.25}.mu{color:var(--mute)}.hb{padding-bottom:16px}

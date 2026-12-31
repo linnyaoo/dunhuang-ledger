@@ -97,7 +97,7 @@ claims|Others owe you|待收回的款項|待收回的款项|돌려받을 돈|เ
 claimsHint|The part others owe you is not counted as your spending. Each repayment is added to the account you choose.|別人要還的部分不算入你的支出。每次還款會加入你選的帳戶。|别人要还的部分不算入你的支出。每次还款会加入你选的账户。|돌려받을 금액은 내 지출에 포함되지 않습니다. 받은 돈은 선택한 계좌에 더해집니다.|ส่วนที่คนอื่นต้องคืนไม่นับเป็นรายจ่ายของคุณ เงินที่ได้คืนจะเข้าบัญชีที่คุณเลือก
 addClaim|Add|新增|添加|추가|เพิ่ม
 claim|I paid first|我先墊付|我先垫付|내가 먼저 결제|ฉันจ่ายไปก่อน
-claimAmt|Others owe me|別人應還金額|别人应还金额|돌려받을 금액|คนอื่นต้องคืน
+claimAmt|Total owed to me|應還總額|应还总额|돌려받을 총액|ยอดที่ต้องคืนทั้งหมด
 claimWho|Who owes me|誰要還我|谁要还我|갚을 사람|ใครต้องคืน
 claimWhoP|Company, insurance, friend|公司、保險、朋友|公司、保险、朋友|회사, 보험, 친구|บริษัท ประกัน เพื่อน
 fullAmt|Full amount|全額|全额|전액|เต็มจำนวน
@@ -116,17 +116,31 @@ psOf|{v} of {t} back|已還 {v}／{t}|已还 {v}／{t}|{t} 중 {v} 받음|ได
 psOwe|owed {t}|應還 {t}|应还 {t}|받을 돈 {t}|ต้องคืน {t}
 psSet|Set amount|設定金額|设置金额|금액 설정|ตั้งจำนวน
 psAdd|Record|記錄還款|记录还款|기록|บันทึก
-psT|Record repayment|記錄還款|记录还款|돌려받은 돈 기록|บันทึกเงินที่ได้คืน
+psT|Record repayment|記錄還款|记录还款|돌려받은 돈 기록|บันทึกเงินคืน
 psIn|Paid back to you|收到還款|收到还款|돌려받음|ได้รับเงินคืน
 psAll|All paid back|已全部還清|已全部还清|전액 받음|ได้คืนครบแล้ว
 psMore|See all {n}|查看全部 {n} 筆|查看全部 {n} 笔|{n}건 모두 보기|ดูทั้งหมด {n} รายการ
 psBig|This is more than they owe you|還款總額超過應還金額|还款总额超过应还金额|돌려받을 금액보다 많습니다|มากกว่าจำนวนที่ต้องคืน
+ppName|Name|姓名|姓名|이름|ชื่อ
+ppShare|Share|應還|应还|몫|ส่วนที่ต้องคืน
+ppAdd|Add person|新增一人|添加一人|사람 추가|เพิ่มคน
+ppEq|Split equally|平均分攤|平均分摊|똑같이 나누기|หารเท่ากัน
+ppPaid|Who paid|誰還的|谁还的|돌려준 사람|ใครคืน
+ppNone|Choose who paid|選擇誰還的|选择谁还的|돌려준 사람 선택|เลือกคนที่คืน
+ppDone|Cleared|已還清|已还清|완료|ครบแล้ว
+ppWait|Waiting for {l}|待還：{l}|待还：{l}|남은 사람: {l}|รอ: {l}
+ppNeed|Enter a name for each person|請填寫每個人的姓名|请填写每个人的姓名|모든 사람의 이름을 입력하세요|ใส่ชื่อของทุกคน
+ppDup|Two people have the same name|有兩個人的姓名相同|有两个人的姓名相同|같은 이름이 두 개 있습니다|มีชื่อซ้ำกัน
+ppOver|The shares add up to more than the total owed|各人應還的合計超過總額|各人应还的合计超过总额|각자의 몫을 더한 금액이 총액보다 많습니다|ยอดรวมของแต่ละคนมากกว่ายอดที่ต้องคืนทั้งหมด
+ppHint|You can leave a share empty if you are not sure yet.|還不確定時，可先不填各人應還的金額。|还不确定时，可先不填各人应还的金额。|아직 모르면 각자의 몫은 비워 두어도 됩니다.|ถ้ายังไม่แน่ใจ เว้นส่วนของแต่ละคนไว้ก่อนได้
 hBal|Balance {v}|餘額 {v}|余额 {v}|잔액 {v}|คงเหลือ {v}
 hOwed|Owed {v}|欠款 {v}|欠款 {v}|갚을 돈 {v}|ค้างชำระ {v}
 hAdj|Balance corrected|更正餘額|更正余额|잔액 수정|แก้ไขยอดคงเหลือ
 hStart|Starting balance|初始餘額|初始余额|시작 잔액|ยอดเริ่มต้น
 hNone|No transactions in this account yet.|此帳戶還沒有交易。|此账户还没有交易。|이 계좌에는 아직 거래가 없습니다.|ยังไม่มีรายการในบัญชีนี้
-hMore|Show older|顯示更早的記錄|显示更早的记录|이전 내역 보기|ดูรายการเก่ากว่า
+hist|Transaction history|交易記錄|交易记录|거래 내역|ประวัติรายการ
+hIn|Money in|收入|收入|들어온 돈|เงินเข้า
+hOut|Money out|支出|支出|나간 돈|เงินออก
 week|Week|週|周|주|สัปดาห์
 month|Month|月|月|월|เดือน
 year|Year|年|年|년|ปี
