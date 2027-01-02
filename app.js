@@ -199,11 +199,21 @@ const cs=e=>{const k=kind(e.cl),op=e.g?'billForm':'edit',g=paid(e.cl),o=owes(e),
 const owSec=(k,l,o={})=>`<section><div class="row"><h2>${tc('claims',k)}</h2>${o.add?`<button class="link" data-a="newClaim" data-v="${k}">${t('addClaim')}</button>`:`<b style="padding-right:16px">${hid(l.reduce((s,e)=>s+owes(e),0))}</b>`}</div><div class="list" style="margin-bottom:10px">${o.add&&l.some(owes)?`<div class="it"><span class="t"><b>${t('psLeft')}</b></span><b class="a">${hid(l.reduce((s,e)=>s+owes(e),0))}</b></div>`:''}${l.slice(0,o.max||1e3).map(cs).join('')||`<p class="note" style="padding:14px 16px">${tc('noClaims',k)}</p>`}${l.length>(o.max||1e3)?`<button class="it" data-a="tab" data-v="assets"><span class="t"><span>${t('psMore',{n:l.length})}</span></span>${ico('r','go2')}</button>`:''}${k==='o'?`<button class="it cmb" data-a="gPick">${ico('plus')}<span class="t"><span>${t('gCombine')}</span></span></button>`:''}</div>${o.add?`<p class="note" style="padding:0 16px">${tc('claimsHint',k)}</p>`:''}</section>`;
 const seg=(a,c,o)=>`<div class="seg">${o.map(([v,n])=>`<button data-a="${a}" data-v="${v}" aria-pressed="${String(v)===String(c)}">${n}</button>`).join('')}</div>`;
 /* the exact amount, without the currency sign, sized to fit its day */
-const ex=(c,p='')=>{money(0);const v=p+nf.formatToParts(c/100).filter(x=>/integer|decimal|fraction/.test(x.type)).map(x=>x.value).join('');return`<small style="--n:${v.length}">${v}</small>`};
-function grid(m,l,cls=''){
- const off=(day(m).getDay()-P.ws+7)%7,by={};for(const e of l){const x=by[e.d]??={o:0,i:0};x.o+=sp(e);x.i+=e.t==='i'?e.a:0}const mx=Math.max(1,...Object.values(by).map(x=>x.o));
- let h=[...Array(7)].map((_,i)=>`<span>${new Date(2024,0,7+i+P.ws).toLocaleDateString(t.loc,{weekday:t.lang==='th'||t.lang==='en'?'short':'narrow'})}</span>`).join('');
- for(let i=1;i<=dim(m);i++){const d=m+'-'+p2(i),x=by[d]||{o:0,i:0};h+=`<button data-a="${cls?'dayGo':'day'}" data-v="${d}" aria-pressed="${!cls&&d===S.d}" aria-label="${esc(fd(d,DM)+', '+t('spent')+' '+money(x.o)+', '+t('received')+' '+money(x.i))}" style="${i===1?`grid-column:${off+1};`:''}--h:${x.o>0?Math.round(8+x.o/mx*34):0}%"><span class="${d===today()?'now':''}">${i}</span>${x.o>0?ex(x.o):x.i?ex(x.i,'+'):'<small>&nbsp;</small>'}</button>`}
+const ex=(c,p='')=>{money(0);const v=p+nf.formatToParts(c/100).filter(x=>/integer|decimal|fraction/.test(x.type)).map(x=>x.value).join('');return`<small ${p?'class="in" ':''}style="--n:${v.length}">${v}</small>`};
+/* money that really moved, per day: the full amount paid out, and income plus repayments on the day they came in.
+   Transfers stay between the user's own accounts, so they count as neither. */
+function flow(a,b){const g={},on=d=>d>=a&&d<=b?g[d]??={o:0,i:0,r:[]}:null,back=(e,l)=>{for(const p of l){const x=on(p.d);if(x){x.i+=p.a;x.r.push({e,p})}}};
+ for(const e of E){const x=on(e.d);if(x&&e.t==='e')x.o+=e.a;if(x&&e.t==='i')x.i+=e.a;back(e,pays(e.cl))}
+ for(const k in GR)back(GR[k],pays(GR[k].cl));return g}
+const flowSum=(g,k)=>Object.values(g).reduce((s,x)=>s+x[k],0);
+const backRow=({e,p})=>`<button class="it" data-a="${e.g?'billForm':'edit'}" data-v="${esc(e.id)}">${chip({i:'back',p:2})}<span class="t"><span>${tc('psIn',kind(e.cl))}</span><span>${esc([p.w||e.cl.w||(e.g?e.n:e.n||ename(e)),AC[p.to]?aname(p.to):'',p.h||''].filter(Boolean).join(' · '))}</span></span><span class="a in">${money(p.a,1)}</span></button>`;
+/* the Calendar shows both directions of flow(); the small one in Stats shows the kind chosen there, as your own share */
+function grid(m,by,cls=''){
+ const off=(day(m).getDay()-P.ws+7)%7,one=cls&&S.kind,lo=one?'spent':'hOut',li=one?'received':'hIn';
+ if(cls){const g={};for(const e of by){const x=g[e.d]??={o:0,i:0};x.o+=sp(e);x.i+=e.t==='i'?e.a:0}by=g}
+ const hv=x=>one==='i'?x.i:x.o,mx=Math.max(1,...Object.values(by).map(hv));
+ let h=[...Array(7)].map((_,i)=>`<span>${new Date(2024,0,7+i+P.ws).toLocaleDateString(t.loc,{weekday:t.lang==='en'?'short':'narrow'})}</span>`).join('');
+ for(let i=1;i<=dim(m);i++){const d=m+'-'+p2(i),x=by[d]||{o:0,i:0};h+=`<button data-a="${cls?'dayGo':'day'}" data-v="${d}" aria-pressed="${!cls&&d===S.d}" aria-label="${esc(fd(d,DM)+', '+t(lo)+' '+money(x.o)+', '+t(li)+' '+money(x.i))}" style="${i===1?`grid-column:${off+1};`:''}--h:${hv(x)>0?Math.round(8+hv(x)/mx*34):0}%"><span class="${d===today()?'now':''}">${i}</span>${(x.o>0&&one!=='i'?ex(x.o):'')+(x.i>0&&one!=='e'?ex(x.i,'+'):'')||'<small>&nbsp;</small>'}</button>`}
  return`<div class="cal ${cls}">${h}</div>`}
 /* ---------- period for Stats ---------- */
 const wk=d=>addD(d,-((day(d).getDay()-P.ws+7)%7));
@@ -238,7 +248,9 @@ const V={
   return alerts(b,'mat')+`<section><div class="row"><h2>${t('assets')}</h2><button class="link" data-a="newAcc" data-v="a">${t('addAccount')}</button></div><div class="list" style="margin-bottom:10px">${as.map(sr).join('')||`<p class="note" style="padding:14px 16px">${t('noAccs')}</p>`}</div><p class="note" style="padding:0 16px">${t('accHint')}</p></section>${pur}
   ${both}
   <section><div class="row"><h2>${t('debts')}</h2><button class="link" data-a="newAcc" data-v="d">${t('addAccount')}</button></div><div class="list">${de.map(sr).join('')||`<p class="note" style="padding:14px 16px">${sym()} 0.00</p>`}</div></section>`},
- calendar(){const l=inM(M()),s=l.filter(e=>e.d===S.d);return grid(M(),l)+(s.length?days(s,{left:runLeft(M())}):`<div class="day"><span><b>${S.d===today()?t('today'):fd(S.d,{weekday:'long'})}</b> ${fd(S.d,DM)}</span></div><p class="note" style="padding:0 16px">${t('nothingDay')}</p>`)+`<button class="link" style="padding:0 16px" data-a="newOn">${t('addDay')}</button>`},
+ calendar(){const m=M(),g=flow(m+'-01',m+'-'+p2(dim(m))),x=g[S.d]||{o:0,i:0,r:[]},o={left:runLeft(m)},
+  rows=[...E.filter(e=>e.d===S.d).map(e=>[e.h,e.at,swipe(e,o)]),...x.r.map(q=>[q.p.h,q.p.at,backRow(q)])].sort((a,b)=>(b[0]||'').localeCompare(a[0]||'')||(b[1]||0)-(a[1]||0));
+  return grid(m,g)+`<div class="day"><span><b>${S.d===today()?t('today'):fd(S.d,{weekday:'long'})}</b> ${fd(S.d,DM)}</span><span>${[x.i?t('in')+' '+money(x.i):'',x.o?t('out')+' '+money(x.o):''].filter(Boolean).join('  ')}</span></div>`+(rows.length?`<div class="list">${rows.map(q=>q[2]).join('')}</div>`:`<p class="note" style="padding:0 16px">${t('nothingDay')}</p>`)+`<button class="link" style="padding:0 16px" data-a="newOn">${t('addDay')}</button>`},
  stats(){
   const r=period(),k=S.kind,l=within(r.a,r.b),tot=sum(l,k),pr=period(shift(S.d,-1,S.per)),pv=sum(within(pr.a,pr.b),k),y=S.per==='y';
   let h=`<section style="margin-bottom:14px">${seg('per',S.per,[['w',t('week')],['m',t('month')],['y',t('year')]])}<div style="height:10px"></div>${seg('kind',k,[['e',t('expenses')],['i',t('income')]])}</section>`;
@@ -261,6 +273,7 @@ let tabAt=0;
 function head(){
  const T=S.tab,r=T==='stats'?period():period(S.d,'m'),l=within(r.a,r.b),o=sum(l,'e'),i=sum(l,'i');let a='spent',f=money(o),two=[['received',money(i)],['balance',money(i-o)]];
  if(T==='assets'){const x=totals();a='netWorth';f=hid(x.as-x.de);two=[['totalAssets',hid(x.as)],['debts',hid(x.de)]]}
+ else if(T==='calendar'){const g=flow(r.a,r.b),x=flowSum(g,'o'),y=flowSum(g,'i');a='hOut';f=money(x);two=[['hIn',money(y)],['balance',money(y-x)]]}
  else if(T==='stats'&&S.kind==='i'){a='received';f=money(i);two=[['spent',money(o)],['balance',money(i-o)]]}
  const go=(v,k,n)=>`<button data-a="mv" data-v="${v}" aria-label="${t(k)}">${ico(n)}</button>`;
  $('top').innerHTML=`<div class="bar">${T==='assets'?'<span></span><span></span>':`<div class="cap">${go(-1,'prev','l')}${go(1,'next','r')}</div><button class="m" data-a="month">${esc(r.l)}</button>`}<div class="cap"><button data-a="find" aria-label="${t('search')}">${ico('find')}</button><button data-a="set" aria-label="${t('settings')}">${ico('gear')}</button></div></div>`;

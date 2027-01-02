@@ -174,8 +174,8 @@ hAdj|Balance corrected|更正餘額|更正余额|잔액 수정|แก้ไข�
 hStart|Starting balance|初始餘額|初始余额|시작 잔액|ยอดเริ่มต้น
 hNone|No transactions in this account yet.|此帳戶還沒有交易。|此账户还没有交易。|이 계좌에는 아직 거래가 없습니다.|ยังไม่มีรายการในบัญชีนี้
 hist|Transaction history|交易記錄|交易记录|거래 내역|ประวัติรายการ
-hIn|Money in|收入|收入|들어온 돈|เงินเข้า
-hOut|Money out|支出|支出|나간 돈|เงินออก
+hIn|Money in|流入|流入|들어온 돈|เงินเข้า
+hOut|Money out|流出|流出|나간 돈|เงินออก
 week|Week|週|周|주|สัปดาห์
 month|Month|月|月|월|เดือน
 year|Year|年|年|년|ปี
