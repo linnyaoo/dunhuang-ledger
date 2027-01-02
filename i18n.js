@@ -94,7 +94,7 @@ owedNow|Amount owed now|目前欠款|当前欠款|현재 갚을 금액|ยอด
 ownIcon|Use my own icon|使用自己的圖示|使用自己的图标|내 아이콘 사용|ใช้ไอคอนของฉัน
 bankIcon|Use the standard icon|使用預設圖示|使用默认图标|기본 아이콘 사용|ใช้ไอคอนมาตรฐาน
 claims|Others owe me|別人欠我|别人欠我|돌려받을 돈|คนอื่นค้างฉัน
-claimsHint|The part others owe you is not counted as your spending. Each repayment is added to the account you choose.|別人要還的部分不算入你的支出。每次還款會加入你選的帳戶。|别人要还的部分不算入你的支出。每次还款会加入你选的账户。|돌려받을 금액은 내 지출에 포함되지 않습니다. 받은 돈은 선택한 계좌에 더해집니다.|ส่วนที่คนอื่นต้องคืนไม่นับเป็นรายจ่ายของคุณ เงินที่ได้คืนจะเข้าบัญชีที่คุณเลือก
+claimsHint|The full amount counts as spent until people pay you back. Each repayment lowers it and is added to the account you choose.|還款前，全額都算入支出。每次收到還款，支出會相應減少，款項會加入你選的帳戶。|还款前，全额都算入支出。每次收到还款，支出会相应减少，款项会加入你选的账户。|돌려받기 전까지는 전액이 지출로 계산됩니다. 돈을 받을 때마다 지출이 줄고, 선택한 계좌에 더해집니다.|ยอดเต็มนับเป็นรายจ่ายจนกว่าจะได้รับเงินคืน ทุกครั้งที่ได้คืน รายจ่ายจะลดลง และเงินจะเข้าบัญชีที่คุณเลือก
 addClaim|Add|新增|添加|추가|เพิ่ม
 claim|Others owe me|別人欠我|别人欠我|돌려받을 돈|คนอื่นค้างฉัน
 claimAmt|Total owed to me|應還總額|应还总额|돌려받을 총액|ยอดที่ต้องคืนทั้งหมด
@@ -135,7 +135,7 @@ ppOver|The shares add up to more than the total owed|各人應還的合計超過
 ppHint|You can leave a share empty if you are not sure yet.|還不確定時，可先不填各人應還的金額。|还不确定时，可先不填各人应还的金额。|아직 모르면 각자의 몫은 비워 두어도 됩니다.|ถ้ายังไม่แน่ใจ เว้นส่วนของแต่ละคนไว้ก่อนได้
 claimsC|Claims|報銷|报销|비용 청구|รายการเบิก
 claimC|Claim|報銷|报销|비용 청구|เบิกคืน
-claimsHintC|Money your company or insurance will pay back. It is not counted as your spending.|公司或保險會付還的錢，不算入你的支出。|公司或保险会付还的钱，不算入你的支出。|회사나 보험에서 돌려받을 돈입니다. 내 지출에 포함되지 않습니다.|เงินที่บริษัทหรือประกันจะจ่ายคืน ไม่นับเป็นรายจ่ายของคุณ
+claimsHintC|Money your company or insurance will pay back. The full amount counts as spent until the claim is received.|公司或保險會付還的錢。收到報銷前，全額都算入支出。|公司或保险会付还的钱。收到报销前，全额都算入支出。|회사나 보험에서 돌려받을 돈입니다. 청구액을 받기 전까지는 전액이 지출로 계산됩니다.|เงินที่บริษัทหรือประกันจะจ่ายคืน ยอดเต็มนับเป็นรายจ่ายจนกว่าจะได้รับเงินเบิก
 claimAmtC|Amount to claim|報銷金額|报销金额|청구 금액|จำนวนที่เบิก
 claimWhoC|Claim from|向誰報銷|向谁报销|청구 대상|เบิกจาก
 notClaimC|Not a claim|不報銷|不报销|청구 안 함|ไม่เบิก

@@ -362,3 +362,5 @@ dialog::backdrop{background:#17100d47}
 .kb dialog,#entry.noting{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 60vh 0 20px var(--bg)}
 /* Calendar days hold money out and money in */
 .cal:not(.sm) button{height:auto;min-height:60px;justify-content:flex-start;padding:6px 0 5px}.cal [aria-pressed=true] .in{color:inherit}
+/* the full amount of an expense that was partly or fully paid back */
+.it .a del{display:block;font-size:.765rem;font-weight:var(--w4);color:var(--mute);margin-top:2px}
