@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=i=>document.getElementById(i),R=document.documentElement;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const IC={grip:'M5 8h14M5 12h14M5 16h14',food:'M7 3v7a2 2 0 0 1-4 0V3M5 12v9M5 3v5M17 3c-3 1-4 5-4 9h4zM17 3v18',cup:'M5 8h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5V5M12 2.5V5',cart:'M2 4h3l2.5 11h10L20 7H6M9 20h.01M16 20h.01',bus:'M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01',bag:'M5 8h14l1 13H4zM9 11V6a3 3 0 0 1 6 0v5',home:'M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6',bolt:'M13 2 5 14h6l-1 8 8-12h-6z',phone:'M7 2h10v20H7zM11 18.5h2',heart:'M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 14.5 12 20 12 20z',play:'M3 5h18v14H3zM10 9v6l5-3z',book:'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',plane:'M21 3 3 10l7 4 4 7zM10 14l5-5',gift:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C7 9 7 3 9.5 4S12 9 12 9s0-4 2.500-5S17 9 12 9',paw:'M12 12c-3 0-5 3-5 5.500S9 20 12 20s5 0 5-2.500-2-5.500-5-5.500zM5 11h.01M9 6h.01M15 6h.01M19 11h.01',shirt:'M8 3 3 7l2 4 2-1v11h10V10l2 1 2-4-5-4c-1 3-7 3-8 0z',dots:'M5 12h.01M12 12h.01M19 12h.01',brief:'M3 8h18v12H3zM9 8V4h6v4M3 13h18',star:'M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17l-5.600 3.200 1.200-6.300L3 9.600l6.300-.8z',up:'M3 17l6-6 4 4 8-9M15 6h6v6',back:'M4 9h11a5 5 0 0 1 0 10h-4M8 5 4 9l4 4',bank:'M3 9l9-6 9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18',card:'M2 5h20v14H2zM2 10h20M6 15h4',swap:'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',list:'M5 4h14v17H5zM9 9h6M9 13h6M9 17h3',cal:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',pie:'M12 3a9 9 0 1 0 9 9h-9zM16 3.500A9 9 0 0 1 20.500 8H16z',plus:'M12 5v14M5 12h14',find:'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21',gear:'M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM10.300 3h3.400l.5 2.600 2 1.200 2.500-.9 1.700 3-2 1.700v2.800l2 1.700-1.700 3-2.500-.9-2 1.200-.5 2.600h-3.400l-.5-2.600-2-1.200-2.500.9-1.700-3 2-1.700v-2.800l-2-1.700 1.700-3 2.500.9 2-1.200z',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',bin:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',bs:'M9 5h12v14H9l-6-7zM12.500 9.500l5 5M17.500 9.500l-5 5',cam:'M3 8h4l2-3h6l2 3h4v12H3zM12 10.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',claim:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 12h7M12 9l-3 3 3 3',loop:'M4 11a7 7 0 0 1 12-4l3 3M19 5v5h-5M20 13a7 7 0 0 1-12 4l-3-3M5 19v-5h5',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',noeye:'M4 4l16 16M10 5.300C16.500 4 22 12 22 12s-1 1.900-3 3.700M6.500 7C3.700 9 2 12 2 12s4 7 10 7c1.600 0 3-.5 4.300-1.100',ok:'M5 13l4 4L19 7'};
+const IC={grip:'M5 8h14M5 12h14M5 16h14',food:'M7 3v7a2 2 0 0 1-4 0V3M5 12v9M5 3v5M17 3c-3 1-4 5-4 9h4zM17 3v18',cup:'M5 8h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5V5M12 2.5V5',cart:'M2 4h3l2.5 11h10L20 7H6M9 20h.01M16 20h.01',bus:'M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01',bag:'M5 8h14l1 13H4zM9 11V6a3 3 0 0 1 6 0v5',home:'M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6',bolt:'M13 2 5 14h6l-1 8 8-12h-6z',phone:'M7 2h10v20H7zM11 18.5h2',heart:'M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 14.5 12 20 12 20z',play:'M3 5h18v14H3zM10 9v6l5-3z',book:'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',plane:'M21 3 3 10l7 4 4 7zM10 14l5-5',gift:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C7 9 7 3 9.5 4S12 9 12 9s0-4 2.500-5S17 9 12 9',paw:'M12 12c-3 0-5 3-5 5.500S9 20 12 20s5 0 5-2.500-2-5.500-5-5.500zM5 11h.01M9 6h.01M15 6h.01M19 11h.01',shirt:'M8 3 3 7l2 4 2-1v11h10V10l2 1 2-4-5-4c-1 3-7 3-8 0z',dots:'M5 12h.01M12 12h.01M19 12h.01',brief:'M3 8h18v12H3zM9 8V4h6v4M3 13h18',star:'M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17l-5.600 3.200 1.200-6.300L3 9.600l6.300-.8z',up:'M3 17l6-6 4 4 8-9M15 6h6v6',back:'M4 9h11a5 5 0 0 1 0 10h-4M8 5 4 9l4 4',bank:'M3 9l9-6 9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18',card:'M2 5h20v14H2zM2 10h20M6 15h4',swap:'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',list:'M5 4h14v17H5zM9 9h6M9 13h6M9 17h3',cal:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',pie:'M12 3a9 9 0 1 0 9 9h-9zM16 3.500A9 9 0 0 1 20.500 8H16z',plus:'M12 5v14M5 12h14',find:'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21',gear:'M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM10.300 3h3.400l.5 2.600 2 1.200 2.500-.9 1.700 3-2 1.700v2.800l2 1.700-1.700 3-2.500-.9-2 1.200-.5 2.600h-3.400l-.5-2.600-2-1.200-2.500.9-1.700-3 2-1.700v-2.800l-2-1.700 1.700-3 2.500.9 2-1.200z',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',bin:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',bs:'M9 5h12v14H9l-6-7zM12.500 9.500l5 5M17.500 9.500l-5 5',cam:'M3 8h4l2-3h6l2 3h4v12H3zM12 10.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',claim:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 12h7M12 9l-3 3 3 3',ppl:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 6M18 14.5c2.2.8 3.5 2.7 3.5 5.5',loop:'M4 11a7 7 0 0 1 12-4l3 3M19 5v5h-5M20 13a7 7 0 0 1-12 4l-3-3M5 19v-5h5',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',noeye:'M4 4l16 16M10 5.300C16.500 4 22 12 22 12s-1 1.900-3 3.700M6.500 7C3.700 9 2 12 2 12s4 7 10 7c1.600 0 3-.5 4.300-1.100',ok:'M5 13l4 4L19 7'};
 IC.pen='M4 20h4L19.5 8.500l-4-4L4 16zM13.500 6.500l4 4';
 const ico=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||IC.dots}"/></svg>`;
 const PICKS=['food','cup','cart','bus','bag','home','bolt','phone','heart','play','book','plane','gift','paw','shirt','brief','star','up','back','bank','card','dots'];
@@ -64,12 +64,16 @@ const isNum=s=>/^[-−]?[\d,]*\.?\d*$/.test(s.trim());
 
 /* ---------- records ---------- */
 const {idb,blank,mergeInto,makeSync}=Store;
-let DB=blank(),META={},E=[],AC={},CT={},RU={};
+let DB=blank(),META={},GR={},E=[],AC={},CT={},RU={};
 let st='',stAt=null,noStore=false;
 const live=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v&&!v.x));
 function build(){
  E=Object.entries(DB.e).filter(([,v])=>v&&!v.x&&Number.isFinite(v.a)&&validD(v.d)&&'eix'.includes(v.t)).map(([id,v])=>({...v,id})).sort((a,b)=>(b.d+(b.h||'')).localeCompare(a.d+(a.h||''))||(b.at||0)-(a.at||0));
  AC=live({...ACC0,...DB.ac});CT={...CATS};for(const k in DB.cat){const v=DB.cat[k];if(v.x)delete CT[k];else CT[k]={...CATS[k],...v}}RU=live(DB.ru);
+ /* combined bills: each expense keeps its own amount and account; the bill (set.bill_…) holds the people and what they paid */
+ GR={};for(const k in DB.set){const v=DB.set[k]?.v;if(k.startsWith('bill_')&&v)GR[k]={id:k,g:1,t:'e',v,es:[]}}
+ for(const e of E)if(e.cl?.g){if(e.t==='e'&&GR[e.cl.g])GR[e.cl.g].es.push(e);else{const{g,...c}=e.cl;e.cl=c}}
+ for(const k in GR){const b=GR[k];if(!b.es.length){delete GR[k];continue}const pp=b.v.pp||[];Object.assign(b,{n:b.v.n||b.es.map(e=>e.n||ename(e)).slice(0,3).join(' + '),d:b.es[0].d,h:b.es[0].h,f:b.es[0].f,a:b.es.reduce((q,e)=>q+e.a,0),cl:{k:'o',a:b.es.reduce((q,e)=>q+(e.cl.a||0),0),pp,ps:b.v.ps||[],w:pp.map(p=>p.n).join(', ')}})}
  for(const k in AC){const g=CT[AC[k].ty]?.g;if(g&&g!==AC[k].k)AC[k]={...AC[k],k:g}}
 }
 const stamp=(c,id,v)=>{DB[c][id]={...v,u:Math.max(Date.now(),(DB[c][id]?.u||0)+1)}};
@@ -95,8 +99,15 @@ const pays=c=>{const l=c?.ps||(c?.dn?[{a:c.a,to:c.to,d:c.dn}]:[]);return c?.w&&!
 /* who owes a share of it; older records had one name. A person's share may be left open (a is null). */
 const ppl=c=>c?.pp||(c?.w?[{n:c.w,a:null}]:[]);
 const pLeft=(c,p,l=pays(c))=>p.a==null?null:Math.max(0,p.a-l.filter(x=>x.w===p.n).reduce((s,x)=>s+x.a,0));
+/* a claim (company, insurance) or money other people owe; older records have no kind, so the name decides */
+const CO=['wco','wins'],isCo=n=>CO.some(k=>cname(k)===n||(DICT['c_'+k]||[]).includes(n));
+const kind=c=>{if(c.g)return'o';if(c.k)return c.k;const n=ppl(c);return n.length?n.every(p=>isCo(p.n))?'c':'o':c.ps?'o':'c'};
+const bill=id=>GR[id]||E.find(e=>e.id===id&&e.cl);
+const bills=k=>[...E.filter(e=>e.cl&&!e.cl.g),...Object.values(GR)].filter(b=>kind(b.cl)===k).sort((a,b)=>(b.d+(b.h||'')).localeCompare(a.d+(a.h||'')));
+/* claims use their own wording where it differs */
+const tc=(n,k,v)=>t(k==='c'&&t.has(n+'C')?n+'C':n,v);
 function balances(){const b={},add=(k,v)=>{if(k)b[k]=(b[k]||0)+v};for(const k in AC)b[k]=AC[k].b||0;
- for(const e of E){if(e.t==='i')add(e.f,e.a);else{add(e.f,-e.a);if(e.t==='x')add(e.to,e.a)}for(const p of pays(e.cl))add(p.to,p.a)}return b}
+ for(const e of E){if(e.t==='i')add(e.f,e.a);else{add(e.f,-e.a);if(e.t==='x')add(e.to,e.a)}for(const p of pays(e.cl))add(p.to,p.a)}for(const k in GR)for(const p of GR[k].cl.ps)add(p.to,p.a);return b}
 const totals=()=>{const b=balances(),v=accs().map(([k])=>b[k]||0);return{b,as:v.reduce((x,y)=>x+Math.max(0,y),0),de:v.reduce((x,y)=>x+Math.max(0,-y),0)}};
 const bud=()=>DB.set.bud?.v||{};
 /* what was left of the month's budget after each expense */
@@ -175,7 +186,7 @@ const badge=a=>{const b=BANKS[a.bk]||BANKS.other,x=b[1],o=CT[a.cb];if(a.ic&&/^da
  return`<span class="bk l${x.length}" style="background:${b[2]};color:${b[3]}">${x||ico(a.bk==='card'?'card':a.bk==='loan'?'home':'bank')}${logo(a.bk)}</span>`};
 function item(e,o={}){
  const L=o.left?.[e.id],sub=[o.date?fd(e.d,DMY):'',e.t==='x'?aname(e.f)+' → '+aname(e.to):aname(e.f),e.h||'',e.n?ename(e):''].filter(Boolean).join(' · ');
- const cl=e.cl?`<em>${esc(t(owes(e)?'claiming':'claimed',{v:money(owes(e)||e.cl.a)})+(e.cl.w?', '+e.cl.w:''))}</em>`:'';
+ const B=e.cl&&(GR[e.cl.g]||e),cl=B?`<em>${esc((B.g?t('gIn',{n:B.n})+' · ':'')+tc(owes(B)?'claiming':'claimed',kind(B.cl),{v:money(owes(B)||B.cl.a)})+(B.cl.w?', '+B.cl.w:''))}</em>`:'';
  return`<button class="it" data-a="edit" data-v="${esc(e.id)}">${chip(cat(e))}<span class="t"><span>${esc(e.n||ename(e))}${e.s?`<span class="tag">${t('shot')}</span>`:''}${e.p?' '+ico('cam','go2'):''}</span><span>${esc(sub)}</span>${cl}${L===undefined?'':`<em class="${L<0?'bad':''}">${t(L<0?'bOver':'bLeft',{v:money(Math.abs(L))})}</em>`}</span><span class="a ${e.t==='i'?'in':''}">${e.t==='x'?money(e.a):money(e.t==='i'?e.a:-e.a,1)}</span></button>`}
 /* swA/swD: what Edit and Delete do for this row */
 const swB=(c,a,k,i,id)=>`<button class="${c}" data-a="${a}" data-v="${esc(id)}" tabindex="-1">${ico(i)}${t(k)}</button>`;
@@ -183,7 +194,9 @@ const swRow=(html,id,swA,swD)=>{const del=swB('rm',swD,'delete','bin',id);return
 const swipe=(e,o)=>swRow(item(e,o),e.id,'edit','rm');
 const days=(l,o)=>{const g={};for(const e of l)(g[e.d]??=[]).push(e);return Object.entries(g).map(([d,x])=>{const a=sum(x,'e'),i=sum(x,'i');return`<div class="day"><span><b>${d===today()?t('today'):fd(d,{weekday:'long'})}</b> ${fd(d,DM)}</span><span>${[i?t('in')+' '+money(i):'',a?t('out')+' '+money(a):''].filter(Boolean).join('  ')}</span></div><div class="list">${x.map(e=>swipe(e,o)).join('')}</div>`}).join('')};
 /* one thing you paid first: who owes, how much is back, how much is still to come */
-const cs=e=>{const g=paid(e.cl),o=owes(e),wt=o?ppl(e.cl).map(p=>[p.n,pLeft(e.cl,p)]).filter(x=>x[1]):[];return swRow(`<div class="it owe" style="padding-right:10px"><button class="t" style="text-align:left" data-a="edit" data-v="${esc(e.id)}"><span>${esc(e.n||ename(e))}${e.cl.w?' · '+esc(e.cl.w):''}</span><span>${esc(fd(e.d,DM))} · ${o?g?t('psOf',{v:hid(g),t:hid(e.cl.a)}):(e.d>=today()?t('today'):t('over30',{n:Math.round((day(today())-day(e.d))/864e5)})):t('psAll')+' → '+esc([...new Set(pays(e.cl).map(p=>aname(p.to)))].join(', '))}</span>${wt.length?`<em>${esc(t('ppWait',{l:wt.map(x=>x[0]+' '+hid(x[1])).join(', ')}))}</em>`:''}${g&&o&&!P.hide?`<i class="pg"><i style="width:${g/e.cl.a*100}%"></i></i>`:''}</button><span class="a">${hid(o||e.cl.a)}</span><button class="pill" data-a="got" data-v="${esc(e.id)}">${t(o?'psAdd':'edit')}</button></div>`,e.id,'edit','delClaim')};
+const cs=e=>{const k=kind(e.cl),op=e.g?'billForm':'edit',g=paid(e.cl),o=owes(e),wt=o?ppl(e.cl).map(p=>[p.n,pLeft(e.cl,p)]).filter(x=>x[1]):[];return swRow(`<div class="it owe" style="padding-right:10px"><button class="t" style="text-align:left" data-a="${op}" data-v="${esc(e.id)}"><span>${esc(e.n||ename(e))}${e.cl.w?' · '+esc(e.cl.w):''}</span><span>${e.g?esc(t('gN',{n:e.es.length})):esc(fd(e.d,DM))} · ${o?g?tc('psOf',k,{v:hid(g),t:hid(e.cl.a)}):(e.d>=today()?t('today'):t('over30',{n:Math.round((day(today())-day(e.d))/864e5)})):tc('psAll',k)+' → '+esc([...new Set(pays(e.cl).map(p=>aname(p.to)))].join(', '))}</span>${wt.length?`<em>${esc(t('ppWait',{l:wt.map(x=>x[0]+' '+hid(x[1])).join(', ')}))}</em>`:''}${g&&o&&!P.hide?`<i class="pg"><i style="width:${g/e.cl.a*100}%"></i></i>`:''}</button><span class="a">${hid(o||e.cl.a)}</span><button class="pill" data-a="got" data-v="${esc(e.id)}">${t(o?'psAdd':'edit')}</button></div>`,e.id,op,'delClaim')};
+/* the two lists: others owe me, and claims */
+const owSec=(k,l,o={})=>`<section><div class="row"><h2>${tc('claims',k)}</h2>${o.add?`<button class="link" data-a="newClaim" data-v="${k}">${t('addClaim')}</button>`:`<b style="padding-right:16px">${hid(l.reduce((s,e)=>s+owes(e),0))}</b>`}</div><div class="list" style="margin-bottom:10px">${o.add&&l.some(owes)?`<div class="it"><span class="t"><b>${t('psLeft')}</b></span><b class="a">${hid(l.reduce((s,e)=>s+owes(e),0))}</b></div>`:''}${l.slice(0,o.max||1e3).map(cs).join('')||`<p class="note" style="padding:14px 16px">${tc('noClaims',k)}</p>`}${l.length>(o.max||1e3)?`<button class="it" data-a="tab" data-v="assets"><span class="t"><span>${t('psMore',{n:l.length})}</span></span>${ico('r','go2')}</button>`:''}${k==='o'?`<button class="it cmb" data-a="gPick">${ico('plus')}<span class="t"><span>${t('gCombine')}</span></span></button>`:''}</div>${o.add?`<p class="note" style="padding:0 16px">${tc('claimsHint',k)}</p>`:''}</section>`;
 const seg=(a,c,o)=>`<div class="seg">${o.map(([v,n])=>`<button data-a="${a}" data-v="${v}" aria-pressed="${String(v)===String(c)}">${n}</button>`).join('')}</div>`;
 /* the exact amount, without the currency sign, sized to fit its day */
 const ex=(c,p='')=>{money(0);const v=p+nf.formatToParts(c/100).filter(x=>/integer|decimal|fraction/.test(x.type)).map(x=>x.value).join('');return`<small style="--n:${v.length}">${v}</small>`};
@@ -214,16 +227,16 @@ const V={
   if(B){const L=B-s,dl=dim(m)-new Date().getDate()+1;h+=`<section class="box"><div class="row"><h2>${t(L<0?'over':'left',{v:money(Math.abs(L))})}</h2><button class="link" data-a="budget">${t('edit')}</button></div><div class="track ${L<0?'over':''}"><i style="width:${Math.max(0,Math.min(100,s/B*100))}%"></i></div><p class="note">${t('bUsed',{p:Math.round(s/B*100),v:money(B)})}${now&&L>0?'<br>'+t('perDay',{v:money(Math.floor(L/dl))}):''}</p>`;
    h+=Object.entries(bud().c||{}).filter(([k,v])=>v>0&&CT[k]).map(([k,v])=>{const x=sum(l.filter(e=>e.c===k),'e');return`<div style="margin-top:10px"><div class="row"><span>${esc(cname(k))}</span><span class="note">${t(x>v?'over':'left',{v:money(Math.abs(v-x))})}</span></div><div class="track ${x>v?'over':''}"><i style="width:${Math.max(0,Math.min(100,x/v*100))}%"></i></div></div>`}).join('')+'</section>'}
   else h+=`<section class="box" style="padding-block:6px"><div class="row"><p>${t('noBudget')}</p><button class="link" data-a="budget">${t('setBudget')}</button></div></section>`;
-  const ow=now?E.filter(owes):[];if(ow.length)h+=`<section><div class="row"><h2>${t('claims')}</h2><b style="padding-right:16px">${hid(ow.reduce((s,e)=>s+owes(e),0))}</b></div><div class="list">${ow.slice(0,3).map(cs).join('')}${ow.length>3?`<button class="it" data-a="tab" data-v="assets"><span class="t"><span>${t('psMore',{n:ow.length})}</span></span>${ico('r','go2')}</button>`:''}</div></section>`;
+  if(now)for(const k of['o','c']){const w=bills(k).filter(owes);if(w.length)h+=owSec(k,w,{max:3})}
   return h+(l.length?days(l,{left:runLeft(m)}):`<div class="empty"><h2>${t('emptyT',{m:mName(m)})}</h2><p>${t('emptyP')}</p><button class="go" data-a="new">${t('add')}</button></div>`)},
  assets(){
   const{b}=totals(),row=([k,v])=>{const x=b[k]||0,o=info(k,x);return`<button class="it" data-a="hist" data-v="${esc(k)}">${badge(v)}<span class="t"><span>${esc(aname(k))}</span></span><span class="a" ${x<0?'style="color:var(--red)"':''}>${hid(v.k==='d'?-x:x)}</span>${ico('r','go2')}<span class="dt"><span>${esc([CT[v.pu]?cname(v.pu):'',cname(typeOf(v))].filter(Boolean).join(' · '))}</span>${o.s.length?`<em class="${o.bad?'bad':''}">${esc(o.s.join(' · '))}</em>`:''}${o.p>=0&&!P.hide?`<i class="pg"><i style="width:${Math.min(100,o.p)}%"></i></i>`:''}</span></button>`};
   const sr=a=>swRow(row(a),a[0],'acct','delAcc');
-  const as=accs().filter(a=>a[1].k!=='d'),de=accs().filter(a=>a[1].k==='d'),cl=E.filter(e=>e.cl),open=cl.filter(owes),dn=cl.filter(e=>!owes(e)).slice(0,5);
+  const as=accs().filter(a=>a[1].k!=='d'),de=accs().filter(a=>a[1].k==='d');const both=['o','c'].map(k=>{const l=bills(k);return owSec(k,[...l.filter(owes),...l.filter(e=>!owes(e)).slice(0,5)],{add:1})}).join('');
   const pt={};for(const[k,v]of as)if(CT[v.pu])pt[v.pu]=(pt[v.pu]||0)+(b[k]||0);const pl=Object.entries(pt).sort((x,y)=>y[1]-x[1]),pm=Math.max(1,...pl.map(x=>x[1]));
   const pur=pl.length?`<section class="box" style="padding-top:14px"><h2>${t('byPurpose')}</h2>${pl.map(([k,v])=>`<div class="rk"><span>${chip(CT[k])}<span class="g"><span><span>${esc(cname(k))}</span><b>${hid(v)}</b></span>${P.hide?'':`<span class="track"><i style="width:${Math.max(0,v/pm*100)}%"></i></span>`}</span></span></div>`).join('')}</section>`:'';
   return alerts(b,'mat')+`<section><div class="row"><h2>${t('assets')}</h2><button class="link" data-a="newAcc" data-v="a">${t('addAccount')}</button></div><div class="list" style="margin-bottom:10px">${as.map(sr).join('')||`<p class="note" style="padding:14px 16px">${t('noAccs')}</p>`}</div><p class="note" style="padding:0 16px">${t('accHint')}</p></section>${pur}
-  <section><div class="row"><h2>${t('claims')}</h2><button class="link" data-a="newClaim">${t('addClaim')}</button></div><div class="list" style="margin-bottom:10px">${open.length?`<div class="it"><span class="t"><b>${t('claims')}</b></span><b class="a">${hid(open.reduce((s,e)=>s+owes(e),0))}</b></div>`:''}${open.map(cs).join('')||`<p class="note" style="padding:14px 16px">${t('noClaims')}</p>`}${dn.map(cs).join('')}</div><p class="note" style="padding:0 16px">${t('claimsHint')}</p></section>
+  ${both}
   <section><div class="row"><h2>${t('debts')}</h2><button class="link" data-a="newAcc" data-v="d">${t('addAccount')}</button></div><div class="list">${de.map(sr).join('')||`<p class="note" style="padding:14px 16px">${sym()} 0.00</p>`}</div></section>`},
  calendar(){const l=inM(M()),s=l.filter(e=>e.d===S.d);return grid(M(),l)+(s.length?days(s,{left:runLeft(M())}):`<div class="day"><span><b>${S.d===today()?t('today'):fd(S.d,{weekday:'long'})}</b> ${fd(S.d,DM)}</span></div><p class="note" style="padding:0 16px">${t('nothingDay')}</p>`)+`<button class="link" style="padding:0 16px" data-a="newOn">${t('addDay')}</button>`},
  stats(){
@@ -276,9 +289,17 @@ function drawEntry(){
  $('eDel').hidden=!D.id;$('eT').textContent=t(D.id?'editEntry':'newEntry');
  const x=D.t==='x',cs=cats(D.t);if(!x&&CT[D.c]?.hid)cs.push([D.c,CT[D.c]]);
  $('cats').innerHTML=x?`<div class="list"><label class="f"><span>${t('from')}</span><select id="tf">${acOpts(D.f)}</select></label><label class="f"><span>${t('to')}</span><select id="tt">${acOpts(D.to)}</select></label></div>`:cs.map(([k,c])=>`<button data-a="pick" data-v="${esc(k)}" aria-pressed="${k===D.c}">${chip(c)}${esc(cname(k))}</button>`).join('')+`<button data-a="cat"><span class="ic" style="background:var(--fill);color:var(--ink)">${ico('plus')}</span>${t('new')}</button>`;
- $('ac').innerHTML=acOpts(D.f);$('ac').hidden=x;$('owe').hidden=D.t!=='e';marks();amount();
+ $('ac').innerHTML=acOpts(D.f);$('ac').hidden=x;$('owe').hidden=D.t!=='e';marks();amount();topN();
 }
-function owe(){const c=D.cl,x=Math.max(0,calc(D.x)),a=c?c.a??x:0,g=paid(c&&{...c,a});$('owe').innerHTML=ico('claim')+`<span>${t('claim')}</span><b>${c?esc((c.w?c.w+' · ':'')+(g?a>g?t('claiming',{v:money(a-g)}):t('psAll'):t('psOwe',{t:money(a)}))):t('psSet')}</b>`+ico('r','go2');$('owe').classList.toggle('on',!!c)}
+function owe(){const c=D.cl,k=c&&kind(c),x=Math.max(0,calc(D.x)),b=c&&GR[c.g],a=c?c.a??x:0,g=paid(c&&{...c,a});$('owe').innerHTML=[['o','ppl'],['c','claim']].map(([q,i])=>{const on=k===q;return`<button data-a="claimForm" data-v="${q}" class="${on?'on':''}" aria-label="${tc('claim',q)}">${ico(i)}<span>${on&&b?esc(b.n):tc('claim',q)}</span>${on?`<b>${g&&a<=g?'✓':money(a-g)}</b>`:''}</button>`}).join('')}
+/* the three notes used most for this kind of entry; the latest spelling wins, and so does the more recent note in a tie */
+function topN(){const g={};if(!D.id)for(const e of E){const n=e.t===D.t&&e.n?.trim();if(n)(g[n.toLowerCase()]??={n,c:0}).c++}
+ const l=Object.values(g).sort((a,b)=>b.c-a.c).slice(0,3);$('ofn').hidden=!l.length;$('ofn').innerHTML=l.map(x=>`<button type="button" data-a="useN" data-v="${esc(x.n)}">${esc(x.n)}</button>`).join('');topOn()}
+const topOn=()=>{for(const b of $('ofn').children)b.setAttribute('aria-pressed',b.dataset.v===$('nt').value.trim())};
+function useN(v){const n=$('nt');n.value=n.value.trim()===v?'':v;topOn()}
+$('nt').addEventListener('input',topOn);
+/* keeps the keyboard, and so the layout, still while one is tapped */
+$('ofn').addEventListener('mousedown',e=>e.preventDefault());
 function marks(){
  owe();$('bR').firstElementChild.innerHTML=ico('loop');$('bR').classList.toggle('on',!!$('rp').value);
  $('bP').innerHTML=ico('cam');$('bP').classList.toggle('on',!!(D.p||D.pb));const d=D;if(D.pb)$('bP').innerHTML=`<img src="${D.pu}" alt="">`;else if(D.p)getPhoto(D.p).then(u=>{if(u&&D===d&&!D.pb)$('bP').innerHTML=`<img src="${u}" alt="">`});
@@ -298,7 +319,7 @@ function saveEntry(again){
  const a=calc(D.x);if(a<=0)return toast(t('needAmt'));if(D.t==='x'&&(!D.to||!D.f||D.f===D.to))return toast(t('needTwo'));
  const old=D.id?DB.e[D.id]:null,d=D.d||today(),h=D.h||(D.d?$('dt').value.slice(11,16):nowH())||'12:00';
  const v={t:D.t,a,c:D.t==='x'?null:D.c,f:D.f||null,to:D.t==='x'?D.to:null,n:$('nt').value.trim(),d,h,at:old?.at||Date.now()},id=D.id||nid(),ops=[];
- if(D.t==='e'&&D.cl){const c=D.cl.a??a;if(c>a)return toast(t('claimBig'));if(paid({...D.cl,a:c})>c)return toast(t('psBig'));if((D.cl.pp||[]).reduce((q,p)=>q+(p.a||0),0)>c)return toast(t('ppOver'));v.cl={...D.cl,a:c,w:D.cl.w||'',fl:D.cl.a==null||undefined};if(!v.cl.fl)delete v.cl.fl}
+ if(D.t==='e'&&D.cl){const c=D.cl.a??a;if(c>a)return toast(tc('claimBig',kind(D.cl)));if(paid({...D.cl,a:c})>c)return toast(t('psBig'));if((D.cl.pp||[]).reduce((q,p)=>q+(p.a||0),0)>c)return toast(t('ppOver'));v.cl={...D.cl,a:c,w:D.cl.w||'',fl:D.cl.a==null||undefined};if(!v.cl.fl)delete v.cl.fl}
  if(old?.r)v.r=old.r;if(old?.auto)v.auto=1;
  if(D.pb){v.p=nid();keepPhoto(v.p,D.pb)}else if(D.p)v.p=D.p;
  const f=$('rp').value;if(f&&!D.id){const r=nid(),dd=+d.slice(8);v.r=r;ops.push(['ru',r,{f,dd,next:step(d,f,dd),v:{t:v.t,a,c:v.c,f:v.f,to:v.to,n:v.n,h}}])}
@@ -309,14 +330,15 @@ function saveEntry(again){
  toast(t('saved',{n:ename(v),v:money(a)})+(B&&v.t==='e'?' · '+t(L<0?'bOver':'bLeft',{v:money(Math.abs(L))}):''));if(again)openEntry(again0);
 }
 function rm(id){const o=DB.e[id];if(!o||o.x)return;put(['e',id,{x:1,d:o.d}]);toast(t('deleted'),()=>put(['e',id,o]))}
-let PS=[],psId=null;
+/* BX: the most that can be owed here; FK: claim or others */
+let PS=[],psId=null,BX=()=>0,FK='o';
 const psList=()=>PS.map((p,i)=>`<div class="f"><span>${p.w?`<b>${esc(p.w)}</b>`:''}<small>${esc(fd(p.d,DM)+' · '+aname(p.to))}</small></span><b>${hid(p.a)}</b><button type="button" class="x" data-a="psRm" data-v="${i}" aria-label="${t('delete')}">${ico('bin')}</button></div>`).join('');
 const psSum=()=>PS.reduce((s,p)=>s+p.a,0);
 /* the part both forms share: what came back already, and one more payment */
 const pwOpts=(c,l,now)=>{const n=ppl(c).filter(p=>p.n);return`<option value="">${t('ppNone')}</option>`+n.map(p=>{const x=pLeft(c,p,l);return`<option value="${esc(p.n)}" ${p.n===now?'selected':''}>${esc(p.n)}${x==null?'':' · '+(x?esc(hid(x)):'✓')}</option>`}).join('')};
 /* the next person who has not paid everything */
 const pNext=(c,l)=>{const n=ppl(c).filter(p=>p.n);return n.find(p=>pLeft(c,p,l)>0)||n.find(p=>p.a==null)||null};
-const psHtml=(f,v,c)=>`<div class="list" id="psL" ${PS.length?'':'hidden'}>${psList()}</div>`+grp(`<label class="f" id="pwF" ${ppl(c).length?'':'hidden'}><span>${t('ppPaid')}</span><select name="pw">${pwOpts(c,PS,v?pNext(c,PS)?.n:'')}</select></label>`+fld('pa',t('psNow'),v?dec(v):'','inputmode="decimal" placeholder="0.00"')+`<label class="f"><span>${t('gotTo')}</span><select name="pt">${acOpts(AC[f]&&!AC[f].hid?f:defAcc())}</select></label>`+fld('pd',t('matDate'),today(),'type="date"'));
+const psHtml=(f,v,c)=>`<div class="list" id="psL" ${PS.length?'':'hidden'}>${psList()}</div>`+grp(`<label class="f" id="pwF" ${ppl(c).length&&!(FK==='c'&&ppl(c).length<2)?'':'hidden'}><span>${t('ppPaid')}</span><select name="pw">${pwOpts(c,PS,v?pNext(c,PS)?.n:'')}</select></label>`+fld('pa',tc('psNow',FK),v?dec(v):'','inputmode="decimal" placeholder="0.00"')+`<label class="f"><span>${tc('gotTo',FK)}</span><select name="pt">${acOpts(AC[f]&&!AC[f].hid?f:defAcc())}</select></label>`+fld('pd',t('matDate'),today(),'type="date"'));
 /* adds the new payment to the list; false when something is wrong */
 function psRead(d,max){const s=d.get('pa').trim();if(!isNum(s)||/[-−]/.test(s))return toast(t('needNum')),false;const a=toC(s||'0'),dt=validD(d.get('pd'))?d.get('pd'):today(),l=[...PS];
  if(a>0){const wf=$('frmB').elements.pw;if(!wf.value&&!$('pwF').hidden){if(wf.options.length>2)return toast(t('ppNone')),false;wf.selectedIndex=1}if(!AC[d.get('pt')])return toast(t('rtPick')),false;l.push({a,...($('frmB').elements.pw.value?{w:$('frmB').elements.pw.value}:{}),to:d.get('pt'),d:dt,h:dt===today()?nowH():'12:00',at:Date.now()})}
@@ -325,35 +347,82 @@ function psRead(d,max){const s=d.get('pa').trim();if(!isNum(s)||/[-−]/.test(s)
 const ppRow=(p={},o='')=>`<div class="f pp" data-o="${esc(o)}"><input name="pn" value="${esc(p.n||'')}" maxlength="30" autocomplete="off" placeholder="${t('ppName')}" aria-label="${t('ppName')}"><input name="px" value="${p.a!=null?dec(p.a):''}" inputmode="decimal" autocomplete="off" placeholder="${t('ppShare')}" aria-label="${t('ppShare')}"><button type="button" class="x" data-a="ppRm" aria-label="${t('remove')}">${ico('bin')}</button></div>`;
 const ppRows=()=>[...document.querySelectorAll('#ppL .pp')].map(e=>({n:e.querySelector('[name=pn]').value.trim(),s:e.querySelector('[name=px]').value.trim(),o:e.dataset.o,e}));
 /* keeps the "who paid" choice and the total in step with the people above */
-function ppSync(){const l=ppRows(),c={pp:l.filter(p=>p.n).map(p=>({n:p.n,a:p.s&&isNum(p.s)?toC(p.s):null}))},w=$('frmB').elements.pw,now=w.value;w.innerHTML=pwOpts(c,PS,now);$('pwF').hidden=!c.pp.length;$('ppE').hidden=l.length<2;
- const sh=c.pp.reduce((s,p)=>s+(p.a||0),0),x=calc(D.x);$('f-a').placeholder=sh?dec(sh):x>0?dec(x):t('fullAmt')}
-function ppAdd(n=''){const l=ppRows(),e=n&&l.find(p=>!p.n);if(n&&l.some(p=>p.n===n))return;if(e)e.e.querySelector('[name=pn]').value=n;else $('ppL').insertAdjacentHTML('beforeend',ppRow({n}));ppSync();if(!n)$('ppL').lastElementChild.querySelector('input').focus()}
+function ppSync(){const l=ppRows(),c={pp:l.filter(p=>p.n).map(p=>({n:p.n,a:p.s&&isNum(p.s)?toC(p.s):null}))},w=$('frmB').elements.pw,now=w.value;w.innerHTML=pwOpts(c,PS,now);$('pwF').hidden=!c.pp.length||FK==='c'&&l.length<2;if(FK==='c'&&l.length===1&&c.pp.length)w.selectedIndex=1;$('ppE').hidden=l.length<2;
+ const sh=c.pp.reduce((s,p)=>s+(p.a||0),0),x=BX();$('f-a').placeholder=sh?dec(sh):x>0?dec(x):t('fullAmt')}
+function ppAdd(n=''){const l=ppRows();if(FK==='c'&&l.length===1&&n){l[0].e.querySelector('[name=pn]').value=n;return ppSync()}const e=n&&l.find(p=>!p.n&&!p.s);if(n&&l.some(p=>p.n===n))return;if(e)e.e.querySelector('[name=pn]').value=n;else $('ppL').insertAdjacentHTML('beforeend',ppRow({n}));ppSync();if(!n)$('ppL').lastElementChild.querySelector('input').focus()}
 /* shares the total out to the cent; the first few people take any odd cents */
-function ppEq(){const l=ppRows(),s=$('f-a').value.trim(),v=s&&isNum(s)?toC(s):Math.max(0,calc(D.x));if(v<=0)return toast(t('needAmt'));const q=Math.floor(v/l.length),m=v-q*l.length;l.forEach((p,i)=>{p.e.querySelector('[name=px]').value=dec(q+(i<m?1:0))});$('f-a').value=dec(v);ppSync()}
-function claimForm(){
- const c=D.cl,known=[...new Set([...E.flatMap(e=>e.cl?.pp?.map(p=>p.n)||[]).slice(0,40),...cats('w').map(([k])=>cname(k))])].slice(0,9);PS=pays(c).map(p=>({...p}));
- form(t('claim'),grp(fld('a',t('claimAmt'),c&&c.a!=null&&!c.fl?dec(c.a):'','inputmode="decimal"'))+`<h2 class="sh">${t('claimWho')}</h2><div class="list" id="ppL">${(ppl(c).length?ppl(c):[{}]).map(p=>ppRow(p,p.n||'')).join('')}</div><div class="whos"><button type="button" class="pill on" data-a="ppAdd">${t('ppAdd')}</button><button type="button" class="pill on" id="ppE" data-a="ppEq">${t('ppEq')}</button>${known.map(n=>`<button type="button" class="pill" data-a="who" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div><h2 class="sh">${t('psGot')}</h2>${psHtml(D.f,0,c)}<p class="note">${t('claimsHint')} ${t('ppHint')}</p>`,d=>{
-  const s=d.get('a').trim(),x=calc(D.x),rows=ppRows().filter(p=>p.n||p.s);if(!isNum(s))return toast(t('needNum'));
+function ppEq(){const l=ppRows(),s=$('f-a').value.trim(),v=s&&isNum(s)?toC(s):BX();if(v<=0)return toast(t('needAmt'));const q=Math.floor(v/l.length),m=v-q*l.length;l.forEach((p,i)=>{p.e.querySelector('[name=px]').value=dec(q+(i<m?1:0))});$('f-a').value=dec(v);ppSync()}
+/* people, shares and repayments: the same for one expense and for a combined bill */
+function oweHtml(c,f,a){
+ const l=ppl(c),one=FK==='c'&&l.length<2,known=[...new Set([...(FK==='o'?[...Object.values(GR),...E].flatMap(e=>(e.cl?.pp||[]).map(p=>p.n)).filter(n=>!isCo(n)).slice(0,40):[]),...cats('w').filter(([k])=>FK==='o'?!CO.includes(k):k!=='wfri').map(([k])=>cname(k))])].slice(0,9);
+ return grp(fld('a',tc('claimAmt',FK),a,'inputmode="decimal"'))+`<h2 class="sh">${tc('claimWho',FK)}</h2><div class="list ${one?'one':''}" id="ppL">${(l.length?l:[{}]).map(p=>ppRow(one?{n:p.n}:p,p.n||'')).join('')}</div><div class="whos">${FK==='o'?`<button type="button" class="pill on" data-a="ppAdd">${t('ppAdd')}</button>`:''}<button type="button" class="pill on" id="ppE" data-a="ppEq">${t('ppEq')}</button>${known.map(n=>`<button type="button" class="pill" data-a="who" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div><h2 class="sh">${tc('psGot',FK)}</h2>${psHtml(f,0,c)}<p class="note">${tc('claimsHint',FK)}${FK==='o'?' '+t('ppHint'):''}</p>`}
+/* reads them back; nothing when something is wrong (a message says what) */
+function oweRead(d){
+  const s=d.get('a').trim(),x=BX(),rows=ppRows().filter(p=>p.n||p.s);if(!isNum(s))return toast(t('needNum'));
   for(const p of rows){if(!p.n)return toast(t('ppNeed'));if(!isNum(p.s)||/[-−]/.test(p.s))return toast(t('needNum'))}
   if(new Set(rows.map(p=>p.n)).size<rows.length)return toast(t('ppDup'));
-  const pp=rows.map(p=>({n:p.n,a:p.s?toC(p.s):null})),sh=pp.reduce((q,p)=>q+(p.a||0),0),a=s?toC(s):sh&&pp.every(p=>p.a!=null)?sh:null,top=a??Math.max(0,x);
-  if(a!==null&&a<=0)return toast(t('needAmt'));if(top>0&&sh>top)return toast(t('ppOver'));if(x>0&&a>x)return toast(t('claimBig'));
-  let ps=psRead(d,top);if(!ps)return;ps=ps.map(p=>{const q=p.w&&rows.find(o=>o.o&&o.o===p.w);return q?{...p,w:q.n}:p});
-  D.cl={a,w:pp.map(p=>p.n).join(', '),...(pp.length?{pp}:{}),...(ps.length?{ps}:{})};marks();left();return true},c?()=>{D.cl=null;marks();left()}:null,t('notClaim'));
+  const pp=rows.map(p=>({n:p.n,a:p.s?toC(p.s):null})),sh=pp.reduce((q,p)=>q+(p.a||0),0),a=s?toC(s):sh&&pp.every(p=>p.a!=null)?sh:null,top=a??x;
+  if(a!==null&&a<=0)return toast(t('needAmt'));if(top>0&&sh>top)return toast(t('ppOver'));if(x>0&&a>x)return toast(tc('claimBig',FK));
+  ppSync();const ps=psRead(d,top);if(!ps)return;return{a,w:pp.map(p=>p.n).join(', '),...(pp.length?{pp}:{}),...(ps.length?{ps:ps.map(p=>{const q=p.w&&rows.find(o=>o.o&&o.o===p.w);return q?{...p,w:q.n}:p})}:{})}}
+function claimForm(k){
+ const c=D.cl,b=c&&GR[c.g];BX=()=>Math.max(0,calc(D.x));
+ /* already part of a combined bill: only this expense's amount is set here */
+ if(b)return form(b.n,grp(fld('a',t('gPart'),c.a!=null&&!c.fl?dec(c.a):'',`inputmode="decimal" placeholder="${BX()?dec(BX()):t('fullAmt')}"`))+`<p class="note">${t('gPartHint')}</p>`,d=>{const s=d.get('a').trim(),a=s?toC(s):null;if(!isNum(s))return toast(t('needNum'));if(a!==null&&a<=0)return toast(t('needAmt'));if(BX()&&a>BX())return toast(t('claimBig'));const{fl,...q}=c;D.cl={...q,a};marks();left();return true},()=>{D.cl={a:c.fl?null:c.a,w:'',k:'o'};marks();left()},t('gOut'));
+ FK=k==='c'?'c':'o';PS=pays(c).map(p=>({...p}));
+ form(tc('claim',FK),oweHtml(c,D.f,c&&c.a!=null&&!c.fl?dec(c.a):''),d=>{const v=oweRead(d);if(!v)return;D.cl={...v,k:FK};marks();left();return true},c?()=>{D.cl=null;marks();left()}:null,tc('notClaim',FK));
  $('ppL').oninput=ppSync;ppSync()}
+
+/* ---------- combined bills ---------- */
+let GB=null;
+const gE=x=>E.find(e=>e.id===x.id),gMax=()=>GB.es.reduce((q,x)=>q+(gE(x)?.a||0),0);
+function gDraw(){$('gbL').innerHTML=GB.es.map(x=>{const e=gE(x);return e?`<div class="it">${chip(cat(e))}<span class="t"><span>${esc(e.n||ename(e))}</span><span>${esc(fd(e.d,DM)+' · '+aname(e.f))}</span></span><span class="a">${hid(e.a)}</span><button type="button" class="x" data-a="gbRm" data-v="${esc(e.id)}" aria-label="${t('gOut')}">${ico('bin')}</button></div>`:''}).join('')+`<button type="button" class="it cmb" data-a="gPick">${ico('plus')}<span class="t"><span>${t('gAdd')}</span></span></button>`}
+/* id: an existing combined bill, or none for a new one; ids: records to put in it */
+function billForm(id,ids){
+ const b=GR[id];if(id&&!b)return;FK='o';GB={id:b?id:'bill_'+nid(),es:(b?b.es:[]).map(e=>({id:e.id,a:e.cl.a})),gone:[],abs:[]};BX=gMax;PS=b?b.cl.ps.map(p=>({...p})):[];
+ form(t(b?'gEdit':'gCombine'),grp(fld('gn',t('gName'),b?.v.n||'',`maxlength="40" placeholder="${t('gNameP')}"`))+`<h2 class="sh">${t('gRecs')}</h2><div class="list" id="gbL"></div>`+oweHtml(b?.cl,b?.cl.ps.at(-1)?.to,b?dec(b.cl.a):''),d=>{
+  if(!GB.es.length)return toast(t('gNeed'));const v=oweRead(d);if(!v)return;const am=gSplit(v.a??gMax()),ops=[];
+  GB.es.forEach((x,i)=>ops.push(['e',x.id,{...DB.e[x.id],cl:{a:am[i],w:'',k:'o',g:GB.id,...(am[i]===gE(x).a?{fl:true}:{})}}]));
+  for(const x of GB.gone)if(DB.e[x.id])ops.push(['e',x.id,{...DB.e[x.id],cl:{a:x.a,w:'',k:'o',...(x.a===gE(x)?.a?{fl:true}:{})}}]);
+  for(const k of GB.abs)ops.push(['set',k,{v:null}]);ops.push(['set',GB.id,{v:{n:d.get('gn').trim(),pp:v.pp||[],ps:v.ps||[]}}]);
+  const old=was(ops);put(...ops);const B=GR[GB.id],l=owes(B);toast(l?t('claiming',{v:money(l)}):t('claimed',{v:money(B.cl.a)}),()=>put(...old));return true},b?()=>delClaim(id):null,t('gDel'));
+ gDraw();$('ppL').oninput=ppSync;if(ids)gMerge(ids);ppSync()}
+const was=ops=>ops.map(([c,i])=>[c,i,DB[c][i]||(c==='set'?{v:null}:{x:1})]);
+/* how much of each expense is owed. Untouched when the total is the same; otherwise shared out by size, to the cent */
+function gSplit(T){const now=GB.es.map(x=>x.a),all=gMax();if(now.reduce((a,b)=>a+b,0)===T)return now;const mx=GB.es.map(x=>gE(x).a),o=mx.map(a=>Math.floor(T*a/all));let m=T-o.reduce((a,b)=>a+b,0);for(let i=0;m>0;i=(i+1)%o.length)if(o[i]<mx[i]){o[i]++;m--}return o}
+/* adds expenses or whole bills; their people and repayments come along */
+function gMerge(ids){
+ const f=$('f-a'),t0=f.value.trim()&&isNum(f.value)?toC(f.value):GB.es.reduce((q,x)=>q+x.a,0);let add=0;
+ for(const id of ids){const b=GR[id],e=b||E.find(x=>x.id===id);if(!e)continue;const c=e.cl;
+  for(const x of b?b.es:[e]){const a=x.cl?x.cl.a:x.a;GB.es.push({id:x.id,a});GB.gone=GB.gone.filter(g=>g.id!==x.id);add+=a}
+  if(b)GB.abs.push(id);if(!c)continue;PS.push(...pays(c).map(p=>({...p})));
+  for(const p of ppl(c)){const q=ppRows().find(r=>r.n===p.n);if(q){if(q.s&&p.a!=null)q.e.querySelector('[name=px]').value=dec(toC(q.s)+p.a);else q.e.querySelector('[name=px]').value=''}else{const z=ppRows().find(r=>!r.n&&!r.s);if(z)z.e.remove();$('ppL').insertAdjacentHTML('beforeend',ppRow(p,p.n))}}}
+ f.value=dec(t0+add);gDraw();$('psL').innerHTML=psList();$('psL').hidden=!PS.length;ppSync()}
+function gbRm(id){const x=GB.es.find(x=>x.id===id),e=x&&gE(x);if(!x)return;GB.es=GB.es.filter(y=>y!==x);if(e?.cl)GB.gone.push(x);const f=$('f-a');if(f.value.trim()&&isNum(f.value)){const v=Math.min(toC(f.value)-x.a,gMax());f.value=v>0?dec(v):''}gDraw();ppSync()}
+/* choosing what to combine */
+let PK=null;
+function gPick(){
+ const inF=$('frm').open;PK={s:new Set,inF};const has=new Set(inF?GB.es.map(x=>x.id):[]);
+ const row=(id,ic,n,sub,a)=>`<button class="it pk" data-a="gTick" data-v="${esc(id)}" aria-pressed="${PK.s.has(id)}"><i class="ck">${ico('ok')}</i>${ic}<span class="t"><span>${esc(n)}</span><span>${esc(sub)}</span></span><span class="a">${hid(a)}</span></button>`;
+ openSub(t('gPick'),()=>{const B=bills('o').filter(b=>owes(b)&&!has.has(b.id)&&!(inF&&(b.id===GB.id||GB.abs.includes(b.id)))),X=E.filter(e=>e.t==='e'&&!e.cl&&!has.has(e.id)).slice(0,200);
+  return`<p class="note" style="padding:0 16px 10px">${t('gPickHint')}</p><input class="fi" id="pkQ" type="search" placeholder="${t('search')}" aria-label="${t('search')}" autocomplete="off">${B.length?`<h2 class="sh">${t('claims')}</h2><div class="list">${B.map(b=>row(b.id,chip({i:'ppl',p:2}),b.n||ename(b),b.g?t('gN',{n:b.es.length}):[fd(b.d,DM),aname(b.f),b.cl.w].filter(Boolean).join(' · '),b.cl.a)).join('')}</div>`:''}<h2 class="sh">${t('expenses')}</h2><div class="list">${X.map(e=>row(e.id,chip(cat(e)),e.n||ename(e),fd(e.d,DM)+' · '+aname(e.f),e.a)).join('')||`<p class="note" style="padding:14px 16px">${t('hNone')}</p>`}</div><button class="wide p" id="pkGo" data-a="pkGo">${t('gGo',{n:PK.s.size})}</button>`});
+ $('subB').oninput=()=>{const q=$('pkQ').value.trim().toLowerCase();for(const e of $('subB').querySelectorAll('.pk'))e.hidden=!!q&&!e.innerText.toLowerCase().includes(q)&&!PK.s.has(e.dataset.v)};pkBtn()}
+const pkBtn=()=>{const b=$('pkGo');b.textContent=t('gGo',{n:PK.s.size});b.disabled=PK.s.size<(PK.inF?1:2)};
+function gTick(id,b){PK.s.has(id)?PK.s.delete(id):PK.s.add(id);b.setAttribute('aria-pressed',PK.s.has(id));pkBtn()}
+function pkGo(){const l=[...PK.s];$('sub').close();if(PK.inF)return gMerge(l);const g=l.find(x=>GR[x]);billForm(g,l.filter(x=>x!==g))}
 function got(id){
- const e=DB.e[id];if(!e?.cl)return;PS=[...pays(e.cl)];psId=id;const o=owes(e);
- form(t('psT'),grp(`<div class="f"><span>${t('claimAmt')}</span><b>${hid(e.cl.a)}</b></div><div class="f"><span>${t('psLeft')}</span><b id="psO">${hid(o)}</b></div>`)+`<div class="list" id="ppS"></div>`+psHtml(pays(e.cl).at(-1)?.to||e.f,o,e.cl),d=>{
-  const ps=psRead(d,e.cl.a);if(!ps)return;const{dn,to,ps:_,...c}=e.cl;put(['e',id,{...DB.e[id],cl:{...c,...(ps.length?{ps}:{})}}]);const l=Math.max(0,e.cl.a-ps.reduce((s,p)=>s+p.a,0));toast(l?t('claiming',{v:money(l)}):t('claimed',{v:money(e.cl.a)}),()=>put(['e',id,e]));return true});ppStat(e);
+ const e=bill(id);if(!e)return;const k=FK=kind(e.cl);PS=[...pays(e.cl)];psId=id;const o=owes(e);
+ form(tc('psT',k),grp(`<div class="f"><span>${tc('claimAmt',k)}</span><b>${hid(e.cl.a)}</b></div><div class="f"><span>${tc('psLeft',k)}</span><b id="psO">${hid(o)}</b></div>`)+`<div class="list" id="ppS"></div>`+psHtml(pays(e.cl).at(-1)?.to||e.f,o,e.cl),d=>{
+  const ps=psRead(d,e.cl.a);if(!ps)return;const{dn,to,ps:_,...c}=e.cl;const op=e.g?['set',id,{v:{...e.v,ps}}]:['e',id,{...DB.e[id],cl:{...c,k,...(ps.length?{ps}:{})}}],old=was([op]);put(op);const l=Math.max(0,e.cl.a-ps.reduce((s,p)=>s+p.a,0));toast(l?tc('claiming',k,{v:money(l)}):tc('claimed',k,{v:money(e.cl.a)}),()=>put(...old));return true});ppStat(e);
  const w=$('frmB').elements.pw,fill=()=>{const p=ppl(e.cl).find(p=>p.n===w.value),rest=Math.max(0,e.cl.a-psSum()),x=p&&pLeft(e.cl,p,PS),v=x!=null?Math.min(x,rest):p&&ppl(e.cl).length>1?0:rest;$('f-pa').value=v?dec(v):''};w.onchange=fill;fill()}
 /* each person's share, what they paid and what is left */
 function ppStat(e){const l=ppl(e.cl),b=$('ppS');b.hidden=!l.length;b.innerHTML=l.map(p=>{const g=PS.filter(x=>x.w===p.n).reduce((s,x)=>s+x.a,0),x=pLeft(e.cl,p,PS);return`<div class="f"><span>${esc(p.n)}${p.a!=null?`<small>${esc(t('psOf',{v:hid(g),t:hid(p.a)}))}</small>`:''}</span><b class="${x===0?'in':''}">${x==null?hid(g):x?hid(x):t('ppDone')}</b></div>`}).join('')}
-function psRm(i){PS.splice(+i,1);$('psL').innerHTML=psList();$('psL').hidden=!PS.length;if($('psO')){const e=E.find(x=>x.id===psId);if(e){$('psO').textContent=hid(Math.max(0,e.cl.a-psSum()));ppStat(e);const w=$('frmB').elements.pw;w.innerHTML=pwOpts(e.cl,PS,w.value);w.onchange()}}else if($('ppL'))ppSync()}
+function psRm(i){PS.splice(+i,1);$('psL').innerHTML=psList();$('psL').hidden=!PS.length;if($('psO')){const e=bill(psId);if(e){$('psO').textContent=hid(Math.max(0,e.cl.a-psSum()));ppStat(e);const w=$('frmB').elements.pw;w.innerHTML=pwOpts(e.cl,PS,w.value);w.onchange()}}else if($('ppL'))ppSync()}
 
 /* ---------- account history: everything in and out, with the balance after each ---------- */
 function moves(k){
  const l=[],a=AC[k],add=(v,e,o)=>l.push({v,d:e.d,h:e.h||'12:00',at:e.at||0,...o});
  for(const e of E){if(e.f===k)add(e.t==='i'?e.a:-e.a,e,{e});if(e.t==='x'&&e.to===k)add(e.a,e,{e});for(const p of pays(e.cl))if(p.to===k)add(p.a,p,{e,p})}
+ for(const g in GR)for(const p of GR[g].cl.ps)if(p.to===k)add(p.a,p,{e:GR[g],p});
  let b=a.b||0;for(const j of a.adj||[]){b-=j.a;add(j.a,j,{j})}
  l.sort((x,y)=>(x.d+x.h).localeCompare(y.d+y.h)||x.at-y.at);const b0=b;for(const m of l)m.b=b+=m.v;return{l:l.reverse(),b0,b}}
 /* the account's own page: balance, details, and a button each for the history and for editing */
@@ -368,8 +437,8 @@ function histGo(k){HM='';openSub(t('hist'),()=>{
  if(!ms.includes(HM))HM=ms.find(m=>m<=(HM||today().slice(0,7)))||ms.at(-1);
  const x=ms.indexOf(HM),L=l.filter(m=>m.d.startsWith(HM)),up=L.reduce((q,m)=>q+Math.max(0,m.v),0),dn=L.reduce((q,m)=>q+Math.max(0,-m.v),0),first=L.at(-1),go=(m,n,i)=>`<button class="x" data-a="histM" data-v="${m||''}" ${m?'':'disabled'} aria-label="${t(n)}">${ico(i)}</button>`;
  return`<div class="hm">${go(ms[x+1],'prev','l')}<b>${esc(mName(HM))}</b>${go(ms[x-1],'next','r')}</div><div class="kpi"><div><span>${t('hIn')}</span><b class="in">${hid(up)}</b></div><div><span>${t('hOut')}</span><b>${hid(dn)}</b></div></div><div class="list">${L.map(m=>{
-  const e=m.e,n=m.j?t('hAdj'):m.p?t('psIn'):e.t==='x'?(e.f===k?'→ '+aname(e.to):'← '+aname(e.f)):e.n||ename(e),sub=[fd(m.d,DM),m.p?m.p.w||e.cl.w||e.n||ename(e):e?.t==='x'?t('transfer'):''].filter(Boolean).join(' · '),tag=m.j?'div':'button';
-  return`<${tag} class="it" ${m.j?'':`data-a="edit" data-v="${esc(e.id)}"`}>${m.j?`<span class="ic" style="background:var(--fill);color:var(--ink)">${ico('pen')}</span>`:chip(m.p?{i:'back',p:2}:cat(e))}<span class="t"><span>${esc(n)}</span><span>${esc(sub)}</span></span><span class="a ${m.v>0?'in':''}">${P.hide?hid(m.v):money(m.v,1)}<small>${t(s<0?'hOwed':'hBal',{v:hid(m.b*s||0)})}</small></span></${tag}>`}).join('')}<div class="it"><span class="t"><span class="mu">${t('hStart')}</span></span><span class="a mu">${hid((first.b-first.v)*s||0)}</span></div></div>`});subUp=()=>hist(k)}
+  const e=m.e,n=m.j?t('hAdj'):m.p?tc('psIn',kind(e.cl)):e.t==='x'?(e.f===k?'→ '+aname(e.to):'← '+aname(e.f)):e.n||ename(e),sub=[fd(m.d,DM),m.p?m.p.w||e.cl.w||e.n||ename(e):e?.t==='x'?t('transfer'):''].filter(Boolean).join(' · '),tag=m.j?'div':'button';
+  return`<${tag} class="it" ${m.j?'':`data-a="${e.g?'billForm':'edit'}" data-v="${esc(e.id)}"`}>${m.j?`<span class="ic" style="background:var(--fill);color:var(--ink)">${ico('pen')}</span>`:chip(m.p?{i:'back',p:2}:cat(e))}<span class="t"><span>${esc(n)}</span><span>${esc(sub)}</span></span><span class="a ${m.v>0?'in':''}">${P.hide?hid(m.v):money(m.v,1)}<small>${t(s<0?'hOwed':'hBal',{v:hid(m.b*s||0)})}</small></span></${tag}>`}).join('')}<div class="it"><span class="t"><span class="mu">${t('hStart')}</span></span><span class="a mu">${hid((first.b-first.v)*s||0)}</span></div></div>`});subUp=()=>hist(k)}
 
 /* ---------- photo and crop ---------- */
 let onPick=null,CR=null;
@@ -413,7 +482,7 @@ let F={};
 function openFind(f={}){F=f;$('q').value='';results();$('find').showModal();if(!f.c)$('q').focus()}
 function results(){
  const q=$('q').value.trim().toLowerCase();let l=E;if(F.c)l=l.filter(e=>val(e,F.k)>0&&e.d>=F.a&&e.d<=F.b&&(CT[e.c]?e.c:'?')===F.c);
- if(q)l=l.filter(e=>[e.n,ename(e),aname(e.f),e.to?aname(e.to):'',(e.a/100).toFixed(2),e.d,mName(e.d),e.cl?.w].join(' ').toLowerCase().includes(q));
+ if(q)l=l.filter(e=>[e.n,ename(e),aname(e.f),e.to?aname(e.to):'',(e.a/100).toFixed(2),e.d,mName(e.d),e.cl?.w,GR[e.cl?.g]?.n,GR[e.cl?.g]?.cl.w].join(' ').toLowerCase().includes(q));
  const o=sum(l,'e'),i=sum(l,'i');$('found').innerHTML=!q&&!F.c?`<p style="padding:0 16px" class="note">${t('found',{n:E.length})}</p>`:`<p style="margin:4px 16px 10px">${F.c?`<b>${esc(cname(F.c))}</b> · `:''}${t('found',{n:l.length})}${o?' · '+t('spent')+' '+money(o):''}${i?' · '+t('received')+' '+money(i):''}</p>${l.length?`<div class="list">${l.slice(0,200).map(e=>item(e,{date:1})).join('')}</div>`:''}`;
 }
 
@@ -473,9 +542,9 @@ function mature(k){
  $('frmB').onchange=e=>{if(e.target.name==='to')$('f-mn').closest('.f').hidden=!!e.target.value}}
 function banks(k){const ids=k==='d'?['card','spl','loan','ptptn','maybank','cimb','pbb','rhb','hlb','other']:Object.keys(BANKS).filter(b=>!DEBTS.includes(b));openSub(t('chooseBank'),()=>`<div class="banks">${ids.map(b=>`<button data-a="bank" data-v="${b}" data-k="${k}">${badge({bk:b})}${esc(bname(b))}</button>`).join('')}${cats('b').map(([i,c])=>`<button data-a="bank" data-v="other" data-k="${k}" data-c="${esc(i)}">${badge({cb:i})}${esc(cname(i))}</button>`).join('')}<button data-a="cat" data-k="b"><span class="bk own" style="background:var(--fill);color:var(--ink)">${ico('plus')}</span>${t('newOpt')}</button></div>`)}
 /* any account can go, even the last. One with entries is only hidden, so those entries keep its name. */
-function delAcc(id){const{u,...o}=AC[id]||{};if(!o.bk)return;const n=aname(id),used=E.some(e=>e.f===id||e.to===id||pays(e.cl).some(p=>p.to===id))||Object.values(RU).some(r=>r.v?.f===id||r.v?.to===id);
+function delAcc(id){const{u,...o}=AC[id]||{};if(!o.bk)return;const n=aname(id),used=E.some(e=>e.f===id||e.to===id||pays(e.cl).some(p=>p.to===id))||Object.values(GR).some(b=>b.cl.ps.some(p=>p.to===id))||Object.values(RU).some(r=>r.v?.f===id||r.v?.to===id);
  put(['ac',id,used?{...o,hid:true}:{x:1}]);toast(t(used?'accClosed':'accDel',{n}),()=>put(['ac',id,o]))}
-function delClaim(id){const e=DB.e[id];if(!e?.cl)return;const{cl,...v}=e;put(['e',id,v]);toast(t('clDel'),()=>put(['e',id,e]))}
+function delClaim(id){const b=bill(id);if(!b)return;const k=kind(b.cl),ops=(b.g?b.es:[b]).map(e=>{const{cl,...v}=DB.e[e.id];return['e',e.id,v]});if(b.g)ops.push(['set',id,{v:null}]);const old=was(ops);put(...ops);toast(tc('clDel',k),()=>put(...old))}
 function acctForm(id,bk,k,cb){
  const v=AC[id]||{bk,k,b:0,...(cb?{cb,n:cname(cb)}:{})},bal=id?balances()[id]:0,ty0=typeOf(v),debt=(CT[ty0]?.g||v.k)==='d';let ic=v.ic||'';
  const had={...(v.pi||{})};if(had.fa){if(had.fi==null)had.fi=Math.max(0,had.fa-bal);delete had.fa}
@@ -507,7 +576,7 @@ function budForm(){const b=bud(),c=cats('e'),nl=`inputmode="decimal" placeholder
 
 /* ---------- settings ---------- */
 /* subUp: where Back goes from a page inside a page */
-let subF=null,subUp=null;function openSub(title,f){subUp=null;$('subT').textContent=title;subF=f;drawSub();if(!$('sub').open)$('sub').showModal();$('subB').scrollTop=0}
+let subF=null,subUp=null;function openSub(title,f){subUp=null;$('subB').oninput=null;$('subT').textContent=title;subF=f;drawSub();if(!$('sub').open)$('sub').showModal();$('subB').scrollTop=0}
 const drawSub=()=>{if(subF&&!mv?.on){$('subB').innerHTML=subF();state()}};
 const THEMES=[['#A8412B','#1F4C78','#2C6E5E'],['#0B3C91','#C4261C','#E39B00'],['#006B52','#B8261C','#EDA91A'],['#A80F3F','#15327F','#007A6A'],['#4F1C8A','#E39B00','#006F8C']];
 const sel=(id,l,o,v)=>`<label class="f"><span>${l}</span><select id="${id}">${o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v??'')?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
@@ -577,15 +646,16 @@ async function conn(){
 /* ---------- import and export ---------- */
 async function give(name,text,type){const f=new File([text],name,{type});try{if(/iP(hone|ad|od)/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 const TY={e:'Expense',i:'Income',x:'Transfer'},enC=id=>CT[id]?.n||DICT['c_'+id]?.[0]||'Other',enA=id=>{const a=AC[id]||DB.ac[id];return a?a.n||BANKS[a.bk]?.[0]||'Other':''};
-function csvOut(){const c=s=>{s=String(s??'');if(/^[=+\-@\t]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};give(`ledger-${today()}.csv`,'\ufeff'+['Date,Time,Type,Category,Amount,Account,To account,Note,Claim,Claim from,Claim received,Claim payments,Claim shares',...E.map(e=>[e.d,e.h||'',TY[e.t],c(e.t==='x'?'Transfer':enC(e.c)),(e.a/100).toFixed(2),c(enA(e.f)),c(e.to?enA(e.to):''),c(e.n),e.cl?(e.cl.a/100).toFixed(2):'',c(e.cl?.w),e.cl&&!owes(e)?pays(e.cl).map(p=>p.d).sort().pop()||'':'',c(pays(e.cl).map(p=>[p.d,(p.a/100).toFixed(2),enA(p.to).replace(/[;<]/g,' ')].join(' ')+(p.w?' < '+p.w.replace(/;/g,' '):'')).join('; ')),c((e.cl?.pp||[]).map(p=>p.n.replace(/[;=]/g,' ')+(p.a!=null?' = '+(p.a/100).toFixed(2):'')).join('; '))].join(','))].join('\r\n'),'text/csv')}
+function csvOut(){const c=s=>{s=String(s??'');if(/^[=+\-@\t]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};give(`ledger-${today()}.csv`,'\ufeff'+['Date,Time,Type,Category,Amount,Account,To account,Note,Claim,Claim from,Claim received,Claim payments,Claim shares,Claim type,Bill,Bill name',...E.map(e=>{const B=GR[e.cl?.g],q=B?B.es[0]===e?B.cl:null:e.cl;return[e.d,e.h||'',TY[e.t],c(e.t==='x'?'Transfer':enC(e.c)),(e.a/100).toFixed(2),c(enA(e.f)),c(e.to?enA(e.to):''),c(e.n),e.cl?(e.cl.a/100).toFixed(2):'',c(B?'':e.cl?.w),e.cl&&!B&&!owes(e)?pays(e.cl).map(p=>p.d).sort().pop()||'':'',c(pays(q).map(p=>[p.d,(p.a/100).toFixed(2),enA(p.to).replace(/[;<]/g,' ')].join(' ')+(p.w?' < '+p.w.replace(/;/g,' '):'')).join('; ')),c((q?.pp||[]).map(p=>p.n.replace(/[;=]/g,' ')+(p.a!=null?' = '+(p.a/100).toFixed(2):'')).join('; ')),e.cl?kind(e.cl)==='c'?'Claim':'Owed':'',e.cl?.g||'',c(B?.v.n)].join(',')})].join('\r\n'),'text/csv')}
 function parseCSV(s){const o=[];let r=[],f='',q=false;s=s.replace(/^\ufeff/,'');for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;r.push(f);o.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);o.push(r)}return o.filter(r=>r.some(Boolean))}
 function csvIn(s){
  const[h,...rows]=parseCSV(s),ix=n=>h.findIndex(x=>x.trim().toLowerCase()===n),g=(r,n)=>{const i=ix(n);return i<0?'':(r[i]||'').trim().replace(/^'(?=[=+\-@])/,'')};if(ix('date')<0||ix('amount')<0)throw 0;
- const ops=[],na={},acc=n=>{if(!n)return defAcc();const x=n.toLowerCase(),k=Object.keys(AC).find(k=>[enA(k),aname(k)].some(y=>y.toLowerCase()===x));if(k)return k;if(na[x])return na[x];const id=nid();const b=Object.keys(BANKS).find(b=>BANKS[b][0].toLowerCase()===x||BANKS[b][4]?.test(n))||(x==='bank'?'other':'other');ops.push(['ac',id,{bk:b,k:DEBTS.includes(b)?'d':'a',b:0,o:Date.now()+ops.length,n}]);return na[x]=id};
+ const ops=[],na={},gb={},acc=n=>{if(!n)return defAcc();const x=n.toLowerCase(),k=Object.keys(AC).find(k=>[enA(k),aname(k)].some(y=>y.toLowerCase()===x));if(k)return k;if(na[x])return na[x];const id=nid();const b=Object.keys(BANKS).find(b=>BANKS[b][0].toLowerCase()===x||BANKS[b][4]?.test(n))||(x==='bank'?'other':'other');ops.push(['ac',id,{bk:b,k:DEBTS.includes(b)?'d':'a',b:0,o:Date.now()+ops.length,n}]);return na[x]=id};
  let n=0;rows.forEach((r,i)=>{const d=g(r,'date'),a=Math.abs(toC(g(r,'amount')));if(!validD(d)||!a)return;const T=g(r,'type').toLowerCase(),ty=T.startsWith('inc')?'i':T.startsWith('tra')?'x':'e',cn=g(r,'category').toLowerCase(),c=ty==='x'?null:Object.keys(CT).find(k=>CT[k].k===ty&&[CT[k].n,...(DICT['c_'+k]||[])].some(y=>y?.toLowerCase()===cn))||(ty==='i'?'oin':'oth'),ca=toC(g(r,'claim'));
-  const v={t:ty,a,c,f:acc(g(r,'account')),to:ty==='x'?acc(g(r,'to account')):null,n:g(r,'note').slice(0,120),d,h:/^\d\d:\d\d$/.test(g(r,'time'))?g(r,'time'):'12:00',at:i};if(ca&&ty==='e'){v.cl={a:Math.min(a,ca),w:g(r,'claim from')};const pp=g(r,'claim shares').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const m=/^(.*?) = ([\d.]+)$/.exec(x);return m?{n:m[1].slice(0,30),a:toC(m[2])}:{n:x.slice(0,30),a:null}});if(pp.length)v.cl.pp=pp;const ps=g(r,'claim payments').split(';').map(x=>/^\s*(\d{4}-\d\d-\d\d) ([\d.]+) (.+?)(?: < (.+?))?\s*$/.exec(x)).filter(m=>m&&validD(m[1])&&toC(m[2])>0).map(m=>({a:toC(m[2]),to:acc(m[3]),d:m[1],h:'12:00',at:i,...(m[4]?{w:m[4]}:{})}));if(ps.length&&ps.reduce((s,p)=>s+p.a,0)<=v.cl.a)v.cl.ps=ps;else if(validD(g(r,'claim received'))){v.cl.dn=g(r,'claim received');v.cl.to=v.f}}
+  const v={t:ty,a,c,f:acc(g(r,'account')),to:ty==='x'?acc(g(r,'to account')):null,n:g(r,'note').slice(0,120),d,h:/^\d\d:\d\d$/.test(g(r,'time'))?g(r,'time'):'12:00',at:i};if(ca&&ty==='e'){v.cl={a:Math.min(a,ca),w:g(r,'claim from')};const pp=g(r,'claim shares').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const m=/^(.*?) = ([\d.]+)$/.exec(x);return m?{n:m[1].slice(0,30),a:toC(m[2])}:{n:x.slice(0,30),a:null}});if(pp.length)v.cl.pp=pp;const ct=g(r,'claim type').toLowerCase();if(ct)v.cl.k=ct==='claim'?'c':'o';const ps=g(r,'claim payments').split(';').map(x=>/^\s*(\d{4}-\d\d-\d\d) ([\d.]+) (.+?)(?: < (.+?))?\s*$/.exec(x)).filter(m=>m&&validD(m[1])&&toC(m[2])>0).map(m=>({a:toC(m[2]),to:acc(m[3]),d:m[1],h:'12:00',at:i,...(m[4]?{w:m[4]}:{})}));if(ps.length&&(g(r,'bill')||ps.reduce((s,p)=>s+p.a,0)<=v.cl.a))v.cl.ps=ps;else if(validD(g(r,'claim received'))){v.cl.dn=g(r,'claim received');v.cl.to=v.f}}
+  const bi=g(r,'bill');if(v.cl&&/^bill_\w+$/.test(bi)){const B=gb[bi]??={n:g(r,'bill name').slice(0,40),pp:[],ps:[]};B.pp.push(...v.cl.pp||[]);B.ps.push(...v.cl.ps||[]);v.cl={a:v.cl.a,w:'',k:'o',g:bi}}
   const id='c'+Store.hash(r.join('|')+rows.slice(0,i).filter(q=>q.join('|')===r.join('|')).length);if(!DB.e[id]||DB.e[id].x){ops.push(['e',id,v]);n++}});
- if(ops.length)put(...ops);toast(t('imported',{n}));
+ for(const k in gb)if(!DB.set[k]?.v)ops.push(['set',k,{v:gb[k]}]);if(ops.length)put(...ops);toast(t('imported',{n}));
 }
 $('fDoc').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const s=await f.text();if(/^\s*\{/.test(s)){const o=JSON.parse(s);if(o.app!=='dunhuang-ledger')throw 0;const n=mergeInto(DB,o.db);if(o.prefs&&typeof o.prefs==='object'){for(const k of['theme','fs','ff'])if([0,1,2,3,4].includes(+o.prefs[k]))P[k]=+o.prefs[k];ls('prefs',P);look()}build();render();keep();later();toast(t('imported',{n}))}else csvIn(s)}catch{toast(t('badFile'))}});
 
@@ -610,14 +680,14 @@ let py;const years=()=>{$('monY').textContent=fd(py+'-01',{year:'numeric'});$('m
 const clip=async s=>{try{await navigator.clipboard.writeText(s);toast(t('copied'))}catch{toast(t('syncBad'))}};
 const toMonth=m=>m===today().slice(0,7)?today():m+'-01';
 const A={
- tab(v){S.tab=v;S.hit=null;render();scrollTo(0,0)},new(){openEntry()},newOn(){openEntry(S.d===today()?{}:{d:S.d})},newClaim(){openEntry({cl:{a:null,w:''}})},
+ tab(v){S.tab=v;S.hit=null;render();scrollTo(0,0)},new(){openEntry()},newOn(){openEntry(S.d===today()?{}:{d:S.d})},newClaim(v){openEntry({cl:{a:null,w:'',k:v==='c'?'c':'o'}})},
  mv(v){S.hit=null;S.d=S.tab==='stats'?shift(S.d,+v,S.per):toMonth(addM(S.d,+v).slice(0,7));render()},month(){py=+S.d.slice(0,4);years();$('mon').showModal()},yr(v){py+=+v;years()},setM(v){S.d=toMonth(v);S.hit=null;$('mon').close();render()},
  day(v){S.d=v;render()},dayGo(v){S.d=v;S.tab='calendar';render();scrollTo(0,0)},per(v){S.per=v;S.hit=null;render()},kind(v){S.kind=v;S.hit=null;render()},hit(v){S.hit=S.hit===v?null:v;render()},
  drill(v){if(v==='*')return;const r=period();openFind({c:v,k:S.kind,a:r.a,b:r.b})},find(){openFind()},set(){settings();$('set').showModal()},hide(){pref('hide',!P.hide)},
  edit(v){const e=E.find(x=>x.id===v);if(e)openEntry({...e,to:e.to||undefined,x:dec(e.a),h:e.h||'12:00',cl:e.cl?{...e.cl,a:e.cl.fl?null:e.cl.a}:null})},
  allOk(){put(...E.filter(e=>e.s).map(e=>{const{s,...v}=bare(e);return['e',e.id,v]}))},fixShot(k){const v=DB.inb[k];openEntry({d:v.d,h:v.h,inb:k});toast(v.tx.replace(/\s+/g,' ').slice(0,140))},dropShot(k){const o=DB.inb[k];put(['inb',k,{x:1}]);toast(t('deleted'),()=>put(['inb',k,o]))},
  type(v){D.t=v;if(v!=='x'&&CT[D.c]?.k!==v)D.c=cats(v)[0]?.[0];drawEntry()},pick(v){D.c=v;for(const b of $('cats').querySelectorAll('[data-a=pick]'))b.setAttribute('aria-pressed',b.dataset.v===v)},
- hist,histGo,histM(v){if(v){HM=v;drawSub();$('subB').scrollTop=0}},psRm,askFd,askYes,askNo(){$('ask').close()},askRen(){const k=askK;$('ask').close();mature(k)},delAcc,delClaim,key,save(){saveEntry()},again(){saveEntry(true)},delEntry(){$('entry').close();rm(D.id)},rm,claimForm,got,photo,
+ hist,histGo,histM(v){if(v){HM=v;drawSub();$('subB').scrollTop=0}},psRm,askFd,askYes,askNo(){$('ask').close()},askRen(){const k=askK;$('ask').close();mature(k)},delAcc,delClaim,key,save(){saveEntry()},again(){saveEntry(true)},delEntry(){$('entry').close();rm(D.id)},rm,useN,claimForm,billForm(v){billForm(v)},gPick,gTick,pkGo,gbRm,got,photo,
  pickF(v){$(v).click()},noPh(){D.p=D.pb=null;marks();$('photo').close()},async recrop(){const u=D.pb?D.pu:await getPhoto(D.p);if(u)openCrop(u,false,onPick)},cropOk(){cropOk()},whole(){cropOk(true)},rot,
  acct(v){acctForm(v)},newAcc:banks,bank(v,b){acctForm(null,v,b.dataset.k,b.dataset.c)},ownIc(){onPick=x=>icon.set(x);onPick.sq=true;$('fGal').click()},stdIc(){icon.set('')},lkPic(){onPick=x=>LK&&lkSet({im:x,em:''});onPick.sq=true;$('fGal').click()},lkStd(){lkSet({im:'',em:''})},
  cat(v,b){catForm(v,b.dataset.k||D?.t)},budget:budForm,frmDel(){$('frm').close();onDel()},stop(v){const r=RU[v];put(['ru',v,{x:1}]);toast(t('gone'),()=>put(['ru',v,r]))},

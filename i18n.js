@@ -93,12 +93,12 @@ balNow|Balance now|目前餘額|当前余额|현재 잔액|ยอดปัจจ
 owedNow|Amount owed now|目前欠款|当前欠款|현재 갚을 금액|ยอดค้างชำระ
 ownIcon|Use my own icon|使用自己的圖示|使用自己的图标|내 아이콘 사용|ใช้ไอคอนของฉัน
 bankIcon|Use the standard icon|使用預設圖示|使用默认图标|기본 아이콘 사용|ใช้ไอคอนมาตรฐาน
-claims|Others owe you|待收回的款項|待收回的款项|돌려받을 돈|เงินที่รอรับคืน
+claims|Others owe me|別人欠我|别人欠我|돌려받을 돈|คนอื่นค้างฉัน
 claimsHint|The part others owe you is not counted as your spending. Each repayment is added to the account you choose.|別人要還的部分不算入你的支出。每次還款會加入你選的帳戶。|别人要还的部分不算入你的支出。每次还款会加入你选的账户。|돌려받을 금액은 내 지출에 포함되지 않습니다. 받은 돈은 선택한 계좌에 더해집니다.|ส่วนที่คนอื่นต้องคืนไม่นับเป็นรายจ่ายของคุณ เงินที่ได้คืนจะเข้าบัญชีที่คุณเลือก
 addClaim|Add|新增|添加|추가|เพิ่ม
-claim|I paid first|我先墊付|我先垫付|내가 먼저 결제|ฉันจ่ายไปก่อน
+claim|Others owe me|別人欠我|别人欠我|돌려받을 돈|คนอื่นค้างฉัน
 claimAmt|Total owed to me|應還總額|应还总额|돌려받을 총액|ยอดที่ต้องคืนทั้งหมด
-claimWho|Who owes me|誰要還我|谁要还我|갚을 사람|ใครต้องคืน
+claimWho|Who owes me|誰要還我|谁要还我|돌려줄 사람|ใครต้องคืน
 claimWhoP|Company, insurance, friend|公司、保險、朋友|公司、保险、朋友|회사, 보험, 친구|บริษัท ประกัน เพื่อน
 fullAmt|Full amount|全額|全额|전액|เต็มจำนวน
 notClaim|Nobody owes me for this|這筆不用還|这笔不用还|돌려받을 돈 없음|รายการนี้ไม่มีใครต้องคืน
@@ -107,7 +107,7 @@ gotTo|Paid back into|還款存入帳戶|还款存入账户|입금 계좌|คื�
 notGot|Mark as still waiting|改為待收|改为待收|대기로 되돌리기|เปลี่ยนเป็นยังไม่ได้รับ
 claimed|Paid back in full: {v}|已全部還清 {v}|已全部还清 {v}|전액 돌려받음 {v}|ได้คืนครบ {v}
 claiming|Still owed {v}|尚欠 {v}|还欠 {v}|받을 금액 {v}|ยังค้างคืน {v}
-noClaims|Nobody owes you. When you add an expense, tap I paid first.|沒有待收回的款項。新增支出時，點按「我先墊付」。|没有待收回的款项。添加支出时，点按“我先垫付”。|돌려받을 돈이 없습니다. 지출을 추가할 때 ‘내가 먼저 결제’를 누르세요.|ไม่มีใครค้างคืนเงิน ตอนเพิ่มรายจ่าย ให้แตะ “ฉันจ่ายไปก่อน”
+noClaims|Nobody owes you. When you add an expense, tap Others owe me.|沒有人欠你。新增支出時，點按「別人欠我」。|没有人欠你。添加支出时，点按“别人欠我”。|돌려받을 돈이 없습니다. 지출을 추가할 때 ‘돌려받을 돈’을 누르세요.|ไม่มีใครค้างคุณ ตอนเพิ่มรายจ่าย ให้แตะ “คนอื่นค้างฉัน”
 over30|{n} days|{n} 天|{n} 天|{n}일|{n} วัน
 psGot|Already paid back|已還給我|已还给我|돌려받은 돈|ได้คืนแล้ว
 psNow|Amount paid back|還款金額|还款金额|돌려받은 금액|จำนวนที่ได้คืน
@@ -133,6 +133,41 @@ ppNeed|Enter a name for each person|請填寫每個人的姓名|请填写每个�
 ppDup|Two people have the same name|有兩個人的姓名相同|有两个人的姓名相同|같은 이름이 두 개 있습니다|มีชื่อซ้ำกัน
 ppOver|The shares add up to more than the total owed|各人應還的合計超過總額|各人应还的合计超过总额|각자의 몫을 더한 금액이 총액보다 많습니다|ยอดรวมของแต่ละคนมากกว่ายอดที่ต้องคืนทั้งหมด
 ppHint|You can leave a share empty if you are not sure yet.|還不確定時，可先不填各人應還的金額。|还不确定时，可先不填各人应还的金额。|아직 모르면 각자의 몫은 비워 두어도 됩니다.|ถ้ายังไม่แน่ใจ เว้นส่วนของแต่ละคนไว้ก่อนได้
+claimsC|Claims|報銷|报销|비용 청구|รายการเบิก
+claimC|Claim|報銷|报销|비용 청구|เบิกคืน
+claimsHintC|Money your company or insurance will pay back. It is not counted as your spending.|公司或保險會付還的錢，不算入你的支出。|公司或保险会付还的钱，不算入你的支出。|회사나 보험에서 돌려받을 돈입니다. 내 지출에 포함되지 않습니다.|เงินที่บริษัทหรือประกันจะจ่ายคืน ไม่นับเป็นรายจ่ายของคุณ
+claimAmtC|Amount to claim|報銷金額|报销金额|청구 금액|จำนวนที่เบิก
+claimWhoC|Claim from|向誰報銷|向谁报销|청구 대상|เบิกจาก
+notClaimC|Not a claim|不報銷|不报销|청구 안 함|ไม่เบิก
+claimedC|Claim received: {v}|已收到報銷 {v}|已收到报销 {v}|청구액 받음 {v}|ได้รับเงินเบิกแล้ว {v}
+claimingC|Waiting for claim {v}|待報銷 {v}|待报销 {v}|청구 대기 {v}|รอเบิกคืน {v}
+noClaimsC|No claims waiting. When you add an expense, tap Claim.|沒有待報銷的項目。新增支出時，點按「報銷」。|没有待报销的项目。添加支出时，点按“报销”。|대기 중인 청구가 없습니다. 지출을 추가할 때 ‘비용 청구’를 누르세요.|ไม่มีรายการรอเบิก ตอนเพิ่มรายจ่าย ให้แตะ “เบิกคืน”
+psGotC|Already received|已收到|已收到|받은 금액|ได้รับแล้ว
+psNowC|Amount received|收到金額|收到金额|받은 금액|จำนวนที่ได้รับ
+psLeftC|Still to receive|待收金額|待收金额|받을 금액|ยังไม่ได้รับ
+psOfC|{v} of {t} received|已收 {v}／{t}|已收 {v}／{t}|{t} 중 {v} 받음|ได้รับ {v} จาก {t}
+psTC|Claim received|收到報銷|收到报销|청구액 기록|บันทึกเงินเบิก
+psInC|Claim received|收到報銷|收到报销|청구액 받음|ได้รับเงินเบิก
+psAllC|Received|已收到|已收到|받음|ได้รับแล้ว
+gotToC|Received into|存入帳戶|存入账户|입금 계좌|รับเข้าบัญชี
+claimBigC|The claim cannot be more than the expense|報銷金額不能超過支出|报销金额不能超过支出|청구 금액은 지출보다 클 수 없습니다|จำนวนที่เบิกต้องไม่เกินรายจ่าย
+clDelC|Claim removed. The full amount now counts as spending.|已移除報銷，全額計入支出。|已移除报销，全额计入支出。|청구를 삭제했습니다. 이제 전액이 지출로 계산됩니다.|ลบการเบิกแล้ว ยอดเต็มจะนับเป็นรายจ่าย
+gCombine|Combine records|合併記錄|合并记录|기록 합치기|รวมรายการ
+gEdit|Combined bill|合併帳單|合并账单|합친 계산서|บิลรวม
+gName|Name|名稱|名称|이름|ชื่อ
+gNameP|Trip, dinner|旅行、聚餐|旅行、聚餐|여행, 저녁 식사|ทริป มื้อเย็น
+gRecs|Records in this bill|包含的記錄|包含的记录|포함된 기록|รายการในบิลนี้
+gAdd|Add records|加入記錄|加入记录|기록 추가|เพิ่มรายการ
+gN|{n} records|{n} 筆記錄|{n} 笔记录|기록 {n}건|{n} รายการ
+gIn|In {n}|屬於「{n}」|属于“{n}”|‘{n}’에 포함|อยู่ใน {n}
+gPick|Choose records|選擇記錄|选择记录|기록 선택|เลือกรายการ
+gPickHint|Choose the payments to put in one bill. They can come from different accounts.|選擇要放進同一張帳單的付款，可來自不同帳戶。|选择要放进同一张账单的付款，可来自不同账户。|한 계산서로 합칠 결제를 선택하세요. 서로 다른 계좌도 됩니다.|เลือกรายการที่จะรวมเป็นบิลเดียว มาจากคนละบัญชีได้
+gGo|Continue ({n})|繼續（{n}）|继续（{n}）|계속 ({n})|ต่อไป ({n})
+gNeed|Add at least one record|請至少加入一筆記錄|请至少加入一笔记录|기록을 하나 이상 추가하세요|เพิ่มอย่างน้อยหนึ่งรายการ
+gOut|Take out of this bill|從此帳單移出|从此账单移出|이 계산서에서 빼기|นำออกจากบิลนี้
+gDel|Remove this bill|移除此帳單|移除此账单|이 계산서 삭제|ลบบิลนี้
+gPart|Owed from this expense|此筆支出應還金額|此笔支出应还金额|이 지출에서 돌려받을 금액|ยอดที่ต้องคืนจากรายการนี้
+gPartHint|This expense is part of a combined bill. People and repayments are in the bill, under Others owe me.|此筆支出屬於合併帳單。人員和還款記錄在「別人欠我」的帳單內。|此笔支出属于合并账单。人员和还款记录在“别人欠我”的账单内。|이 지출은 합친 계산서에 포함되어 있습니다. 사람과 입금 기록은 ‘돌려받을 돈’의 계산서에 있습니다.|รายการนี้อยู่ในบิลรวม รายชื่อและการคืนเงินอยู่ในบิลใต้ “คนอื่นค้างฉัน”
 hBal|Balance {v}|餘額 {v}|余额 {v}|잔액 {v}|คงเหลือ {v}
 hOwed|Owed {v}|欠款 {v}|欠款 {v}|갚을 돈 {v}|ค้างชำระ {v}
 hAdj|Balance corrected|更正餘額|更正余额|잔액 수정|แก้ไขยอดคงเหลือ
@@ -286,7 +321,7 @@ lists|Your lists|我的清單|我的清单|내 목록|ตัวเลือก�
 listsP|Add, rename or remove the options you choose from.|新增、改名或移除可選的項目。|添加、改名或移除可选的项目。|선택 항목을 추가하거나 이름을 바꾸고 제거할 수 있습니다.|เพิ่ม เปลี่ยนชื่อ หรือนำตัวเลือกออก
 yList|Account types|帳戶類型|账户类型|계좌 유형|ประเภทบัญชี
 pList|Account purposes|帳戶用途|账户用途|계좌 용도|วัตถุประสงค์บัญชี
-wList|Who owes me|還款對象|还款对象|갚을 사람|ใครต้องคืน
+wList|Who pays me back|還款對象|还款对象|돈을 돌려줄 사람|ผู้ที่คืนเงิน
 bList|My own banks and wallets|自訂銀行與錢包|自定义银行与钱包|직접 추가한 은행과 지갑|ธนาคารและวอลเล็ตของฉัน
 bEmpty|Add a bank or wallet that is not in the list.|加入清單上沒有的銀行或錢包。|添加列表中没有的银行或钱包。|목록에 없는 은행이나 지갑을 추가하세요.|เพิ่มธนาคารหรือวอลเล็ตที่ไม่มีในรายการ
 newOpt|Add new option|新增選項|添加选项|새 항목 추가|เพิ่มตัวเลือก
@@ -470,7 +505,7 @@ accDel|{n} deleted|已刪除 {n}|已删除 {n}|{n} 삭제됨|ลบ {n} แล�
 accClosed|{n} deleted. Its past entries stay in the Ledger.|已刪除 {n}，過往記錄仍保留在帳本。|已删除 {n}，过往记录仍保留在账本。|{n} 삭제됨. 지난 기록은 가계부에 남습니다.|ลบ {n} แล้ว รายการเดิมยังอยู่ในหน้ารายการ
 noAcc|No account|無帳戶|无账户|계좌 없음|ไม่มีบัญชี
 noAccs|No accounts yet. Tap Add account to start.|還沒有帳戶，點「新增帳戶」開始。|还没有账户，点“添加账户”开始。|아직 계좌가 없습니다. 계좌 추가를 누르세요.|ยังไม่มีบัญชี แตะเพิ่มบัญชีเพื่อเริ่ม
-clDel|Removed from Others owe you. The full amount now counts as spending.|已從待收回的款項移除，全額計入支出。|已从待收回的款项移除，全额计入支出。|돌려받을 돈에서 삭제했습니다. 이제 전액이 지출로 계산됩니다.|ลบออกจากเงินที่รอรับคืนแล้ว ยอดเต็มจะนับเป็นรายจ่าย
+clDel|Removed from Others owe me. The full amount now counts as spending.|已從「別人欠我」移除，全額計入支出。|已从“别人欠我”移除，全额计入支出。|‘돌려받을 돈’에서 삭제했습니다. 이제 전액이 지출로 계산됩니다.|ลบออกจาก “คนอื่นค้างฉัน” แล้ว ยอดเต็มจะนับเป็นรายจ่าย
 accHint|Balances change by themselves as you record. Tap an account to see its history, or swipe it right to edit or delete.|記帳後餘額會自動更新。點按帳戶可查看明細，向右滑可編輯或刪除。|记账后余额会自动更新。点按账户可查看明细，向右滑可编辑或删除。|기록하면 잔액이 자동으로 바뀝니다. 계좌를 누르면 내역이 보이고, 오른쪽으로 밀면 편집하거나 삭제할 수 있습니다.|ยอดเงินเปลี่ยนเองเมื่อคุณบันทึก แตะบัญชีเพื่อดูประวัติ หรือปัดไปทางขวาเพื่อแก้ไขหรือลบ
 ordP|Hold a row and drag it up or down. New entry shows the same order, and you can also hold and move the icons there.|按住一列可上下拖動排序。「新記錄」會顯示相同順序，在那裡也能按住圖示移動。|按住一行可上下拖动排序。“新记录”会显示相同顺序，在那里也能按住图标移动。|행을 길게 누른 채 위아래로 끌어 순서를 바꾸세요. 새 기록에도 같은 순서로 나타나며, 거기서도 아이콘을 길게 눌러 옮길 수 있습니다.|แตะแถวค้างไว้แล้วลากขึ้นหรือลงเพื่อเรียงลำดับ หน้ารายการใหม่จะเรียงเหมือนกัน และแตะไอคอนค้างไว้เพื่อย้ายที่นั่นได้ด้วย
 ordQ|Hold a row and drag it up or down to change the order.|按住一列可上下拖動，改變順序。|按住一行可上下拖动，改变顺序。|행을 길게 누른 채 위아래로 끌어 순서를 바꾸세요.|แตะแถวค้างไว้แล้วลากขึ้นหรือลงเพื่อเปลี่ยนลำดับ
