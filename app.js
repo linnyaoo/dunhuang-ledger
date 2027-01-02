@@ -292,12 +292,17 @@ function drawEntry(){
  $('ac').innerHTML=acOpts(D.f);$('ac').hidden=x;$('owe').hidden=D.t!=='e';marks();amount();topN();
 }
 function owe(){const c=D.cl,k=c&&kind(c),x=Math.max(0,calc(D.x)),b=c&&GR[c.g],a=c?c.a??x:0,g=paid(c&&{...c,a});$('owe').innerHTML=[['o','ppl'],['c','claim']].map(([q,i])=>{const on=k===q;return`<button data-a="claimForm" data-v="${q}" class="${on?'on':''}" aria-label="${tc('claim',q)}">${ico(i)}<span>${on&&b?esc(b.n):tc('claim',q)}</span>${on?`<b>${g&&a<=g?'✓':money(a-g)}</b>`:''}</button>`}).join('')}
-/* the three notes used most for this kind of entry; the latest spelling wins, and so does the more recent note in a tie */
-function topN(){const g={};if(!D.id)for(const e of E){const n=e.t===D.t&&e.n?.trim();if(n)(g[n.toLowerCase()]??={n,c:0}).c++}
- const l=Object.values(g).sort((a,b)=>b.c-a.c).slice(0,3);$('ofn').hidden=!l.length;$('ofn').innerHTML=l.map(x=>`<button type="button" data-a="useN" data-v="${esc(x.n)}">${esc(x.n)}</button>`).join('');topOn()}
-const topOn=()=>{for(const b of $('ofn').children)b.setAttribute('aria-pressed',b.dataset.v===$('nt').value.trim())};
-function useN(v){const n=$('nt');n.value=n.value.trim()===v?'':v;topOn()}
-$('nt').addEventListener('input',topOn);
+/* options under the note box while it is in use: the three notes used most for this kind of entry, or the ones matching what you type.
+   The latest spelling wins, and so does the more recent note in a tie. */
+let NT=[],ntNew=false;
+function topN(){const g={};for(const e of E){const n=e.t===D.t&&e.n?.trim();if(n)(g[n.toLowerCase()]??={n,c:0}).c++}NT=Object.values(g).sort((a,b)=>b.c-a.c).map(x=>x.n);topOn()}
+function topOn(){const v=$('nt').value.trim().toLowerCase(),l=NT.filter(n=>n.toLowerCase()!==v&&(!ntNew||n.toLowerCase().includes(v))).slice(0,3);$('ofn').hidden=!l.length;$('ofn').innerHTML=l.map(n=>`<button type="button" data-a="useN" data-v="${esc(n)}">${esc(n)}</button>`).join('')}
+function useN(v){const n=$('nt');n.value=v;ntNew=false;n.blur();topOn()}
+/* the sheet makes room as soon as the box is tapped, before the keyboard is up, so iPhone has nothing to push aside */
+let ntT=null;
+$('nt').addEventListener('focus',()=>{clearTimeout(ntT);ntNew=false;topOn();$('entry').classList.add('noting')});
+$('nt').addEventListener('blur',()=>{ntT=setTimeout(()=>$('entry').classList.remove('noting'),150)});
+$('nt').addEventListener('input',()=>{ntNew=true;topOn()});
 /* keeps the keyboard, and so the layout, still while one is tapped */
 $('ofn').addEventListener('mousedown',e=>e.preventDefault());
 function marks(){
@@ -669,8 +674,8 @@ async function upd(say){try{const v=await tag();ver=ver||localStorage.getItem('v
 let tt;function toast(m,undo){const e=$('toast'),o=[...document.querySelectorAll('dialog[open]')];clearTimeout(tt);(top0(o)||document.body).append(e);e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=t('undo');b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;tt=setTimeout(()=>e.hidden=true,undo?7000:3200)}
 const stack=[];const top0=o=>stack.filter(d=>o.includes(d)).pop();
 /* keep open panels inside the space above the phone keyboard */
-const vv=window.visualViewport;function fit(){const gone=innerHeight-vv.height,kb=gone>120&&vv.scale<1.05;R.classList.toggle('kb',kb);
- if(kb){R.style.setProperty('--vh',vv.height+'px');R.style.setProperty('--kb',Math.max(0,gone-vv.offsetTop)+'px')}else{R.style.removeProperty('--vh');R.style.removeProperty('--kb')}}
+const vv=window.visualViewport;function fit(){const gone=Math.max(innerHeight,R.clientHeight)-vv.height,kb=gone>120&&vv.scale<1.05;R.classList.toggle('kb',kb);
+ if(kb){R.style.setProperty('--vh',vv.height+'px');R.style.setProperty('--kb',Math.max(0,gone-vv.offsetTop)+'px');R.style.setProperty('--ot',Math.max(0,vv.offsetTop)+'px')}else{R.style.removeProperty('--ot');R.style.removeProperty('--vh');R.style.removeProperty('--kb')}}
 if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
 let vw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==vw){vw=innerWidth;if($('crop').open)stage()}});
 for(const d of document.querySelectorAll('dialog')){const s=d.showModal.bind(d);d.showModal=()=>{s();stack.push(d)};d.addEventListener('close',()=>{const i=stack.lastIndexOf(d);if(i>=0)stack.splice(i,1);if(d.contains($('toast')))(top0([...document.querySelectorAll('dialog[open]')])||document.body).append($('toast'))})}
@@ -746,7 +751,7 @@ addEventListener('click',e=>{if(mvEat){mvEat=false;if(e.target.closest?.('#cats,
 /* the tap that ends a swipe, or closes an open row, must not also open the entry */
 addEventListener('click',e=>{const r=e.target.closest?.('.sw');if(swEat){swEat=false;e.stopPropagation();e.preventDefault();return}if(r&&+r.dataset.x){const btn=e.target.closest('.sl,.sr');swSet(r,0);if(!btn){e.stopPropagation();e.preventDefault()}}},true);
 addEventListener('keydown',e=>{if(e.key==='Tab')R.classList.add('tabkey')},true);addEventListener('pointerdown',()=>R.classList.remove('tabkey'),true);
-for(const i of['q','nt'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+for(const i of['q','nt'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur()});
 document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;
  if(i==='dt'){D.d=v?v.slice(0,10):null;D.h=v?v.slice(11,16):null;left()}if(i==='ac'||i==='tf')D.f=v;if(i==='tt')D.to=v;if(i==='rp')marks();
  if(i==='sLang')pref('lang',v);if(i==='sCur')put(['set','cur',{v}]);if(i==='sAcc')pref('acc',v);if(i==='sWs')pref('ws',+v)});

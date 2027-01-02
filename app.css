@@ -216,7 +216,8 @@ textarea.fi{height:130px;border-radius:18px;padding:12px 16px;resize:none;font-s
 
 /* ---- panels on short screens and above the phone keyboard ---- */
 #cats{min-height:88px;scrollbar-width:thin}
-.kb dialog{margin-bottom:var(--kb,0px)}
+/* with the keyboard up a sheet is solid and reaches down behind it, so the page below never shows */
+.kb dialog:not(#ask){margin:auto auto 0;padding-bottom:var(--kb,0px);max-height:calc(100% - var(--ot,0px) - var(--st) - 10px)}.kb dialog.tall{height:calc(100% - var(--ot,0px) - var(--st) - 10px)}.kb #ask[open]{margin-top:calc(var(--ot,0px) + 20px);margin-bottom:auto}
 .kb #entry #cats{min-height:56px}.kb #entry .pad{padding-bottom:6px}
 .kb #entry .keys{display:none!important}
 @media(max-height:660px){
@@ -355,7 +356,7 @@ dialog::backdrop{background:#17100d47}
 /* combined bills */
 .cmb{color:var(--blue);min-height:50px}.cmb svg{width:20px;height:20px}#ppL.one [name=px]{display:none}.pk[hidden]{display:none}.ck{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;flex:none}.ck svg{width:15px;height:15px;stroke-width:3;opacity:0}.pk[aria-pressed=true] .ck{background:var(--blue);border-color:var(--blue);color:var(--bg)}.pk[aria-pressed=true] .ck svg{opacity:1}#pkQ{margin-bottom:12px}#pkGo{position:sticky;bottom:4px}#pkGo:disabled{opacity:.45}#gbL .x{margin-right:-12px}#gbL .t span{white-space:normal}
 @media(max-width:340px){#gbL .it .ic{display:none}#gbL .it{gap:8px}}
-/* most used notes; short screens show them while the keyboard is up */
-#ofn{order:3;flex:0 0 100%;display:flex;gap:6px;min-width:0}#ofn[hidden]{display:none!important}#ofn button{flex:0 1 auto;min-width:0;max-width:60%;height:36px;padding:0 13px;border-radius:18px;background:color-mix(in srgb,var(--bg) 66%,transparent);box-shadow:var(--edge);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ofn [aria-pressed=true]{background:var(--act);color:#fff}
-@media(max-height:700px){#ofn{display:none}.kb #ofn{display:flex}}
-@media(max-height:700px){.kb #entry:has(#nt:focus) :is(#cats,#types){display:none}}
+/* note options, shown while the note box is in use */
+#ofn{order:3;flex:0 0 100%;display:none;flex-wrap:wrap;gap:8px;min-width:0;padding:2px 0 6px}#ofn[hidden]{display:none!important}.noting #ofn{display:flex}#ofn button{min-width:0;max-width:100%;height:40px;padding:0 15px;border-radius:20px;background:var(--bg);box-shadow:var(--edge);color:var(--blue);font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(pointer:coarse){#entry.noting :is(#cats,#types,.keys){display:none!important}#entry.noting .pad{flex:1;margin:6px 0 0}#entry.noting[open]{display:flex}}
+.kb dialog,#entry.noting{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 60vh 0 20px var(--bg)}
